@@ -187,11 +187,16 @@ body.wb-has-full { overflow: hidden; }
 /* ---------- hover motion (desktop pointers only) ---------- */
 @media (hover: hover) {
   /* the mark parts and snaps back: the assemble gesture, again */
-  /* the accent word replays its curtain */
   .wb-hero h1 em { position: relative; display: inline-block; cursor: default; }
-  .wb-hero h1 em::after { content: ""; position: absolute; inset: -.02em -.06em; background: var(--magenta); transform: scaleY(0); transform-origin: top; pointer-events: none; }
-  .wb-hero h1 em:hover::after { animation: relift .7s var(--ease); }
-  @keyframes relift { 0% { transform: scaleY(0); transform-origin: bottom; } 40% { transform: scaleY(1); transform-origin: bottom; } 50% { transform: scaleY(1); transform-origin: top; } 100% { transform: scaleY(0); transform-origin: top; } }
+  .wb-hero h1 em::after { content: ""; position: absolute; inset: -.02em -.06em; background: var(--magenta); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+  /* a bar passes across the word, and the word comes out changed: magenta, then blue, then plain graphite, then back.
+     the pass is started by script (see "the word change changes") so it always finishes, even if the pointer leaves. */
+  .wb-hero h1 em.wb-is-pass::after { animation: wbPass .8s var(--ease); }
+  @keyframes wbPass { 0% { transform: scaleX(0); transform-origin: left; } 45% { transform: scaleX(1); transform-origin: left; } 55% { transform: scaleX(1); transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
+  .wb-hero h1 em[data-state="1"] { color: var(--blue); }
+  .wb-hero h1 em[data-state="1"]::after { background: var(--blue); }
+  .wb-hero h1 em[data-state="2"] { color: var(--ink); font-style: normal; }
+  .wb-hero h1 em[data-state="2"]::after { background: var(--ink); }
   /* tiles: lime frame + poster nudge; the pill leans in */
   .wb-tile::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; box-shadow: inset 0 0 0 0 var(--lime); transition: box-shadow .25s var(--ease); }
   .wb-tile:hover::after { box-shadow: inset 0 0 0 3px var(--lime); }
@@ -285,6 +290,7 @@ body.wb-has-full { overflow: hidden; }
   .wb-hero h1 .wb-line span { animation: none; }
     .wb-tile.wb-is-switching .wb-tile__curtain { animation: none; }
   .wb-hero__hint i { animation: none; }
+  .wb-hero h1 em.wb-is-pass::after { animation: none; }
 }
 </style>
 </head>
@@ -312,7 +318,7 @@ body.wb-has-full { overflow: hidden; }
     <h1>
       <span class="wb-line"><span>design for</span></span>
       <span class="wb-line"><span>how humans</span></span>
-      <span class="wb-line"><span><em>change.</em></span></span>
+      <span class="wb-line"><span><em data-state="0">change.</em></span></span>
     </h1>
     <p class="wb-hero__lede">I'm Emily Green, a learning experience designer. Most training changes nothing. I design the kind that does. Fifteen years of behavioral science, learning systems, and human-centered design for Fortune 500s. Lately that includes AI rollouts people actually adopt. Don't read about the work. Run it.</p>
     <div class="wb-hero__ctas"><a class="wb-btn" href="work.html">see the case files</a><a class="wb-btn wb-btn--ghost" href="about.html">about me</a></div>
@@ -492,6 +498,21 @@ body.wb-has-full { overflow: hidden; }
 </div>
 
 <script src="script.js?v=20261116d" defer></script>
+
+<!-- the word "change" changes: on hover a bar passes over it and it comes out in the next look -->
+<script>
+(function () {
+  var em = document.querySelector('.wb-hero h1 em');
+  if (!em || !matchMedia('(hover: hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  em.addEventListener('mouseenter', function () {
+    if (em.classList.contains('wb-is-pass')) return;          // let a running pass finish
+    em.classList.add('wb-is-pass');
+    // swap the look at the moment the bar fully covers the word
+    setTimeout(function () { em.dataset.state = (Number(em.dataset.state) + 1) % 3; }, 400);
+  });
+  em.addEventListener('animationend', function (e) { if (e.animationName === 'wbPass') em.classList.remove('wb-is-pass'); });
+})();
+</script>
 
 <script>
 /* ---------- the wall: video loops at rest; "run it" opens the real piece full screen, live ---------- */
