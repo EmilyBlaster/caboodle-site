@@ -188,7 +188,7 @@
   font-family: var(--body); font-size: 0.8rem; font-weight: 600; letter-spacing: 0; text-transform: lowercase;
   padding: 0.5rem 0.85rem; border-radius: var(--r-pill);
   background: var(--lime); color: var(--ink); border: 1px solid var(--ink);
-  cursor: pointer; line-height: 1;
+  cursor: pointer; line-height: 1; white-space: nowrap;
   transition: background var(--t-micro) var(--ease), color var(--t-micro) var(--ease);
 }
 .rail__btn:hover, .rail__btn:focus-visible { background: var(--ink); color: var(--white); }
@@ -269,8 +269,13 @@
   .rail__status.is-waiting::before, .rail.is-js .rail__node--stop.is-waiting .rail__mark::before { animation: none; }
 }
 
+/* between 1000 and 1180px the columns are tight: smaller pills so labels never wrap or spill */
+@media (min-width: 1001px) and (max-width: 1180px) {
+  .rail__btn { font-size: 0.72rem; padding: 0.42rem 0.6rem; }
+}
+
 /* narrow: the rail turns vertical, marks on the left */
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .rail__nodes { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 0; }
   .rail__line { left: 14px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
   .rail__fill { width: 100%; height: 0; }
@@ -870,7 +875,7 @@
           <h3 class="rail__name">review and decide fixes</h3>
           <p class="rail__sees">sends work back or accepts the draft, after reading the <b>mismatch list</b></p>
           <div class="rail__btns" data-btns="stop2">
-            <button class="rail__btn rail__btn--quiet" type="button" data-decide="back">send one back to build</button>
+            <button class="rail__btn rail__btn--quiet" type="button" data-decide="back">back to build</button>
             <button class="rail__btn" type="button" data-decide="accept">accept the draft</button>
           </div>
           <p class="rail__makes">decides <b>checked draft</b></p>
@@ -1283,7 +1288,7 @@
   const nodes = Array.from(rail.querySelectorAll('[data-node]'));
   const byId = Object.fromEntries(nodes.map(n => [n.dataset.node, n]));
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const narrow = window.matchMedia('(max-width: 900px)');
+  const narrow = window.matchMedia('(max-width: 1000px)');
   const HOP = () => (reduce.matches ? 0 : 700);
   const WORK = () => (reduce.matches ? 250 : 950);
   const wait = (ms) => new Promise(r => setTimeout(r, ms));
