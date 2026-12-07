@@ -325,94 +325,127 @@
   .tests__cell:last-child { border-bottom: 0; }
 }
 
-/* fig. c · the prompt library, before and after: a software mockup, so
-   JetBrains Mono is allowed inside the window and nowhere else */
+/* fig. c · the prompt library, before and after. Two windows in the site's
+   dark-chrome mockup register: the before dimmed, the after lifted. Mono is
+   allowed inside the windows (software), nowhere else. */
 .library {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  align-items: start;
-  max-width: 1180px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2rem;
+  align-items: end;
+  max-width: 1240px;
 }
-.library__pane {
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  background: var(--white);
+.libwin { margin: 0; min-width: 0; }
+.libwin__frame {
+  border-radius: 8px;
   overflow: hidden;
-  display: flex; flex-direction: column;
-  box-shadow: 0 1px 2px rgba(40,40,40,0.04), 0 12px 30px -18px rgba(40,40,40,0.25);
+  background: var(--white);
+  border: 1px solid var(--rule);
+  box-shadow: 0 1px 2px rgba(40,40,40,0.05), 0 24px 50px -24px rgba(40,40,40,0.35);
 }
-.library__pane--before { opacity: 0.82; }
-.library__chrome {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0.6rem 0.9rem;
-  border-bottom: 1px solid var(--rule);
+.libwin--after .libwin__frame {
+  box-shadow: 0 1px 3px rgba(40,40,40,0.06), 0 40px 80px -30px rgba(40,40,40,0.5);
+}
+.libwin--before .libwin__frame { filter: saturate(0.6); opacity: 0.86; }
+.libwin__chrome {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  background: #1b1b1b;
+}
+.libwin__dots { display: inline-flex; gap: 0.35rem; }
+.libwin__dots i { width: 9px; height: 9px; border-radius: 50%; background: #4a4a5a; }
+.libwin__dots i:nth-child(1) { background: var(--magenta); }
+.libwin__dots i:nth-child(2) { background: var(--lime); }
+.libwin__title { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em; color: rgba(251,252,249,0.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.libwin__page { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); min-height: 300px; }
+.libwin__side {
   background: var(--paper-2);
+  border-right: 1px solid var(--rule);
+  padding: 0.9rem 0.75rem;
   font-family: var(--body);
-  font-size: 0.8rem;
-  letter-spacing: 0;
-  text-transform: lowercase;
-  color: var(--ink-2);
-}
-.library__chrome b { font-weight: 500; color: var(--ink); }
-.library__pane--after .library__chrome b { color: var(--blue); }
-.library__body { padding: 1.25rem 1.25rem 1.4rem; display: grid; gap: 0.75rem; align-content: start; }
-.library__pane--before .library__body { gap: 0.55rem; }
-.library__h { margin: 0; font-family: var(--body); font-weight: 600; font-size: 0.95rem; color: var(--ink); line-height: 1.35; }
-.library__pane--after .library__h { font-family: var(--display); font-weight: 700; font-size: 1.4rem; letter-spacing: -0.02em; text-transform: lowercase; }
-.library__p { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--ink); }
-.library__pane--before .library__p { font-size: 0.88rem; color: var(--ink-2); }
-.library__prompt {
-  margin: 0;
-  padding: 0.85rem 1rem;
-  background: var(--paper-2);
-  border-radius: var(--r-sm);
-  font-family: var(--mono);
   font-size: 0.74rem;
-  line-height: 1.55;
+  color: var(--ink-2);
+  display: grid; gap: 0.3rem; align-content: start;
+}
+.libwin__side b { display: block; font-weight: 500; color: var(--ink); margin-bottom: 0.35rem; font-size: 0.78rem; }
+.libwin__side span { padding: 0.2rem 0.4rem; border-radius: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.libwin__side span.is-on { background: var(--white); color: var(--ink); font-weight: 500; }
+.libwin__doc { padding: 1.1rem 1.25rem 1.25rem; display: grid; gap: 0.7rem; align-content: start; min-width: 0; }
+.libwin__h { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; line-height: 1.1; color: var(--ink); }
+.libwin__meta { margin: 0; font-family: var(--body); font-size: 0.72rem; color: var(--ink-2); padding-bottom: 0.5rem; border-bottom: 1px solid var(--rule); }
+.libwin__p { margin: 0; font-size: 0.84rem; line-height: 1.5; color: var(--ink); }
+.libwin__p.is-dim { color: var(--ink-2); }
+.libwin__p mark { background: #FCD9EE; color: var(--ink); padding: 0.05em 0.2em; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.libwin__pre {
+  position: relative;
+  margin: 0;
+  padding: 0.8rem 0.9rem;
+  background: var(--paper-2);
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  line-height: 1.6;
   color: var(--ink-2);
   white-space: pre-wrap;
+  max-height: 7.2rem;
+  overflow: hidden;
 }
-.library__row {
+.libwin__pre::after {
+  content: 'about 40 more lines';
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 2rem 0.9rem 0.6rem;
+  background: linear-gradient(to bottom, rgba(239,241,236,0), var(--paper-2) 60%);
+  font-family: var(--body); font-size: 0.72rem; color: var(--ink-2);
+}
+.libwin__start {
+  border-left: 3px solid var(--lime);
+  background: #EFFBE5;
+  border-radius: 0 6px 6px 0;
+  padding: 0.9rem 1rem 1rem;
+  display: grid; gap: 0.6rem;
+}
+.libwin__start b { font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; color: var(--ink); text-transform: lowercase; }
+.libwin__steps { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; font-size: 0.8rem; color: var(--ink); counter-reset: st; }
+.libwin__steps li { counter-increment: st; }
+.libwin__steps li::before { content: counter(st) ' '; font-weight: 600; color: var(--magenta-ink); margin-right: 0.2rem; }
+.libwin__row {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: 0.7rem 0.9rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--white);
   border: 1px solid var(--rule);
-  border-radius: var(--r-sm);
-  font-size: 0.92rem;
+  border-radius: 5px;
+  font-size: 0.84rem;
   color: var(--ink);
 }
-.library__btn {
+.libwin__row code { font-family: var(--mono); font-size: 0.76rem; color: var(--ink); }
+.libwin__btn {
   flex: none;
-  font-family: var(--body);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  text-transform: lowercase;
-  padding: 0.4rem 0.8rem;
-  border-radius: var(--r-pill);
-  background: var(--ink);
-  color: var(--white);
+  font-family: var(--body); font-size: 0.72rem; font-weight: 600; letter-spacing: 0; text-transform: lowercase;
+  padding: 0.35rem 0.7rem; border-radius: var(--r-pill);
+  background: var(--ink); color: var(--white);
 }
-.library__fold {
-  font-family: var(--body);
-  font-size: 0.8rem;
-  color: var(--ink-2);
-  padding-top: 0.5rem;
-  border-top: 1px dashed var(--rule);
+.libwin__fold {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-family: var(--body); font-size: 0.78rem; color: var(--ink-2);
+  padding: 0.5rem 0.2rem 0;
 }
-.library__foot {
-  margin: 0;
-  padding: 0.75rem 1.25rem;
-  border-top: 1px solid var(--rule);
+.libwin__fold::before { content: ''; width: 0; height: 0; border-left: 5px solid var(--ink-2); border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+.libwin__cap {
+  margin: 0.8rem 0 0;
   font-family: var(--body);
-  font-size: 0.83rem;
+  font-size: 0.85rem;
   line-height: 1.45;
   color: var(--ink-2);
-  background: var(--paper);
 }
-.library__foot b { font-weight: 500; color: var(--ink); }
-@media (max-width: 820px) {
-  .library { grid-template-columns: minmax(0, 1fr); }
+.libwin__cap b { font-weight: 500; color: var(--ink); margin-right: 0.5rem; }
+.libwin--after .libwin__cap b { color: var(--blue); }
+@media (max-width: 900px) {
+  .library { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .libwin--before .libwin__frame { filter: none; opacity: 1; }
+}
+@media (max-width: 560px) {
+  .libwin__page { grid-template-columns: minmax(0, 1fr); }
+  .libwin__side { display: none; }
 }
 
 /* what went wrong · numbered fixes */
@@ -879,42 +912,70 @@
       <h2 class="figsec__h">the first thing on every page is <em>the thing to do.</em></h2>
       <p class="figsec__p">
         A workflow a team will actually use has to be easier to start than
-        the old way. The library's entries buried the one sentence you
-        needed under a forty-line prompt, and output arrived as plain text
-        files nobody reads. I added in-chat previews, a step that builds
-        Google Docs in the team's template, and a "Start here" block with
-        a copy button at the top of every entry. That change made 17
-        entries faster to start.
+        the old way. The library buried the one sentence you needed under
+        a forty-line prompt. Now every entry opens with "start here" and a
+        copy button, and output lands as Google Docs in the team's own
+        template instead of text files nobody reads.
       </p>
     </div>
   </header>
 
-  <figure class="plate">
-    <figcaption class="plate__cap"><b>fig. c</b> one library entry, before and after. Entries recreated with made-up content.</figcaption>
-    <div class="library">
-      <div class="library__pane library__pane--before">
-        <div class="library__chrome"><b>before</b><span>library entry · guide chain</span></div>
-        <div class="library__body">
-          <p class="library__h">First time? Set it up once: see another page.</p>
-          <p class="library__p">Say this first: "Run the guide chain on brief.md." Use the full prompt below only if you can't load the skill.</p>
-          <pre class="library__prompt">You are a learning designer. Write for the people who will use the material, in plain language...
-(about 40 more lines)</pre>
+  <div class="library">
+    <figure class="libwin libwin--before">
+      <div class="libwin__frame">
+        <div class="libwin__chrome" aria-hidden="true"><span class="libwin__dots"><i></i><i></i><i></i></span><span class="libwin__title">notion · prompt library · guide chain</span></div>
+        <div class="libwin__page">
+        <div class="libwin__side" aria-hidden="true">
+          <b>prompt library</b>
+          <span>getting started</span>
+          <span>project start</span>
+          <span class="is-on">guide chain</span>
+          <span>storyboard chain</span>
+          <span>qa check</span>
+          <span>slide content</span>
+          <span>deck update</span>
         </div>
-        <p class="library__foot"><b>To start:</b> hop to another page, select a sentence by hand, scroll past a long prompt.</p>
-      </div>
-      <div class="library__pane library__pane--after">
-        <div class="library__chrome"><b>after</b><span>library entry · guide chain</span></div>
-        <div class="library__body">
-          <p class="library__h">start here</p>
-          <p class="library__p">1. Download the skill. 2. Click a button and paste it into the chat.</p>
-          <div class="library__row"><span>Install the skills from the zip files in this folder.</span><span class="library__btn">copy prompt</span></div>
-          <div class="library__row"><span>Run the guide chain on brief.md.</span><span class="library__btn">copy prompt</span></div>
-          <p class="library__fold">The long prompt is collapsed underneath as a backup.</p>
+          <div class="libwin__doc">
+            <h4 class="libwin__h">Guide chain</h4>
+            <p class="libwin__meta">Setup · see the Getting started page first</p>
+            <p class="libwin__p is-dim">First time? Set it up once: see another page.</p>
+            <p class="libwin__p">Say this first: <mark>"Run the guide chain on brief.md."</mark> Use the full prompt below only if you can't load the skill.</p>
+            <pre class="libwin__pre">You are a learning designer. Write for the people who will use the material, in plain language. Start from the project brief in the folder. Design the session as a list of activities, each with a purpose, a time and the facilitator's moves. Do not invent content the brief does not support. When you are unsure, mark it as an inference...</pre>
+          </div>
         </div>
-        <p class="library__foot"><b>To start:</b> one click, one paste.</p>
       </div>
-    </div>
-  </figure>
+      <figcaption class="libwin__cap"><b>before</b>To start: hop to another page, find the one sentence, select it by hand, scroll past the prompt.</figcaption>
+    </figure>
+
+    <figure class="libwin libwin--after">
+      <div class="libwin__frame">
+        <div class="libwin__chrome" aria-hidden="true"><span class="libwin__dots"><i></i><i></i><i></i></span><span class="libwin__title">notion · prompt library · guide chain</span></div>
+        <div class="libwin__page">
+        <div class="libwin__side" aria-hidden="true">
+          <b>prompt library</b>
+          <span>getting started</span>
+          <span>project start</span>
+          <span class="is-on">guide chain</span>
+          <span>storyboard chain</span>
+          <span>qa check</span>
+          <span>slide content</span>
+          <span>deck update</span>
+        </div>
+          <div class="libwin__doc">
+            <h4 class="libwin__h">Guide chain</h4>
+            <div class="libwin__start">
+              <b>start here</b>
+              <ol class="libwin__steps"><li>Download the skill.</li><li>Click a button and paste it into the chat.</li></ol>
+              <div class="libwin__row"><span>Install the skills from the zip files in this folder.</span><span class="libwin__btn">copy prompt</span></div>
+              <div class="libwin__row"><span>Run the guide chain on <code>brief.md</code>.</span><span class="libwin__btn">copy prompt</span></div>
+            </div>
+            <p class="libwin__fold">Full prompt, as a backup</p>
+          </div>
+        </div>
+      </div>
+      <figcaption class="libwin__cap"><b>after</b>To start: one click, one paste. Seventeen entries changed this way.</figcaption>
+    </figure>
+  </div>
 </section>
 
 <!-- what went wrong -->
