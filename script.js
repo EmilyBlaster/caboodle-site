@@ -1576,6 +1576,7 @@ if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
    ========================================================================== */
 (function dossierCovers() {
   var COVERS = {
+    'affirm':  ['affirm.jpg',  'Affirm native AI workflow: the facilitator guide chain with two human stops'],
     'intuit':  ['intuit.jpg',  'Intuit nudge-system email surfacing AI skill-match recommendations'],
     'apple':   ['apple.jpg',   'Apple 3D fire-extinguisher inspection viewer'],
     'gitlab':  ['gitlab.jpg',  'GitLab works-council interactive map of Europe'],

@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-404B8P6ZLK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-404B8P6ZLK');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>affirm · native ai workflow development for a learning team · emily green</title>
+<meta name="description" content="Native AI workflow development for a learning team: nine Claude skills chained with human stops, a 24-entry prompt library, a coach skill for the next person, and a written handoff. Built so the team runs more efficiently." />
+
+<!-- Open Graph / social preview -->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="emily green · portfolio" />
+<meta property="og:title" content="affirm · native ai workflow development for a learning team" />
+<meta property="og:description" content="Native AI workflow development for a learning team: nine Claude skills chained with human stops, a 24-entry prompt library, a coach skill for the next person, and a written handoff. Built so the team runs more efficiently." />
+<meta property="og:url" content="https://caboodledesign.info/work/affirm.html" />
+<meta property="og:image" content="https://caboodledesign.info/assets/og/og-affirm.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://caboodledesign.info/assets/og/og-affirm.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="preload" as="font" type="font/woff2" href="../fonts/BauhausBoolDisplay-ExtraBold.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="../fonts/BauhausBoolDisplay-Bold.woff2" crossorigin />
+<link rel="stylesheet" href="../styles.css?v=20261119a" />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+<style>
+/* Specimen accents: a hairline of this case file's color along the
+   top edge, and the dossier stamp filled to match. */
+.specimen-edge {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 4px; background: #03599B; z-index: 2000;
+  pointer-events: none;
+}
+.casehero__stamp {
+  background: #03599B;
+  border-color: #03599B;
+  color: #ffffff;
+}
+.casehero__stamp b { color: inherit; white-space: nowrap; }
+.casehero__h .nowrap { white-space: nowrap; }
+.casehero {
+  background:
+    radial-gradient(120% 80% at 80% 20%, rgba(3,89,155,0.10), transparent 60%),
+    var(--paper);
+}
+
+/* ==========================================================================
+   Figures. Three plates rebuilt from the project files, in the site's own
+   hairline register: no screenshots of company tools, nothing off-brand.
+   ========================================================================== */
+.figsec {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 5rem) var(--pad-x);
+  border-top: 1px solid var(--rule);
+}
+.figsec--alt { background: var(--paper-2); max-width: none; }
+.figsec--alt > * { max-width: var(--maxw); margin-left: auto; margin-right: auto; }
+.figsec__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.5rem 4rem;
+  align-items: end;
+  margin-bottom: 2.5rem;
+}
+.figsec__kicker {
+  font-family: var(--body);
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: var(--ink-2);
+  padding-top: 0.6rem;
+  border-top: 2px solid var(--ink);
+  width: fit-content;
+  align-self: start;
+}
+.figsec__h {
+  margin: 0 0 0.75rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+}
+.figsec__h em { font-style: italic; color: var(--blue); }
+.figsec__p {
+  margin: 0;
+  max-width: 58ch;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.figsec__p + .figsec__p { margin-top: 0.75rem; }
+@media (max-width: 820px) {
+  .figsec__head { grid-template-columns: 1fr; }
+}
+
+/* Plate caption, shared */
+.plate { margin: 0; }
+.plate__cap {
+  font-family: var(--body);
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: var(--ink-2);
+  margin: 0 0 1rem;
+}
+.plate__cap b { color: var(--ink); font-weight: 500; margin-right: 0.6rem; }
+.plate__note {
+  margin: 1.25rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--rule);
+  font-family: var(--body);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 70ch;
+}
+.plate__note b { color: var(--ink); font-weight: 500; }
+
+/* fig. a · the chain: seven cells on one rail, person stops marked */
+.chain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  counter-reset: step;
+}
+.chain__cell {
+  padding: 1.1rem 1rem 1.4rem 0;
+  border-right: 1px solid var(--rule);
+  margin-right: 1rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-height: 11rem;
+}
+.chain__cell:last-child { border-right: 0; margin-right: 0; }
+.chain__role {
+  font-family: var(--body);
+  font-size: 0.78rem;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.chain__role::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-2);
+  background: transparent;
+}
+.chain__cell--helper .chain__role::before { background: var(--blue); border-color: var(--blue); }
+.chain__cell--stop .chain__role::before { background: var(--lime); border-color: var(--ink); }
+.chain__cell--stop .chain__role { color: var(--ink); font-weight: 500; }
+.chain__name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-transform: lowercase;
+  color: var(--ink);
+  margin: 0;
+}
+.chain__cell--stop .chain__name { color: var(--ink); }
+.chain__what {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.chain__cell--stop {
+  background: linear-gradient(to bottom, rgba(150,230,80,0.16), rgba(150,230,80,0.04));
+  padding-left: 0.9rem;
+}
+.chain__key {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
+  margin: 1rem 0 0;
+  font-family: var(--body);
+  font-size: 0.83rem;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: var(--ink-2);
+  list-style: none; padding: 0;
+}
+.chain__key li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.chain__key i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.chain__key i.is-helper { background: var(--blue); }
+.chain__key i.is-stop { background: var(--lime); border: 1px solid var(--ink); }
+@media (max-width: 1100px) {
+  .chain { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .chain__cell { min-height: 0; }
+  .chain__cell:nth-child(4) { border-right: 0; margin-right: 0; }
+  .chain__cell:nth-child(-n+4) { border-bottom: 1px solid var(--rule); }
+}
+@media (max-width: 640px) {
+  .chain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chain__cell:nth-child(4) { border-right: 1px solid var(--rule); margin-right: 1rem; }
+  .chain__cell:nth-child(even) { border-right: 0; margin-right: 0; }
+  .chain__cell:nth-child(-n+6) { border-bottom: 1px solid var(--rule); }
+  .chain__cell:last-child { grid-column: 1 / -1; }
+}
+
+/* the kit · nine pieces as a hairline grid */
+.kit {
+  list-style: none; margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+}
+.kit__item {
+  padding: 1.25rem 1.5rem 1.4rem 0;
+  border-bottom: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  margin-right: 1.5rem;
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 0.4rem 0.5rem;
+  align-content: start;
+}
+.kit__item:nth-child(3n) { border-right: 0; margin-right: 0; }
+.kit__n {
+  grid-row: 1 / span 2;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--blue);
+  opacity: 0.55;
+  padding-top: 0.15rem;
+}
+.kit__name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-transform: lowercase;
+  color: var(--ink);
+  margin: 0;
+}
+.kit__what {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+@media (max-width: 900px) {
+  .kit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kit__item:nth-child(3n) { border-right: 1px solid var(--rule); margin-right: 1.5rem; }
+  .kit__item:nth-child(2n) { border-right: 0; margin-right: 0; }
+}
+@media (max-width: 560px) {
+  .kit { grid-template-columns: minmax(0, 1fr); }
+  .kit__item, .kit__item:nth-child(3n) { border-right: 0; margin-right: 0; }
+}
+
+/* fig. b · what testing showed: three quiet plates, the limit beside each number */
+.tests {
+  list-style: none; margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.tests__cell {
+  padding: 1.5rem 1.5rem 1.6rem 0;
+  border-right: 1px solid var(--rule);
+  margin-right: 1.5rem;
+  display: flex; flex-direction: column; gap: 0.6rem;
+}
+.tests__cell:last-child { border-right: 0; margin-right: 0; }
+.tests__n {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 4vw, 3.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  margin: 0;
+}
+.tests__n span { font-size: 0.45em; color: var(--ink-2); font-weight: 700; letter-spacing: -0.02em; margin-left: 0.1em; }
+.tests__cell:nth-child(2) .tests__n { color: var(--blue); }
+.tests__cell:nth-child(3) .tests__n { color: var(--magenta-ink); }
+.tests__what {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 34ch;
+}
+.tests__limit {
+  margin: 0.2rem 0 0;
+  padding-left: 0.9rem;
+  border-left: 1px dotted var(--ink-2);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 36ch;
+}
+.tests__limit b { font-weight: 500; color: var(--ink); }
+@media (max-width: 820px) {
+  .tests { grid-template-columns: minmax(0, 1fr); }
+  .tests__cell { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--rule); }
+  .tests__cell:last-child { border-bottom: 0; }
+}
+
+/* fig. c · the prompt library, before and after: a software mockup, so
+   JetBrains Mono is allowed inside the window and nowhere else */
+.library {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.library__pane {
+  border: 1px solid var(--rule);
+  border-radius: var(--r-card);
+  background: var(--white);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.library__chrome {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper-2);
+  font-family: var(--body);
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: var(--ink-2);
+}
+.library__chrome b { font-weight: 500; color: var(--ink); }
+.library__pane--after .library__chrome b { color: var(--blue); }
+.library__body { padding: 1.25rem 1.25rem 1.4rem; display: grid; gap: 0.75rem; align-content: start; flex: 1; }
+.library__h { margin: 0; font-family: var(--body); font-weight: 600; font-size: 1rem; color: var(--ink); line-height: 1.35; }
+.library__pane--after .library__h { font-family: var(--display); font-weight: 700; font-size: 1.4rem; letter-spacing: -0.02em; text-transform: lowercase; }
+.library__p { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--ink); }
+.library__prompt {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  background: var(--paper-2);
+  border-radius: var(--r-sm);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+  white-space: pre-wrap;
+}
+.library__row {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+.library__btn {
+  flex: none;
+  font-family: var(--body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--white);
+}
+.library__fold {
+  font-family: var(--body);
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--rule);
+}
+.library__foot {
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--body);
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+  background: var(--paper);
+}
+.library__foot b { font-weight: 500; color: var(--ink); }
+@media (max-width: 820px) {
+  .library { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* what went wrong · numbered fixes */
+.fixes {
+  list-style: none; margin: 0; padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.fixes__item {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem 2rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.fixes__n {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--magenta);
+  padding-top: 0.1rem;
+}
+.fixes__was, .fixes__now { margin: 0; font-size: 0.95rem; line-height: 1.55; }
+.fixes__was { color: var(--ink-2); }
+.fixes__now { color: var(--ink); }
+.fixes__was::before, .fixes__now::before {
+  display: block;
+  font-family: var(--body);
+  font-size: 0.78rem;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: var(--ink-2);
+  margin-bottom: 0.25rem;
+}
+.fixes__was::before { content: 'what went wrong'; }
+.fixes__now::before { content: 'what i changed'; color: var(--magenta-ink); }
+@media (max-width: 820px) {
+  .fixes__item { grid-template-columns: 3rem minmax(0, 1fr); }
+  .fixes__now { grid-column: 2; }
+}
+
+/* the decision · dark band, three moves */
+.decision {
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(4rem, 8vw, 7rem) var(--pad-x);
+}
+.decision__inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 2.5rem 5rem;
+  align-items: start;
+}
+.decision__kicker {
+  font-family: var(--body);
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: var(--lime);
+  padding-top: 0.6rem;
+  border-top: 2px solid var(--lime);
+  width: fit-content;
+  display: block;
+  margin-bottom: 1.25rem;
+}
+.decision__h {
+  margin: 0 0 1.25rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+  color: var(--white);
+}
+.decision__h em { font-style: italic; color: var(--lime); }
+.decision__p { margin: 0 0 1rem; max-width: 46ch; line-height: 1.6; color: rgba(251,252,249,0.75); }
+.decision__p:last-child { margin-bottom: 0; }
+.moves { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(251,252,249,0.2); counter-reset: move; }
+.moves__item {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid rgba(251,252,249,0.14);
+}
+.moves__n {
+  grid-row: 1 / span 2;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--lime);
+}
+.moves__name {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-transform: lowercase;
+  color: var(--white);
+}
+.moves__what { margin: 0; font-size: 0.95rem; line-height: 1.55; color: rgba(251,252,249,0.7); max-width: 52ch; }
+.moves__item--idea .moves__n { color: rgba(251,252,249,0.35); }
+.moves__item--idea .moves__name { color: rgba(251,252,249,0.6); }
+.moves__item--idea .moves__name small {
+  font-family: var(--body); font-weight: 400; font-size: 0.75rem; letter-spacing: 0;
+  color: rgba(251,252,249,0.45); margin-left: 0.5rem; vertical-align: middle;
+}
+@media (max-width: 900px) {
+  .decision__inner { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* results: the page's own claim line */
+.results__claims {
+  margin: 1.5rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 3rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.results__claims p { margin: 0; }
+.results__claims b {
+  display: block;
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 0.83rem;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+@media (max-width: 640px) { .results__claims { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">skip to content</a>
+
+<div class="specimen-edge" aria-hidden="true"></div>
+
+<!-- Nav -->
+<header class="nav">
+  <a class="nav__mark" href="../index.html">
+    <span class="cd-name">emily green<span class="cd-name__dot">.</span></span>
+  </a>
+  <nav class="nav__links">
+    <a href="../approach.html">approach</a>
+    <a href="../work.html">work</a>
+    <a href="../labs.html">labs</a>
+    <a href="../about.html">about</a>
+    <a href="../contact.html" class="nav__cta">contact</a>
+  </nav>
+</header>
+
+<!-- Case hero -->
+<section id="main" class="casehero" data-log="001 — dossier opened">
+  <a class="casehero__back" href="../work.html">
+    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M19 12H5m0 0l6-6m-6 6l6 6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+    <span>back to work</span>
+  </a>
+
+  <div class="casehero__stamp">
+    <span>specimen s.008</span>
+    <b>ENG-AFFIRM</b>
+    <span>native ai workflows · 2026</span>
+  </div>
+
+  <span class="casehero__client">affirm</span>
+  <h1 class="casehero__h">
+    ai workflows built so a team<br />
+    can run <span class="nowrap"><em>more efficiently.</em></span>
+  </h1>
+  <p class="casehero__lede">
+    A learning team needed to work faster with AI and had no engineers
+    to build with. I developed native AI workflows inside the tools they
+    already use: Claude skills chained with human stops, a prompt library
+    anyone can start from, a coach for the next person, and a written
+    handoff. Then the harder call: which piece to roll out, and which to
+    hold.
+  </p>
+
+  <a class="casehero__try" href="#chain">
+    <span class="casehero__try-dot" aria-hidden="true"></span>
+    <span>see how the chain runs</span>
+    <small>fig. a · two stops</small>
+    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 5v14m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+  </a>
+  <ul class="casehero__tags">
+    <li>native ai workflow development</li>
+    <li>team enablement</li>
+    <li>claude skills</li>
+    <li>prompt library</li>
+    <li>human checkpoints</li>
+    <li>written handoff</li>
+  </ul>
+</section>
+
+<!-- Challenge / Approach / Solution · editorial spread -->
+<section class="casebody" data-log="002 — subject reads the brief">
+  <article class="caseblock caseblock--left">
+    <span class="caseblock__num">01</span>
+    <div class="caseblock__body">
+      <span class="caseblock__kicker">the challenge</span>
+      <h2 class="caseblock__h">
+        Forty-eight hours.<br />
+        No engineers.<br />
+        A team new to building with AI.
+      </h2>
+      <p>
+        The ask was speed: courses, and updates to them, in about two
+        days. The team had AI access and goodwill, but no workflow. Each
+        person prompted their own way, and the work stayed manual and
+        repeated: size a request, write a needs assessment and a brief,
+        build a facilitator guide, a workbook, storyboards, QA all of it,
+        and keep a set of recurring decks current.
+      </p>
+      <p>
+        Updating one recurring new-hire deck set meant changing the same
+        facilitator, time and photo across 114 slides and their speaker
+        notes, in files that ran to about 115 MB. A clever prompt would
+        not fix that. The team needed workflows it could own: built in
+        its own tools, checkable, and runnable by whoever came next.
+      </p>
+    </div>
+  </article>
+
+  <article class="caseblock caseblock--right">
+    <span class="caseblock__num">02</span>
+    <div class="caseblock__body">
+      <span class="caseblock__kicker">the approach</span>
+      <h2 class="caseblock__h">
+        Native, not bolted on.<br />
+        A person at every stop.
+      </h2>
+      <p>
+        I was the sole designer and builder, with no engineering support.
+        So I built where the team already works: Claude skills for the
+        steps, Notion for the library, Google Docs in the team's own
+        template for the output. Each skill is a small helper that sees
+        only what it needs, chained with a person approving at two stops.
+        Nothing posts, sends or publishes on its own.
+      </p>
+      <p>
+        To make it trustworthy for people who did not build it, I avoided
+        grading my own work. Separate helpers that never saw each other's
+        output built answer keys and ran the steps, then I compared.
+        Everything ran on fictional programs first, so mistakes cost
+        nothing. And every page lists what was proven and what was not,
+        so the team inherits the limits along with the tools.
+      </p>
+    </div>
+  </article>
+
+  <article class="caseblock caseblock--left">
+    <span class="caseblock__num">03</span>
+    <div class="caseblock__body">
+      <span class="caseblock__kicker">the solution</span>
+      <h2 class="caseblock__h">
+        Nine skills. A library. A coach.<br />
+        And a handoff the team can run from.
+      </h2>
+      <p>
+        A kit that takes a project from request to a checked first draft:
+        sizing, brief, session design, guide and workbook, storyboard,
+        QA, slide content, and a deck-update script for the recurring
+        decks. A 24-entry prompt library in Notion where every entry opens
+        with "Start here" and a copy button. A coach skill that walks a
+        new person through a practice run before they touch real work.
+      </p>
+      <p>
+        Plus one-page how-tos, templates, a standard folder setup, and a
+        written handoff before I left. The test of a team workflow is
+        whether the team runs faster with it than without it, and keeps
+        running after the builder moves on. This one was built to, with a
+        recommendation about which piece was ready to roll out and which
+        was not.
+      </p>
+    </div>
+  </article>
+</section>
+
+<!-- fig. a · the chain -->
+<section class="figsec" id="chain" data-log="003 — fig. a · the chain">
+  <header class="figsec__head">
+    <span class="figsec__kicker">how it runs</span>
+    <div>
+      <h2 class="figsec__h">one request in. a checked draft out. <em>two stops between.</em></h2>
+      <p class="figsec__p">
+        The facilitator guide chain, from a project brief to a checked
+        guide and workbook. Each step is done by a separate helper session
+        that sees only what it needs. Anyone on the team can run it with
+        one line. The person decides twice, and nothing is created, sent
+        or published until they say so.
+      </p>
+    </div>
+  </header>
+
+  <figure class="plate">
+    <figcaption class="plate__cap"><b>fig. a</b> the facilitator guide chain, as tested on made-up programs</figcaption>
+    <ol class="chain">
+      <li class="chain__cell">
+        <span class="chain__role">a person</span>
+        <h3 class="chain__name">project brief</h3>
+        <p class="chain__what">Handed over with one line.</p>
+      </li>
+      <li class="chain__cell chain__cell--helper">
+        <span class="chain__role">helper · 1</span>
+        <h3 class="chain__name">design</h3>
+        <p class="chain__what">The brief becomes an activity list.</p>
+      </li>
+      <li class="chain__cell chain__cell--helper">
+        <span class="chain__role">helper · 2</span>
+        <h3 class="chain__name">source check</h3>
+        <p class="chain__what">Does the list match the brief?</p>
+      </li>
+      <li class="chain__cell chain__cell--stop">
+        <span class="chain__role">stop 1</span>
+        <h3 class="chain__name">approve the plan</h3>
+        <p class="chain__what">One decision, with buttons. Nothing moves until it is made.</p>
+      </li>
+      <li class="chain__cell chain__cell--helper">
+        <span class="chain__role">helper · 3</span>
+        <h3 class="chain__name">build</h3>
+        <p class="chain__what">Facilitator guide and participant workbook.</p>
+      </li>
+      <li class="chain__cell chain__cell--helper">
+        <span class="chain__role">helper · 4</span>
+        <h3 class="chain__name">consistency check</h3>
+        <p class="chain__what">Do the two files agree with each other?</p>
+      </li>
+      <li class="chain__cell chain__cell--stop">
+        <span class="chain__role">stop 2</span>
+        <h3 class="chain__name">review and decide fixes</h3>
+        <p class="chain__what">The person reads the check and chooses what to fix.</p>
+      </li>
+    </ol>
+    <ul class="chain__key" aria-label="key">
+      <li><i class="is-helper" aria-hidden="true"></i>done by a helper</li>
+      <li><i class="is-stop" aria-hidden="true"></i>a person decides</li>
+    </ul>
+  </figure>
+</section>
+
+<!-- the kit -->
+<section class="figsec figsec--alt" data-log="004 — the kit · nine pieces">
+  <header class="figsec__head">
+    <span class="figsec__kicker">what the team inherits</span>
+    <div>
+      <h2 class="figsec__h">nine pieces, each one <em>small enough to trust.</em></h2>
+      <p class="figsec__p">
+        Every skill does one job and hands off. That is what makes the
+        chain checkable, and what makes it teachable: a separate helper
+        can audit each step, a person can see exactly where a draft went
+        wrong, and a new teammate can learn one piece at a time.
+      </p>
+    </div>
+  </header>
+
+  <ol class="kit">
+    <li class="kit__item">
+      <span class="kit__n">01</span>
+      <h3 class="kit__name">project start</h3>
+      <p class="kit__what">Sizes a request, drafts the needs assessment and the project brief.</p>
+    </li>
+    <li class="kit__item">
+      <span class="kit__n">02</span>
+      <h3 class="kit__name">facilitator guide chain</h3>
+      <p class="kit__what">Designs a session, builds the guide and workbook, then a separate helper checks them. A person approves at two stops.</p>
+    </li>
+    <li class="kit__item">
+      <span class="kit__n">03</span>
+      <h3 class="kit__name">storyboard chain</h3>
+      <p class="kit__what">Turns a folder of discovery notes into a storyboard in the team template, and can update it without losing edits.</p>
+    </li>
+    <li class="kit__item">
+      <span class="kit__n">04</span>
+      <h3 class="kit__name">qa check</h3>
+      <p class="kit__what">Reviews a storyboard or HTML file against voice and HTML standards. A second helper audits the review.</p>
+    </li>
+    <li class="kit__item">
+      <span class="kit__n">05</span>
+      <h3 class="kit__name">slide content</h3>
+      <p class="kit__what">Turns approved content into slide text, speaker notes and a source line per slide.</p>
+    </li>
+    <li class="kit__item">
+      <span class="kit__n">06</span>
+      <h3 class="kit__name">html interactive</h3>
+      <p class="kit__what">Builds and checks e-learning HTML interactives.</p>
+    </li>
+    <li class="kit__item">
+      <span class="kit__n">07</span>
+      <h3 class="kit__name">deck update</h3>
+      <p class="kit__what">A Sheet and a script that fill recurring decks from an agenda, on copies, never the originals.</p>
+    </li>
+    <li class="kit__item">
+      <span class="kit__n">08</span>
+      <h3 class="kit__name">prompt library</h3>
+      <p class="kit__what">24 entries in Notion. Each opens with "Start here" and a copy button.</p>
+    </li>
+    <li class="kit__item">
+      <span class="kit__n">09</span>
+      <h3 class="kit__name">coach</h3>
+      <p class="kit__what">Walks a new person through a practice run before they touch real work.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- fig. b · what testing showed -->
+<section class="figsec" data-log="005 — fig. b · what testing showed">
+  <header class="figsec__head">
+    <span class="figsec__kicker">what testing showed</span>
+    <div>
+      <h2 class="figsec__h">the numbers, <em>with their limits attached.</em></h2>
+      <p class="figsec__p">
+        All runs used made-up content or copies of real files. One person
+        ran everything. Each result below carries what it does not prove,
+        because a number without its limit is a claim I would not make in
+        a stakeholder room either.
+      </p>
+    </div>
+  </header>
+
+  <figure class="plate">
+    <figcaption class="plate__cap"><b>fig. b</b> three tests, three numbers, three limits</figcaption>
+    <ul class="tests">
+      <li class="tests__cell">
+        <p class="tests__n">56 <span>of 56</span></p>
+        <p class="tests__what">Definite changes found across three update tests on a fictional program: a timing change, a rename, a new slide. No wrong changes.</p>
+        <p class="tests__limit"><b>Limit.</b> Two independent helpers per test, then compared by me. A chain run on a second fictional program missed one dependent line, which led to a prompt fix.</p>
+      </li>
+      <li class="tests__cell">
+        <p class="tests__n">53 <span>min</span></p>
+        <p class="tests__what">From first request to checked Google Docs for a new live session, sized Medium. My usual estimate for the same steps: 52 to 144 hours.</p>
+        <p class="tests__limit"><b>Limit.</b> Not a time-saved claim. The made-up run had no stakeholder rounds, waiting or rework, and the usual times probably include them. No manual baseline was timed.</p>
+      </li>
+      <li class="tests__cell">
+        <p class="tests__n">67 <span>sec</span></p>
+        <p class="tests__what">To update two recurring decks on copies. 79 rows OK, 0 not OK. Placeholders round-tripped the same on 114 slides and on 36.</p>
+        <p class="tests__limit"><b>Limit.</b> Run in the wrong order, the same script gave 4 OK and 54 not OK. That is why the order became a stop, and part of why it was not ready to roll out.</p>
+      </li>
+    </ul>
+    <p class="plate__note">
+      <b>What the checks caught on the 53-minute run:</b> 2 real mismatches,
+      8 wording differences, 8 unmarked inferences and 5 marked ones.
+      <b>Not yet shown:</b> a second person running it, real content, or
+      time saved on real projects.
+    </p>
+  </figure>
+</section>
+
+<!-- fig. c · the prompt library -->
+<section class="figsec figsec--alt" data-log="006 — fig. c · prompt library before and after">
+  <header class="figsec__head">
+    <span class="figsec__kicker">the library · where the team starts</span>
+    <div>
+      <h2 class="figsec__h">the first thing on every page is <em>the thing to do.</em></h2>
+      <p class="figsec__p">
+        A workflow a team will actually use has to be easier to start than
+        the old way. The library's entries buried the one sentence you
+        needed under a forty-line prompt, and output arrived as plain text
+        files nobody reads. I added in-chat previews, a step that builds
+        Google Docs in the team's template, and a "Start here" block with
+        a copy button at the top of every entry. That change made 17
+        entries faster to start.
+      </p>
+    </div>
+  </header>
+
+  <figure class="plate">
+    <figcaption class="plate__cap"><b>fig. c</b> one library entry, before and after. Entries recreated with made-up content.</figcaption>
+    <div class="library">
+      <div class="library__pane library__pane--before">
+        <div class="library__chrome"><b>before</b><span>library entry · guide chain</span></div>
+        <div class="library__body">
+          <p class="library__h">First time? Set it up once: see another page.</p>
+          <p class="library__p">Say this first: "Run the guide chain on brief.md." Use the full prompt below only if you can't load the skill.</p>
+          <pre class="library__prompt">You are a learning designer. Write for the people who will use the material, in plain language...
+(about 40 more lines)</pre>
+        </div>
+        <p class="library__foot"><b>To start:</b> hop to another page, select a sentence by hand, scroll past a long prompt.</p>
+      </div>
+      <div class="library__pane library__pane--after">
+        <div class="library__chrome"><b>after</b><span>library entry · guide chain</span></div>
+        <div class="library__body">
+          <p class="library__h">start here</p>
+          <p class="library__p">1. Download the skill. 2. Click a button and paste it into the chat.</p>
+          <div class="library__row"><span>Install the skills from the zip files in this folder.</span><span class="library__btn">copy prompt</span></div>
+          <div class="library__row"><span>Run the guide chain on brief.md.</span><span class="library__btn">copy prompt</span></div>
+          <p class="library__fold">The long prompt is collapsed underneath as a backup.</p>
+        </div>
+        <p class="library__foot"><b>To start:</b> one click, one paste.</p>
+      </div>
+    </div>
+  </figure>
+</section>
+
+<!-- what went wrong -->
+<section class="figsec" data-log="007 — what went wrong, and what changed">
+  <header class="figsec__head">
+    <span class="figsec__kicker">what went wrong</span>
+    <div>
+      <h2 class="figsec__h">four things broke. <em>four things changed.</em></h2>
+      <p class="figsec__p">
+        A workflow nobody has tripped over is a workflow nobody has used.
+        These are the trips, in the order I hit them.
+      </p>
+    </div>
+  </header>
+
+  <ol class="fixes">
+    <li class="fixes__item">
+      <span class="fixes__n">1</span>
+      <p class="fixes__was">The first stops asked questions that looked like required answers. People hesitated instead of deciding.</p>
+      <p class="fixes__now">One decision per stop, with buttons.</p>
+    </li>
+    <li class="fixes__item">
+      <span class="fixes__n">2</span>
+      <p class="fixes__was">Output landed as plain text files nobody on the team reads.</p>
+      <p class="fixes__now">In-chat previews, plus a step that builds Google Docs in the team's own template.</p>
+    </li>
+    <li class="fixes__item">
+      <span class="fixes__n">3</span>
+      <p class="fixes__was">A page-break limitation in Google Docs dropped every approach I tried. Thirteen variants.</p>
+      <p class="fixes__now">Three page breaks stay manual. I documented it instead of hiding it.</p>
+    </li>
+    <li class="fixes__item">
+      <span class="fixes__n">4</span>
+      <p class="fixes__was">Early on, I overstated what the deck-update connector needed.</p>
+      <p class="fixes__now">A peer challenged it. I corrected it in writing and kept the correction in the record.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- the decision · dark band -->
+<section class="decision" data-log="008 — the key decision · where not to automate">
+  <div class="decision__inner">
+    <div>
+      <span class="decision__kicker">the key decision</span>
+      <h2 class="decision__h">the script worked. <em>i still said no.</em></h2>
+      <p class="decision__p">
+        The deck-update script passed its tests and was still wrong to
+        roll out. It needed a multi-tab Sheet, a script pasted in by
+        hand, steps that had to run in order, and an owner. The inputs
+        were not standard and nobody owned it yet.
+      </p>
+      <p class="decision__p">
+        So the recommendation was a sequence, not a tool. For a team,
+        process comes before automation: standard inputs and an owner
+        first, then the script. That was the most useful thing I learned
+        on this project.
+      </p>
+    </div>
+    <ol class="moves">
+      <li class="moves__item">
+        <span class="moves__n">1</span>
+        <h3 class="moves__name">gather</h3>
+        <p class="moves__what">Collect the real workflows first: how people actually build and update decks, not how the process doc says they do.</p>
+      </li>
+      <li class="moves__item">
+        <span class="moves__n">2</span>
+        <h3 class="moves__name">standardize</h3>
+        <p class="moves__what">Make the repeatable assets repeatable. One block per person, one time format, speaker notes without names.</p>
+      </li>
+      <li class="moves__item">
+        <span class="moves__n">3</span>
+        <h3 class="moves__name">automate</h3>
+        <p class="moves__what">Then, and only then. Start with the company's brand-approved deck prompt and team-built templates per program, new content first, edits second. Keep the Sheet and script as the backup.</p>
+      </li>
+      <li class="moves__item moves__item--idea">
+        <span class="moves__n">4</span>
+        <h3 class="moves__name">replace the agenda <small>idea · untested</small></h3>
+        <p class="moves__what">Swap the agenda as the vehicle for change for a short form feeding a Sheet that Claude reads.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Results -->
+<section class="results" data-log="009 — results · handed off in writing">
+  <header class="results__head">
+    <span class="results__kicker">the results</span>
+    <h2 class="results__h">
+      built for a team.<br />
+      <em>handed off in writing.</em>
+    </h2>
+  </header>
+
+  <dl class="results__grid">
+    <div>
+      <dt>reusable skills, each with a how-to</dt>
+      <dd>9<span>/</span></dd>
+    </div>
+    <div>
+      <dt>prompt library entries, each with a start here</dt>
+      <dd>24<span>/</span></dd>
+    </div>
+    <div>
+      <dt>coach skill that trains the next person</dt>
+      <dd>1<span>/</span></dd>
+    </div>
+    <div class="results__grid-word">
+      <dt>human stops in every chain, nothing publishes itself</dt>
+      <dd>two<br/>stops</dd>
+    </div>
+  </dl>
+
+  <ul class="results__stack">
+    <li>native ai workflow development</li>
+    <li>claude skills</li>
+    <li>prompt library</li>
+    <li>coach skill</li>
+    <li>independent checks</li>
+    <li>google docs in the team template</li>
+    <li>one-page how-tos</li>
+    <li>written handoff</li>
+  </ul>
+
+  <p class="results__standards"><b>held to</b><span>humans decide</span><span>built in the team's own tools</span><span>made-up content first</span><span>every page says what is untested</span></p>
+
+  <div class="results__claims">
+    <p><b>what this page claims</b>A working, tested, documented set of native AI workflows a team can run: nine skills with human checkpoints, a 24-entry library, a coach, a written handoff, and a clear recommendation. And 53 minutes to a checked draft on the made-up case, with the limits stated beside it.</p>
+    <p><b>what it does not claim</b>Hours saved on real projects, a quality improvement, or adoption by the team. One person ran everything. Nobody else has run it yet. A stronger case study needs a timed real run and a second person's hands on it.</p>
+  </div>
+</section>
+
+<!-- Closing card -->
+<section class="closing" id="contact" data-log="010 — end of dossier · chain to next">
+  <div class="closing__card">
+    <div class="closing__stamp" aria-hidden="true">
+      <svg class="cd-stamp-mark" viewBox="0 0 90 60" aria-hidden="true">
+        <path class="cd-stamp-mark__fill" fill-rule="evenodd"
+          d="M 5 30 a 25 25 0 1 0 50 0 a 25 25 0 1 0 -50 0 M 35 30 a 25 25 0 1 0 50 0 a 25 25 0 1 0 -50 0"/>
+      </svg>
+      <small>end of dossier</small>
+      <small>ENG-AFFIRM</small>
+    </div>
+    <div class="closing__body">
+      <span class="closing__kicker">next field note</span>
+      <h2 class="closing__h">
+        read the next<br />
+        <em>case file.</em>
+      </h2>
+      <p class="closing__p">
+        Each case file follows the same line: the behavior that had to move, what I built, and what got measured.
+      </p>
+      <a class="closing__cta" href="../work.html">
+        <span>all case files</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      </a>
+      <span class="closing__email">hello@caboodledesign.info</span>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot__row">
+    <span class="foot__mark">emily green<span class="cd-name__dot">.</span></span>
+    <span class="foot__tag">strategy, media, and behavioral science — it's the whole caboodle</span>
+  </div>
+  <div class="foot__cols">
+    <div>
+      <h4>navigation</h4>
+      <ul>
+        <li><a href="../approach.html">approach</a></li>
+        <li><a href="../work.html">work</a></li>
+        <li><a href="../labs.html">labs</a></li>
+        <li><a href="../about.html">about</a></li>
+        <li><a href="../field-notes.html">field notes</a></li>
+        <li><a href="../resources.html">free resources</a></li>
+        <li><a href="../design-system.html">design system</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>get in touch</h4>
+      <ul>
+        <li><a href="../contact.html">contact</a></li>
+        <li><a href="mailto:hello@caboodledesign.info">hello@caboodledesign.info</a></li>
+        <li><a href="https://www.tiktok.com/@caboodledesign" target="_blank" rel="noopener">@caboodledesign</a></li>
+        <li><a href="https://www.linkedin.com/in/emilygreen77/" target="_blank" rel="noopener">linkedin</a></li>
+        <li><a href="https://community.maestrolearning.com/feed" target="_blank" rel="noopener">maestro community</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__row foot__row--small">
+    <span>&copy; 2026 emily green</span>
+    <span class="foot__credit">built by emily green in claude code</span>
+    <span class="foot__location">grand rapids, mi</span>
+  </div>
+</footer>
+
+<script src="../script.js?v=20261206a" defer></script>
+</body>
+</html>
