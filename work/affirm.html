@@ -129,95 +129,154 @@
 }
 .plate__note b { color: var(--ink); font-weight: 500; }
 
-/* fig. a · the chain: seven cells on one rail, person stops marked */
-.chain {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* fig. a · the chain as a runnable rail. One line, seven marks, one
+   document token that moves helper to helper and waits at the stops for
+   the visitor. Works as a static diagram without JavaScript; the .is-js
+   class turns on the pending/done states and the controls. */
+.rail { position: relative; padding-top: 1.5rem; }
+.rail__nodes {
+  list-style: none; margin: 0; padding: 0;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-  counter-reset: step;
-}
-.chain__cell {
-  padding: 1.1rem 1rem 1.4rem 0;
-  border-right: 1px solid var(--rule);
-  margin-right: 1rem;
+  gap: 0 1rem;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  min-height: 11rem;
 }
-.chain__cell:last-child { border-right: 0; margin-right: 0; }
-.chain__role {
-  font-family: var(--body);
-  font-size: 0.78rem;
-  letter-spacing: 0;
-  text-transform: lowercase;
+.rail__line {
+  position: absolute; left: 0; right: 0; top: 14px;
+  height: 2px; background: var(--rule);
+}
+.rail__fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--blue); transition: width 0.7s var(--ease), height 0.7s var(--ease); }
+.rail__node { position: relative; padding: 2.4rem 0 1rem; min-width: 0; display: grid; gap: 0.35rem; align-content: start; }
+.rail__mark {
+  position: absolute; top: 0; left: 0;
+  width: 30px; height: 30px; display: grid; place-items: center;
+}
+.rail__mark::before {
+  content: ''; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--paper); border: 2px solid var(--ink-2);
+  transition: background var(--t-ui) var(--ease), border-color var(--t-ui) var(--ease), transform var(--t-ui) var(--ease);
+}
+.rail__node--helper .rail__mark::before { border-color: var(--blue); }
+.rail__node--stop .rail__mark::before {
+  width: 6px; height: 26px; border-radius: 3px;
+  background: var(--lime); border: 1px solid var(--ink);
+}
+.rail__who {
+  font-family: var(--body); font-size: 0.76rem; letter-spacing: 0; text-transform: lowercase;
   color: var(--ink-2);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
 }
-.chain__role::before {
-  content: '';
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  border: 1px solid var(--ink-2);
-  background: transparent;
-}
-.chain__cell--helper .chain__role::before { background: var(--blue); border-color: var(--blue); }
-.chain__cell--stop .chain__role::before { background: var(--lime); border-color: var(--ink); }
-.chain__cell--stop .chain__role { color: var(--ink); font-weight: 500; }
-.chain__name {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  text-transform: lowercase;
-  color: var(--ink);
+.rail__node--stop .rail__who { color: var(--ink); font-weight: 500; }
+.rail__name {
   margin: 0;
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(1rem, 1.35vw, 1.2rem); letter-spacing: -0.02em; line-height: 1.1;
+  text-transform: lowercase; color: var(--ink);
 }
-.chain__cell--stop .chain__name { color: var(--ink); }
-.chain__what {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.45;
-  color: var(--ink-2);
+.rail__sees, .rail__makes {
+  margin: 0; font-size: 0.82rem; line-height: 1.45; color: var(--ink-2);
 }
-.chain__cell--stop {
-  background: linear-gradient(to bottom, rgba(150,230,80,0.16), rgba(150,230,80,0.04));
-  padding-left: 0.9rem;
+.rail__sees b, .rail__makes b {
+  font-weight: 500; color: var(--ink);
+  background: var(--paper-2); padding: 0.05em 0.35em; border-radius: 3px; white-space: nowrap;
 }
-.chain__key {
-  display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
-  margin: 1rem 0 0;
-  font-family: var(--body);
-  font-size: 0.83rem;
-  letter-spacing: 0;
-  text-transform: lowercase;
-  color: var(--ink-2);
-  list-style: none; padding: 0;
+.rail__makes { padding-top: 0.25rem; border-top: 1px dotted var(--rule); margin-top: 0.2rem; }
+.rail__makes b { background: #D9E6F0; }
+.rail__node--stop .rail__makes b { background: #EFFBE5; }
+.rail__btns { display: none; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+.rail.is-js .rail__btns.is-open { display: flex; }
+.rail__btn {
+  font-family: var(--body); font-size: 0.8rem; font-weight: 600; letter-spacing: 0; text-transform: lowercase;
+  padding: 0.5rem 0.85rem; border-radius: var(--r-pill);
+  background: var(--lime); color: var(--ink); border: 1px solid var(--ink);
+  cursor: pointer; line-height: 1;
+  transition: background var(--t-micro) var(--ease), color var(--t-micro) var(--ease);
 }
-.chain__key li { display: inline-flex; align-items: center; gap: 0.45rem; }
-.chain__key i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-.chain__key i.is-helper { background: var(--blue); }
-.chain__key i.is-stop { background: var(--lime); border: 1px solid var(--ink); }
-@media (max-width: 1100px) {
-  .chain { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .chain__cell { min-height: 0; }
-  .chain__cell:nth-child(4) { border-right: 0; margin-right: 0; }
-  .chain__cell:nth-child(-n+4) { border-bottom: 1px solid var(--rule); }
+.rail__btn:hover, .rail__btn:focus-visible { background: var(--ink); color: var(--white); }
+.rail__btn:focus-visible { outline: 2px solid var(--magenta); outline-offset: 3px; }
+.rail__btn--quiet { background: var(--paper); }
+.rail__btn[hidden] { display: none; }
+
+/* the token: a small document that travels the rail */
+.rail__token {
+  position: absolute; left: 0; top: 0; z-index: 2;
+  width: 22px; height: 26px;
+  transform: translate(-100px, -100px);
+  transition: transform 0.7s var(--ease), opacity var(--t-ui) var(--ease);
+  opacity: 0; pointer-events: none;
 }
-@media (max-width: 640px) {
-  .chain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .chain__cell:nth-child(4) { border-right: 1px solid var(--rule); margin-right: 1rem; }
-  .chain__cell:nth-child(even) { border-right: 0; margin-right: 0; }
-  .chain__cell:nth-child(-n+6) { border-bottom: 1px solid var(--rule); }
-  .chain__cell:last-child { grid-column: 1 / -1; }
+.rail__token svg { display: block; width: 100%; height: 100%; }
+.rail.is-running .rail__token { opacity: 1; }
+
+/* controls + status */
+.rail__foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem;
+  margin-top: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--ink);
+}
+.rail__run {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  font-family: var(--body); font-size: 0.9rem; font-weight: 600; letter-spacing: 0; text-transform: lowercase;
+  padding: 0.75rem 1.2rem; border-radius: var(--r-pill);
+  background: var(--ink); color: var(--white); border: 0; cursor: pointer; line-height: 1;
+  transition: background var(--t-ui) var(--ease), color var(--t-ui) var(--ease);
+}
+.rail__run:hover, .rail__run:focus-visible { background: var(--lime); color: var(--ink); }
+.rail__run:focus-visible { outline: 2px solid var(--magenta); outline-offset: 3px; }
+.rail__run:disabled { opacity: 0.45; cursor: default; }
+.rail__run:disabled:hover { background: var(--ink); color: var(--white); }
+.rail__run-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
+.rail__run:hover .rail__run-dot { background: var(--ink); }
+.rail__status {
+  margin: 0; flex: 1 1 24ch;
+  font-family: var(--body); font-size: 0.9rem; line-height: 1.45; color: var(--ink);
+  min-height: 1.4em;
+}
+.rail__status.is-waiting { color: var(--ink); font-weight: 500; }
+.rail__status.is-waiting::before {
+  content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--lime); border: 1px solid var(--ink); margin-right: 0.5rem; vertical-align: 0.05em;
+  animation: rail-pulse 1.2s ease-in-out infinite;
+}
+.rail__key {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none;
+  font-family: var(--body); font-size: 0.8rem; letter-spacing: 0; text-transform: lowercase; color: var(--ink-2);
+}
+.rail__key li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.rail__key i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 2px solid var(--blue); }
+.rail__key i.is-stop { width: 5px; height: 14px; border-radius: 2px; background: var(--lime); border: 1px solid var(--ink); }
+.rail__key i.is-doc { width: 9px; height: 11px; border-radius: 1px; background: var(--white); border: 1.5px solid var(--ink); }
+
+/* states, only once JS is present */
+.rail.is-js .rail__node { transition: opacity var(--t-ui) var(--ease); }
+.rail.is-running .rail__node.is-pending { opacity: 0.45; }
+.rail.is-js .rail__node.is-pending .rail__makes,
+.rail.is-js .rail__node.is-active .rail__makes { visibility: hidden; }
+.rail.is-js .rail__node.is-active { opacity: 1; }
+.rail.is-js .rail__node.is-active .rail__mark::before { transform: scale(1.35); border-color: var(--blue); background: var(--blue); }
+.rail.is-js .rail__node.is-done .rail__mark::before { background: var(--blue); border-color: var(--blue); }
+.rail.is-js .rail__node--stop.is-done .rail__mark::before,
+.rail.is-js .rail__node--person.is-done .rail__mark::before { background: var(--ink); border-color: var(--ink); }
+.rail.is-js .rail__node--stop.is-waiting .rail__mark::before { animation: rail-pulse 1.2s ease-in-out infinite; }
+.rail.is-js .rail__node--stop.is-waiting { opacity: 1; }
+.rail.is-js .rail__node.is-active .rail__name { color: var(--blue); }
+.rail.is-js .rail__node--stop.is-waiting .rail__name { color: var(--ink); }
+@keyframes rail-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(150,230,80,0.0); }
+  50% { box-shadow: 0 0 0 6px rgba(150,230,80,0.55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail__token, .rail__fill, .rail__mark::before { transition: none; }
+  .rail__status.is-waiting::before, .rail.is-js .rail__node--stop.is-waiting .rail__mark::before { animation: none; }
+}
+
+/* narrow: the rail turns vertical, marks on the left */
+@media (max-width: 900px) {
+  .rail__nodes { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 0; }
+  .rail__line { left: 14px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+  .rail__fill { width: 100%; height: 0; }
+  .rail__node { padding: 0.6rem 0 1.35rem 2.9rem; }
+  .rail__mark { top: 0.55rem; }
+  .rail__node--stop .rail__mark::before { width: 26px; height: 6px; }
+  .rail__name { font-size: 1.1rem; }
 }
 
 /* the kit · nine pieces as a hairline grid */
@@ -752,47 +811,79 @@
   </header>
 
   <figure class="plate">
-    <figcaption class="plate__cap"><b>fig. a</b> the facilitator guide chain, as tested on made-up programs</figcaption>
-    <ol class="chain">
-      <li class="chain__cell">
-        <span class="chain__role">a person</span>
-        <h3 class="chain__name">project brief</h3>
-        <p class="chain__what">Handed over with one line.</p>
-      </li>
-      <li class="chain__cell chain__cell--helper">
-        <span class="chain__role">helper · 1</span>
-        <h3 class="chain__name">design</h3>
-        <p class="chain__what">The brief becomes an activity list.</p>
-      </li>
-      <li class="chain__cell chain__cell--helper">
-        <span class="chain__role">helper · 2</span>
-        <h3 class="chain__name">source check</h3>
-        <p class="chain__what">Does the list match the brief?</p>
-      </li>
-      <li class="chain__cell chain__cell--stop">
-        <span class="chain__role">stop 1</span>
-        <h3 class="chain__name">approve the plan</h3>
-        <p class="chain__what">One decision, with buttons. Nothing moves until it is made.</p>
-      </li>
-      <li class="chain__cell chain__cell--helper">
-        <span class="chain__role">helper · 3</span>
-        <h3 class="chain__name">build</h3>
-        <p class="chain__what">Facilitator guide and participant workbook.</p>
-      </li>
-      <li class="chain__cell chain__cell--helper">
-        <span class="chain__role">helper · 4</span>
-        <h3 class="chain__name">consistency check</h3>
-        <p class="chain__what">Do the two files agree with each other?</p>
-      </li>
-      <li class="chain__cell chain__cell--stop">
-        <span class="chain__role">stop 2</span>
-        <h3 class="chain__name">review and decide fixes</h3>
-        <p class="chain__what">The person reads the check and chooses what to fix.</p>
-      </li>
-    </ol>
-    <ul class="chain__key" aria-label="key">
-      <li><i class="is-helper" aria-hidden="true"></i>done by a helper</li>
+    <figcaption class="plate__cap"><b>fig. a</b> the facilitator guide chain. press run, then decide at the stops.</figcaption>
+    <div class="rail" data-rail>
+      <div class="rail__token" data-rail-token aria-hidden="true">
+        <svg viewBox="0 0 22 26" aria-hidden="true"><path d="M2 1.5h12l6 6V24.5H2z" fill="#fff" stroke="#282828" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 1.5v6h6" fill="#EFFBE5" stroke="#282828" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 12h10M6 16h10M6 20h6" stroke="#96E650" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <ol class="rail__nodes">
+        <div class="rail__line" aria-hidden="true"><i class="rail__fill" data-rail-fill></i></div>
+        <li class="rail__node rail__node--person" data-node="brief">
+          <span class="rail__mark" aria-hidden="true"></span>
+          <span class="rail__who">a person</span>
+          <h3 class="rail__name">hands over the brief</h3>
+          <p class="rail__sees">one line in the chat: run the guide chain on the brief.</p>
+          <p class="rail__makes">hands off <b>brief.md</b></p>
+        </li>
+        <li class="rail__node rail__node--helper" data-node="design">
+          <span class="rail__mark" aria-hidden="true"></span>
+          <span class="rail__who">helper · 1</span>
+          <h3 class="rail__name">design</h3>
+          <p class="rail__sees">sees <b>brief.md</b> and nothing else.</p>
+          <p class="rail__makes">makes <b>activity list</b></p>
+        </li>
+        <li class="rail__node rail__node--helper" data-node="source">
+          <span class="rail__mark" aria-hidden="true"></span>
+          <span class="rail__who">helper · 2</span>
+          <h3 class="rail__name">source check</h3>
+          <p class="rail__sees">sees <b>brief.md</b> and <b>activity list</b>. never saw helper 1's reasoning.</p>
+          <p class="rail__makes">makes <b>check report</b></p>
+        </li>
+        <li class="rail__node rail__node--stop" data-node="stop1">
+          <span class="rail__mark" aria-hidden="true"></span>
+          <span class="rail__who">stop 1 · a person</span>
+          <h3 class="rail__name">approve the plan</h3>
+          <p class="rail__sees">reads <b>activity list</b> and <b>check report</b>. one decision, with buttons.</p>
+          <div class="rail__btns" data-btns="stop1">
+            <button class="rail__btn" type="button" data-decide="approve">approve the plan</button>
+          </div>
+          <p class="rail__makes">decides <b>approved</b></p>
+        </li>
+        <li class="rail__node rail__node--helper" data-node="build">
+          <span class="rail__mark" aria-hidden="true"></span>
+          <span class="rail__who">helper · 3</span>
+          <h3 class="rail__name">build</h3>
+          <p class="rail__sees">sees the approved <b>activity list</b> only.</p>
+          <p class="rail__makes">makes <b>guide</b> and <b>workbook</b></p>
+        </li>
+        <li class="rail__node rail__node--helper" data-node="consistency">
+          <span class="rail__mark" aria-hidden="true"></span>
+          <span class="rail__who">helper · 4</span>
+          <h3 class="rail__name">consistency check</h3>
+          <p class="rail__sees">sees <b>guide</b> and <b>workbook</b>. do the two files agree?</p>
+          <p class="rail__makes">makes <b>mismatch list</b></p>
+        </li>
+        <li class="rail__node rail__node--stop" data-node="stop2">
+          <span class="rail__mark" aria-hidden="true"></span>
+          <span class="rail__who">stop 2 · a person</span>
+          <h3 class="rail__name">review and decide fixes</h3>
+          <p class="rail__sees">reads the <b>mismatch list</b>. sends work back, or accepts the draft.</p>
+          <div class="rail__btns" data-btns="stop2">
+            <button class="rail__btn rail__btn--quiet" type="button" data-decide="back">send one back to build</button>
+            <button class="rail__btn" type="button" data-decide="accept">accept the draft</button>
+          </div>
+          <p class="rail__makes">decides <b>checked draft</b></p>
+        </li>
+      </ol>
+      <div class="rail__foot">
+        <button class="rail__run" type="button" data-rail-run><span class="rail__run-dot" aria-hidden="true"></span><span data-rail-run-label>run the chain</span></button>
+        <p class="rail__status" data-rail-status aria-live="polite">Nothing moves until a person says so. Press run.</p>
+      </div>
+    </div>
+    <ul class="rail__key" aria-label="key" style="margin-top:1rem">
+      <li><i aria-hidden="true"></i>a helper session</li>
       <li><i class="is-stop" aria-hidden="true"></i>a person decides</li>
+      <li><i class="is-doc" aria-hidden="true"></i>the work, moving</li>
     </ul>
   </figure>
 </section>
@@ -1173,5 +1264,139 @@
 </footer>
 
 <script src="../script.js?v=20261206a" defer></script>
+
+<script>
+/* ==========================================================================
+   fig. a · the runnable chain
+   A document token travels the rail. Helpers run on a timer; the stops
+   wait for the visitor. Stop 2 can send the work back to build.
+   ========================================================================== */
+(() => {
+  const rail = document.querySelector('[data-rail]');
+  if (!rail) return;
+  const token = rail.querySelector('[data-rail-token]');
+  const fill = rail.querySelector('[data-rail-fill]');
+  const status = rail.querySelector('[data-rail-status]');
+  const runBtn = rail.querySelector('[data-rail-run]');
+  const runLabel = rail.querySelector('[data-rail-run-label]');
+  const nodes = Array.from(rail.querySelectorAll('[data-node]'));
+  const byId = Object.fromEntries(nodes.map(n => [n.dataset.node, n]));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow = window.matchMedia('(max-width: 900px)');
+  const HOP = () => (reduce.matches ? 0 : 700);
+  const WORK = () => (reduce.matches ? 250 : 950);
+  const wait = (ms) => new Promise(r => setTimeout(r, ms));
+
+  let running = false, round = 1, current = null;
+  rail.classList.add('is-js');
+  nodes.forEach(n => n.classList.add('is-pending'));
+
+  const say = (text, waiting) => {
+    status.textContent = text;
+    status.classList.toggle('is-waiting', !!waiting);
+  };
+  const place = (node, animate) => {
+    const mark = node.querySelector('.rail__mark');
+    const r = mark.getBoundingClientRect(), base = rail.getBoundingClientRect();
+    const x = r.left + r.width / 2 - base.left, y = r.top + r.height / 2 - base.top;
+    if (!animate) token.style.transition = 'none';
+    token.style.transform = `translate(${Math.round(x - 11)}px, ${Math.round(y - 13 - (narrow.matches ? 0 : 24))}px)`;
+    if (!animate) { void token.offsetWidth; token.style.transition = ''; }
+    const lineBase = rail.querySelector('.rail__nodes').getBoundingClientRect();
+    if (narrow.matches) { fill.style.width = '100%'; fill.style.height = Math.round(r.top + r.height / 2 - lineBase.top) + 'px'; }
+    else { fill.style.height = '100%'; fill.style.width = Math.round(r.left + r.width / 2 - lineBase.left) + 'px'; }
+  };
+  const setState = (node, state) => {
+    node.classList.remove('is-pending', 'is-active', 'is-done', 'is-waiting');
+    if (state) node.classList.add(state);
+  };
+  const moveTo = async (id) => {
+    if (current && current !== byId[id] && !current.classList.contains('is-done')) setState(current, 'is-done');
+    current = byId[id];
+    place(current, true);
+    await wait(HOP());
+  };
+  const helper = async (id, text) => {
+    await moveTo(id);
+    setState(current, 'is-active');
+    say(text);
+    await wait(WORK());
+    setState(current, 'is-done');
+  };
+  const decide = (id, text) => new Promise(resolve => {
+    const node = byId[id];
+    const btns = node.querySelector('[data-btns]');
+    setState(node, 'is-waiting');
+    say(text, true);
+    btns.classList.add('is-open');
+    const onClick = (e) => {
+      const b = e.target.closest('[data-decide]');
+      if (!b) return;
+      btns.removeEventListener('click', onClick);
+      btns.classList.remove('is-open');
+      setState(node, 'is-done');
+      resolve(b.dataset.decide);
+    };
+    btns.addEventListener('click', onClick);
+    const first = btns.querySelector('button');
+    if (first) first.focus({ preventScroll: true });
+  });
+
+  const reset = () => {
+    nodes.forEach(n => { setState(n, 'is-pending'); const b = n.querySelector('[data-btns]'); if (b) b.classList.remove('is-open'); });
+    rail.classList.remove('is-running');
+    fill.style.width = '0'; fill.style.height = '0';
+    current = null; round = 1;
+  };
+
+  const run = async () => {
+    if (running) return;
+    running = true;
+    reset();
+    runBtn.disabled = true;
+    const backBtn = byId.stop2.querySelector('[data-decide="back"]');
+    backBtn.hidden = false;
+    place(byId.brief, false);
+    rail.classList.add('is-running');
+    setState(byId.brief, 'is-active');
+    say('A person hands over brief.md with one line. That is the whole request.');
+    await wait(WORK());
+    setState(byId.brief, 'is-done');
+    await helper('design', 'Helper 1 reads brief.md and drafts the activity list. It sees nothing else.');
+    await helper('source', 'Helper 2 checks the list against the brief. It never saw how helper 1 got there.');
+    await moveTo('stop1');
+    await decide('stop1', 'Waiting on you. Nothing moves until you decide.');
+    say('Approved. The plan goes to build.');
+    await wait(HOP());
+    let decision = 'back';
+    while (decision === 'back') {
+      await helper('build', round === 1
+        ? 'Helper 3 builds the facilitator guide and the participant workbook from the approved list.'
+        : 'Helper 3 rebuilds the one section that was sent back. The rest is untouched.');
+      await helper('consistency', round === 1
+        ? 'Helper 4 reads both files and lists every place they disagree.'
+        : 'Helper 4 reads both files again. Round ' + round + '.');
+      backBtn.hidden = round >= 2;
+      await moveTo('stop2');
+      decision = await decide('stop2', round === 1
+        ? 'Waiting on you. The mismatch list is yours to act on.'
+        : 'Round ' + round + '. The check came back clean. Your call.');
+      if (decision === 'back') {
+        round += 1;
+        say('One line goes back to build. The check will run again.');
+        setState(byId.build, 'is-pending'); setState(byId.consistency, 'is-pending');
+        await moveTo('build');
+      }
+    }
+    say('Done. A checked guide and workbook, as Google Docs in the team\u2019s template. On the made-up run: 53 minutes, limits in fig. b.');
+    runBtn.disabled = false;
+    runLabel.textContent = 'run it again';
+    running = false;
+  };
+
+  runBtn.addEventListener('click', run);
+  window.addEventListener('resize', () => { if (current) place(current, false); });
+})();
+</script>
 </body>
 </html>
