@@ -249,7 +249,8 @@
 .rail.is-js .rail__node { transition: opacity var(--t-ui) var(--ease); }
 .rail.is-running .rail__node.is-pending { opacity: 0.45; }
 .rail.is-js .rail__node.is-pending .rail__makes,
-.rail.is-js .rail__node.is-active .rail__makes { visibility: hidden; }
+.rail.is-js .rail__node.is-active .rail__makes,
+.rail.is-js .rail__node.is-waiting .rail__makes { visibility: hidden; }
 .rail.is-js .rail__node.is-active { opacity: 1; }
 .rail.is-js .rail__node.is-active .rail__mark::before { transform: scale(1.35); border-color: var(--blue); background: var(--blue); }
 .rail.is-js .rail__node.is-done .rail__mark::before { background: var(--blue); border-color: var(--blue); }
@@ -822,28 +823,28 @@
           <span class="rail__mark" aria-hidden="true"></span>
           <span class="rail__who">a person</span>
           <h3 class="rail__name">hands over the brief</h3>
-          <p class="rail__sees">one line in the chat: run the guide chain on the brief.</p>
+          <p class="rail__sees">one line in the chat: run the guide chain on the brief</p>
           <p class="rail__makes">hands off <b>brief.md</b></p>
         </li>
         <li class="rail__node rail__node--helper" data-node="design">
           <span class="rail__mark" aria-hidden="true"></span>
           <span class="rail__who">helper · 1</span>
           <h3 class="rail__name">design</h3>
-          <p class="rail__sees">sees <b>brief.md</b> and nothing else.</p>
+          <p class="rail__sees">sees <b>brief.md</b> and nothing else</p>
           <p class="rail__makes">makes <b>activity list</b></p>
         </li>
         <li class="rail__node rail__node--helper" data-node="source">
           <span class="rail__mark" aria-hidden="true"></span>
           <span class="rail__who">helper · 2</span>
           <h3 class="rail__name">source check</h3>
-          <p class="rail__sees">sees <b>brief.md</b> and <b>activity list</b>. never saw helper 1's reasoning.</p>
+          <p class="rail__sees">sees <b>brief.md</b> and <b>activity list</b> but not helper 1's reasoning</p>
           <p class="rail__makes">makes <b>check report</b></p>
         </li>
         <li class="rail__node rail__node--stop" data-node="stop1">
           <span class="rail__mark" aria-hidden="true"></span>
           <span class="rail__who">stop 1 · a person</span>
           <h3 class="rail__name">approve the plan</h3>
-          <p class="rail__sees">reads <b>activity list</b> and <b>check report</b>. one decision, with buttons.</p>
+          <p class="rail__sees">one decision, with buttons, after reading <b>activity list</b> and <b>check report</b></p>
           <div class="rail__btns" data-btns="stop1">
             <button class="rail__btn" type="button" data-decide="approve">approve the plan</button>
           </div>
@@ -853,21 +854,21 @@
           <span class="rail__mark" aria-hidden="true"></span>
           <span class="rail__who">helper · 3</span>
           <h3 class="rail__name">build</h3>
-          <p class="rail__sees">sees the approved <b>activity list</b> only.</p>
+          <p class="rail__sees">sees only the approved <b>activity list</b></p>
           <p class="rail__makes">makes <b>guide</b> and <b>workbook</b></p>
         </li>
         <li class="rail__node rail__node--helper" data-node="consistency">
           <span class="rail__mark" aria-hidden="true"></span>
           <span class="rail__who">helper · 4</span>
           <h3 class="rail__name">consistency check</h3>
-          <p class="rail__sees">sees <b>guide</b> and <b>workbook</b>. do the two files agree?</p>
+          <p class="rail__sees">asks whether <b>guide</b> and <b>workbook</b> agree</p>
           <p class="rail__makes">makes <b>mismatch list</b></p>
         </li>
         <li class="rail__node rail__node--stop" data-node="stop2">
           <span class="rail__mark" aria-hidden="true"></span>
           <span class="rail__who">stop 2 · a person</span>
           <h3 class="rail__name">review and decide fixes</h3>
-          <p class="rail__sees">reads the <b>mismatch list</b>. sends work back, or accepts the draft.</p>
+          <p class="rail__sees">sends work back or accepts the draft, after reading the <b>mismatch list</b></p>
           <div class="rail__btns" data-btns="stop2">
             <button class="rail__btn rail__btn--quiet" type="button" data-decide="back">send one back to build</button>
             <button class="rail__btn" type="button" data-decide="accept">accept the draft</button>
@@ -1323,6 +1324,10 @@
     await wait(WORK());
     setState(current, 'is-done');
   };
+  // move focus to the stop's button only for keyboard users; mouse users keep their pointer
+  let byKeyboard = false;
+  rail.addEventListener('pointerdown', () => { byKeyboard = false; }, true);
+  rail.addEventListener('keydown', () => { byKeyboard = true; }, true);
   const decide = (id, text) => new Promise(resolve => {
     const node = byId[id];
     const btns = node.querySelector('[data-btns]');
@@ -1339,7 +1344,7 @@
     };
     btns.addEventListener('click', onClick);
     const first = btns.querySelector('button');
-    if (first) first.focus({ preventScroll: true });
+    if (first && byKeyboard) first.focus({ preventScroll: true });
   });
 
   const reset = () => {
