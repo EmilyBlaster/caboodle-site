@@ -1458,10 +1458,12 @@ if (!cardinalSeason) document.getElementById('st-stamp').src = 'assets/scenes/de
 // cardinal season outside: a bare branch at the glass and leafless woods below the city
 twigs.querySelector('image').setAttribute('href', cardinalSeason ? 'assets/scenes/branch-bare.webp?v=2' : 'assets/scenes/branch.webp');
 // the woods load once, already in the right season (summer and winter never both download)
-let treesSet = false;
-function setTrees(kind) { treesSet = true; document.querySelectorAll('#trees img').forEach(i => { const s = kind ? i.dataset.src.replace(/trees-([abc])\.webp(\?v=\d+)?/, `trees-$1-${kind}.webp?v=2`) : i.dataset.src; if (i.getAttribute('src') !== s) i.src = s; }); }
+let treesSet = false, treesKind = null;
+function setTrees(kind) { treesSet = true; treesKind = kind; document.querySelectorAll('#trees img').forEach(i => { const s = kind ? i.dataset.src.replace(/trees-([abc])\.webp(\?v=\d+)?/, `trees-$1-${kind}.webp?v=2`) : i.dataset.src; if (i.getAttribute('src') !== s) i.src = s; }); }
 // in winter the woods wait up to 1.2s for the weather: a snowy day loads the snowy woods only, never the bare ones first
-if (!cardinalSeason) setTrees(null); else if (!isWinter) setTrees('winter'); else setTimeout(() => { if (!treesSet) setTrees('winter'); }, 1200);
+// a visit in the last 6 hours remembers whether snow was lying, so the right woods go straight in; a first visit waits up to 0.6s for the forecast
+const snowSeen = (() => { try { const c = JSON.parse(localStorage.getItem('cdSnow')); return c && Date.now() - c.t < 6 * 3600e3 ? c.l : null; } catch { return null; } })();
+if (!cardinalSeason) setTrees(null); else if (!isWinter) setTrees('winter'); else if (snowSeen !== null) setTrees(snowSeen ? 'snow' : 'winter'); else setTimeout(() => { if (!treesSet) setTrees('winter'); }, 600);
 
 // a cardinal on the bare branch, winter only (a real photo, cut out). it lives inside the branch, so it sways with it.
 // every so often it turns around, shuffles along the twig, or flies off and comes back a while later. gone at night
@@ -1664,6 +1666,7 @@ function settle(on, ms) {
   if (!on && snowLying) return;
   if (!on && !ms && !treesSet) { setTrees('winter'); }
   clearTimeout(settleT);
+  if (ms === 0) setTrees(on ? 'snow' : 'winter');   // snow already lying when the page opens: the woods go straight in, no waiting on the branch
   settleT = setTimeout(() => {
     const kind = on ? 'snow' : 'winter';
     const pre = new Image(); pre.onload = () => {
@@ -1737,7 +1740,8 @@ async function liveWeather() {
     const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${ll[0]}&longitude=${ll[1]}&current=weather_code,snow_depth`, { signal: ctl.signal });
     const j = await r.json();
     const lying = isWinter && (j?.current?.snow_depth ?? 0) >= .01;   // a centimetre or more on the ground
-    if (lying !== snowLying) { snowLying = lying; settle(lying, 0); }
+    try { localStorage.setItem('cdSnow', JSON.stringify({ l: lying, t: Date.now() })); } catch {}
+    if (isWinter && (lying !== snowLying || treesKind !== (lying ? 'snow' : 'winter'))) { snowLying = lying; settle(lying, 0); }
     return Number.isFinite(j?.current?.weather_code) ? wxFromCode(j.current.weather_code) : null;
   } catch { return null; }
 }
@@ -1991,8 +1995,9 @@ if (ONLY) {
     for (const e of st.querySelectorAll('img[src], image')) if (shown(e)) urls.add(e.getAttribute('src') || e.getAttribute('href'));
     for (const e of st.querySelectorAll('[style*="url("]')) if (shown(e)) for (const m of e.getAttribute('style').matchAll(/--[fk]\s*:\s*url\(([^)]+)\)/g)) urls.add(m[1]);
     urls.delete(null); urls.delete(''); return [...urls]; };
-  const woods = new Promise(r => { const t = setInterval(() => { if (treesSet) { clearInterval(t); r(); } }, 50); setTimeout(() => { clearInterval(t); r(); }, 1300); });
-  woods.then(() => Promise.all(gather().map(ready))).then(wake); }
+  const woods = new Promise(r => { const t = setInterval(() => { if (treesSet) { clearInterval(t); r(); } }, 30); setTimeout(() => { clearInterval(t); r(); }, 700); });
+  // everything on screen starts loading now; the woods join as soon as the weather has picked them
+  Promise.all([...gather().map(ready), woods.then(() => Promise.all([...document.querySelectorAll('#trees img[src]')].map(i => ready(i.getAttribute('src')))))]).then(wake); }
 </script>
 </body>
 </html>
