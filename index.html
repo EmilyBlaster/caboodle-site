@@ -45,7 +45,7 @@
   --display: 'Bauhaus Bool', 'Futura', 'Century Gothic', sans-serif; --body: 'DM Sans', system-ui, sans-serif; --gut: clamp(20px, 4vw, 56px); }
 html.dark { --ink: #ebece6; --mid: #a3a59c; --line: rgba(235,236,230,.16); }
 * { box-sizing: border-box; }
-html { background: var(--bg); color: var(--ink); transition: background 2s linear; }
+html { background: var(--bg); color: var(--ink); }   /* no fade: the text colors change with the paper, so they must land together */
 body { margin: 0; font: 400 17px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 /* the room: a little short of the full screen, so the case files peek up and say there's more */
@@ -103,12 +103,26 @@ footer a:hover { color: var(--ink, #282828); }
 document.getElementById('room').src = 'studio-lines?look=c';   // no .html: the server's redirect from .html would drop ?look
 /* the page under the room takes the room's own paper color, so the two read as one sheet */
 const room = document.getElementById('room');
+const lum = a => { const c = a.map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+let lastBg = '';
 setInterval(() => {
   try {
     const c = room.contentDocument && room.contentDocument.documentElement.style.getPropertyValue('--lpaper-page');
     if (!c) return;
-    document.documentElement.style.setProperty('--bg', c);
-    const m = c.match(/\d+/g); document.documentElement.classList.toggle('dark', m && (m[0] * .299 + m[1] * .587 + m[2] * .114) < 128);
+    if (c === lastBg) return; lastBg = c;
+    const bg = (c.match(/\d+/g) || []).slice(0, 3).map(Number); if (bg.length < 3) return;
+    // text colors are picked against the exact paper of the moment, so they pass WCAG AA (4.5:1) all day, dusk included
+    const dark = contrast(bg, [255, 255, 255]) > contrast(bg, [40, 40, 40]);
+    const ink = dark ? [246, 246, 241] : [40, 40, 40];
+    // the quieter grey: as close to the paper as it can get while still clearing 4.6:1
+    let lo = 0, hi = 1; for (let i = 0; i < 14; i++) { const t = (lo + hi) / 2; contrast(bg, mix(ink, bg, t)) >= 4.6 ? lo = t : hi = t; }
+    const mid = mix(ink, bg, Math.min(lo, .45)), rgb = a => `rgb(${a.map(Math.round).join(',')})`;
+    const st = document.documentElement.style;
+    st.setProperty('--bg', c); st.setProperty('--ink', rgb(ink)); st.setProperty('--mid', rgb(mid));
+    st.setProperty('--line', `rgba(${ink.join(',')},.28)`);
+    document.documentElement.classList.toggle('dark', dark);
   } catch (e) {}
 }, 500);
 </script>

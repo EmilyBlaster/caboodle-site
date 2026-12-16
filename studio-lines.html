@@ -264,7 +264,7 @@ body.phone-up .stage, body.phone-up .bar, body.phone-up .clock { filter: blur(9p
 .menu a { font: 500 15px var(--body); color: var(--ink); text-decoration: none; padding: 5px 9px; text-underline-offset: 4px; }
 .menu a:hover { text-decoration: underline; text-decoration-color: var(--mag); text-decoration-thickness: 2px; }
 .menu a:focus-visible { outline: 2px solid var(--mag); outline-offset: 1px; }
-.menu a:last-child { color: var(--mag); }
+.menu a:last-child { color: #C4007A; }   /* a deeper magenta for small text: brand #EC008C is 3.9:1 on the paper, this is 5.3:1 (WCAG AA) */
 @media (max-width: 640px) { .mark { max-width: 140px; } .menu { position: fixed; left: clamp(20px, 3vw, 40px); top: var(--menu-top, 100px); padding: 5px 6px 4px; transform: rotate(-.8deg); } .menu a { font-size: 13px; padding: 4px 6px; } }   /* the clock owns the top right on a phone, so the menu tucks under the name */
 body.leaning .menu { opacity: 0; pointer-events: none; transition: opacity .4s; }
 /* doors: things already in the photo that lead somewhere. no new objects, just a hand-sized target and a caption */
@@ -525,12 +525,12 @@ html.look-c.val .riso.val { display: block; z-index: 4; transform: rotate(8deg);
 .ssnote { pointer-events: auto; position: absolute; left: 1222px; top: 872px; width: 168px; height: 150px; z-index: 6; transform: rotate(7deg); transform-origin: 50% 0;
   background: radial-gradient(circle, rgba(120, 200, 60, .55) 38%, transparent 42%) 0 0 / 5px 5px, #c9f09c;
   box-shadow: 0 10px 10px -8px rgba(40,40,30,.35), inset 0 -14px 16px -14px rgba(60,80,30,.35);
-  filter: brightness(var(--ldim, 1)); font-family: var(--body); color: #282828; }
+  font-family: var(--body); color: #282828; }   /* not dimmed at night, like the riso prints, so the text keeps its contrast */
 .ssnote[hidden] { display: none; }
 .ssnote::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 26px; background: rgba(255,255,255,.18); }   /* the glue strip */
 .ssnote a { display: block; height: 100%; padding: 30px 14px 12px; text-decoration: none; color: inherit; }
 .ssnote .q { display: block; font: italic 500 19px/1.15 var(--body); }
-.ssnote .go { display: inline-block; margin-top: 10px; font: 600 17px var(--body); color: #EC008C; border-bottom: 2px solid #EC008C; }
+.ssnote .go { display: inline-block; margin-top: 10px; font: 600 17px var(--body); color: #B8006D; border-bottom: 2px solid #B8006D; }   /* 5:1 on the lime */
 .ssnote a:hover .go, .ssnote a:focus-visible .go { color: #03599B; border-color: #03599B; }
 .ssnote button { position: absolute; right: 4px; top: 2px; width: 30px; height: 30px; border: 0; background: none; font: 400 22px/1 var(--body); color: #4a5a3a; cursor: pointer; opacity: .6; }
 .ssnote button:hover, .ssnote button:focus-visible { opacity: 1; }
