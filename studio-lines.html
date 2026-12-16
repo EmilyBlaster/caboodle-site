@@ -431,6 +431,9 @@ html.look-c .sticker.flat { filter: brightness(var(--ldim, 1)); }
 
 /* riso test: ?mug=riso swaps the photo sticker for the room's own mug, printed in two inks */
 .riso { position: absolute; display: none; }
+.casts { display: none; position: absolute; inset: 0; width: 2720px; height: 1530px; pointer-events: none; mix-blend-mode: var(--castblend, multiply); }
+.casts path { fill: url(#ht-blue); }
+html.look-c .casts { display: block; }
 .riso img { display: block; width: 100%; height: auto; }
 /* the outline is printed in the room's own line colour: dark by day, cream after dark */
 .riso i { position: absolute; inset: 0; background: var(--link); transition: background 2s;
@@ -685,6 +688,14 @@ html.look-c.val .riso.val { display: block; z-index: 4; transform: rotate(8deg);
       <button type="button" aria-label="Peel off the course note">&times;</button>
     </div>
     <div class="pola" aria-hidden="true"><img src="assets/scenes/desk/photos/dogs-polaroid.webp?v=1" alt="" /></div>
+    <!-- printed shadows for the line-drawn desk things, in the same blue halftone as the riso pieces' own: light from the window and lamp on the left, so every shadow falls right -->
+    <svg class="casts" viewBox="0 0 2720 1530" aria-hidden="true">
+      <defs><pattern id="ht-blue" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(30)"><circle cx="2.5" cy="2.5" r="1.55" fill="#03599B" /></pattern></defs>
+      <path d="M1376 1240 L1404 1250 L1412 1364 L774 1364 L760 1352 L1386 1352 Z" />
+      <path d="M2040 1250 L2078 1262 L1962 1338 L1930 1322 Z" />
+      <path d="M2090 1393 L2102 1400 L1952 1441 L1940 1432 Z" />
+      <path d="M1776 1302 L1798 1312 L1794 1442 L1452 1424 L1445 1410 L1775 1428 Z" />
+    </svg>
     <div class="riso" id="riso-books" style="left:2270px;top:1080px;width:410px;--k:url(assets/scenes/desk/stickers/books-riso-line.png)"><img src="assets/scenes/desk/stickers/books-riso.png" alt="" /><i></i></div>
     <div class="spinelabel" id="spinelabel" aria-hidden="true"><span>case nos.<br>01 to 08</span></div>
     <div class="riso" id="riso-lamp" style="transform-origin:220px 812px;transform:scale(.85);left:290px;top:508px;width:670px;--k:url(assets/scenes/desk/stickers/lamp-riso-line.png)"><img src="assets/scenes/desk/stickers/lamp-riso.png" alt="" /><i></i></div>
@@ -1778,6 +1789,7 @@ function lineTone(night, on) {
     st.setProperty('--lframe', two('#f6f3ec', '#efe2c9', '#4a5060', '#313848')); st.setProperty('--lrev', two('#ece8df', '#e6d6bb', '#3c4250', '#242a37'));
     st.setProperty('--lcork', two('#cfa874', '#c99c62', '#80694a', '#6a573c'));
     st.setProperty('--ldim', (1 - night * .08).toFixed(3)); st.setProperty('--lsat', '1');
+    st.setProperty('--castblend', night > .5 ? 'normal' : 'multiply');   // printed shadows: overprint by day, plain ink on the dark desk after dark (like the riso pieces')
     st.setProperty('--lmug', '#96E650'); st.setProperty('--lblue', '#03599B'); st.setProperty('--lpink2', '#EC008C');
     document.documentElement.style.setProperty('--lpaper-page', P);
     return;
