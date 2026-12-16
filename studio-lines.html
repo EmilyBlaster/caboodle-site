@@ -170,6 +170,13 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #111; font-f
 .tape.top { top: -17px; left: 50%; margin-left: -46px; transform: rotate(var(--tr, -3deg)); }
 .tape.tl { top: -8px; left: -30px; transform: rotate(-38deg); width: 84px; }
 .tape.tr { top: -8px; right: -30px; transform: rotate(36deg); width: 84px; }
+/* the client's name on each print: marker on a scrap of tape, the size of the room's captions on a laptop */
+.namelabel { position: absolute; z-index: 3; bottom: -15px; padding: 5px 13px 3px; transform: rotate(var(--lr, -2deg)); white-space: nowrap; pointer-events: none;
+  font: 400 23px/1 'Permanent Marker', 'Marker Felt', cursive; color: #2a272a; background: rgba(236,226,199,.96); box-shadow: 0 2px 3px rgba(0,0,0,.18);
+  clip-path: polygon(0 12%, 4% 0, 9% 10%, 14% 2%, 86% 4%, 92% 0, 97% 11%, 100% 3%, 98% 88%, 100% 100%, 95% 91%, 89% 100%, 11% 96%, 6% 100%, 2% 90%); }
+.namepola { position: absolute; z-index: 3; left: 0; right: 0; bottom: 5%; text-align: center; pointer-events: none;
+  font: 400 23px/1 'Permanent Marker', 'Marker Felt', cursive; color: var(--link, #2a272a); transition: color 2s; transform: rotate(-1.5deg); }   /* follows the polaroid frame: dark ink by day, cream after dark */
+.work.laptop .namelabel { display: none; }
 /* a push pin */
 .pin { position: absolute; z-index: 2; top: -9px; left: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%;
   background: radial-gradient(circle at 34% 32%, #6d6d6d, #1d1d1d 55%, #090909); box-shadow: 5px 7px 5px rgba(0,0,0,.33); }
@@ -791,13 +798,13 @@ const C = {
 /* the prints on the bare wall, in stage pixels: x is the print's center, top its top edge, w its width, r its tilt.
    sized up and hung over the blank sticky notes, so only the notes with writing show. the people's professors lives on the phone */
 const ITEMS = [
-  { c: 'airbnb',  x: 1336, top: 150, w: 540, r: -1.0, hold: 'pins2', pc: '#EC008C', pc2: '#2f7fd0' },
-  { c: 'affirm',  x: 1858, top: 170, w: 420, r:  1.2, hold: 'pin', pc: '#96E650' },
-  { c: 'tmobile', x: 2330, top: 158, w: 390, r: -1.4, hold: 'pin', pc: '#f2c230' },
-  { c: 'gitlab',  x: 1246, top: 520, w: 340, r:  1.6, hold: 'tape', tr: -4 },
-  { c: 'intuit',  x: 1704, top: 512, w: 440, r: -1.2, hold: 'pin', pc: '#ff6b4a' },
+  { c: 'airbnb',  x: 1336, top: 150, w: 540, r: -1.0, hold: 'pins2', pc: '#EC008C', pc2: '#2f7fd0', lx: 5, lr: -2.5 },
+  { c: 'affirm',  x: 1858, top: 170, w: 420, r:  1.2, hold: 'pin', pc: '#96E650', lx: 8, lr: 2 },
+  { c: 'tmobile', x: 2330, top: 158, w: 390, r: -1.4, hold: 'pin', pc: '#f2c230', lx: 6, lr: -1.5 },
+  { c: 'gitlab',  x: 1246, top: 520, w: 340, r:  1.6, hold: 'tape', tr: -4, lx: 7, lr: 2.5 },
+  { c: 'intuit',  x: 1704, top: 512, w: 440, r: -1.2, hold: 'pin', pc: '#ff6b4a', lx: 5, lr: -2 },
   { c: 'trust20', x: 2066, top: 452, w: 226, r:  2.8, hold: 'polaroid' },
-  { c: 'apple',   x: 2396, top: 486, w: 270, r: -1.6, hold: 'clip' },
+  { c: 'apple',   x: 2396, top: 486, w: 270, r: -1.6, hold: 'clip', lx: 9, lr: 1.5 },
 ];
 const CLIP = `<svg class="clipper" viewBox="0 0 84 80" aria-hidden="true">
   <path d="M24 52 L38 12 M60 52 L46 12" stroke="#b9b9b6" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -829,7 +836,10 @@ const prints = ITEMS.map(it => {
   el.style.setProperty('--pad', pad);
   const holder = { corners: '<i class="tape tl"></i><i class="tape tr"></i>', tape: '<i class="tape top"></i>', polaroid: '<i class="tape top"></i>',
     pin: '<i class="pin"></i>', pins2: '<i class="pin l"></i><i class="pin r"></i>', 'pin mag': '<i class="pin mag"></i>', clip: CLIP }[it.hold];
-  el.innerHTML = `<div class="ph"><img src="${c.img}" alt=""><i class="shade"></i><i class="glow"></i></div>${holder}`;
+  // the client's name, written in marker: on the white strip of a polaroid, on a scrap of masking tape for everything else
+  const who = c.k.split(' · ')[0];
+  const label = it.hold === 'polaroid' ? `<i class="namepola" aria-hidden="true">${who}</i>` : `<i class="namelabel" aria-hidden="true" style="left:${it.lx ?? 6}%;--lr:${it.lr ?? -2}deg">${who}</i>`;
+  el.innerHTML = `<div class="ph"><img src="${c.img}" alt=""><i class="shade"></i><i class="glow"></i></div>${holder}${label}`;
   el.addEventListener('pointerenter', () => show(c)); el.addEventListener('pointerleave', () => show(null));
   el.addEventListener('focus', () => show(c)); el.addEventListener('blur', () => show(null));
   stage.appendChild(el);
