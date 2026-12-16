@@ -1628,9 +1628,10 @@ function paintFrost() {
   }
 }
 // snow settles on the bare branch and the woods a while after it starts, and melts off after it stops
-let settleT = 0;
-function settle(on) {
+let settleT = 0, snowLying = false;   // snowLying: the forecast says snow is on the ground where the visitor is, so the woods stay white between snowfalls
+function settle(on, ms) {
   if (!isWinter) return;
+  if (!on && snowLying) return;
   clearTimeout(settleT);
   settleT = setTimeout(() => {
     const kind = on ? 'snow' : 'winter';
@@ -1640,7 +1641,7 @@ function settle(on) {
       document.querySelectorAll('#trees img').forEach(i => i.src = i.src.replace(/trees-([abc])-(winter|snow)\.webp(\?v=\d+)?/, `trees-$1-${kind}.webp?v=1`));
     };
     pre.src = on ? 'assets/scenes/branch-snow.webp?v=1' : 'assets/scenes/branch-bare.webp?v=2';
-  }, on ? 20000 : 30000);
+  }, ms ?? (on ? 20000 : 30000));
 }
 function frostOn() { paintFrost(); frost.classList.remove('melt'); requestAnimationFrame(() => frost.style.opacity = 1); settle(true); }
 function frostOff() { frost.classList.add('melt'); frost.style.opacity = 0; settle(false); }
@@ -1702,8 +1703,11 @@ async function liveWeather() {
   if (!ll) return null;
   const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
   try {
-    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${ll[0]}&longitude=${ll[1]}&current=weather_code`, { signal: ctl.signal });
-    const j = await r.json(); return Number.isFinite(j?.current?.weather_code) ? wxFromCode(j.current.weather_code) : null;
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${ll[0]}&longitude=${ll[1]}&current=weather_code,snow_depth`, { signal: ctl.signal });
+    const j = await r.json();
+    const lying = isWinter && (j?.current?.snow_depth ?? 0) >= .01;   // a centimetre or more on the ground
+    if (lying !== snowLying) { snowLying = lying; settle(lying, 0); }
+    return Number.isFinite(j?.current?.weather_code) ? wxFromCode(j.current.weather_code) : null;
   } catch { return null; }
 }
 function applyLive(kind) {
@@ -1719,6 +1723,7 @@ function applyLive(kind) {
 }
 (async () => {
   const forced = new URLSearchParams(location.search).get('wx');   // preview: ?wx=snow / rain / cloud / clear
+  if (new URLSearchParams(location.search).get('ground') === 'snow' && isWinter) { snowLying = true; settle(true, 0); }   // preview: ?ground=snow
   const first = forced || await liveWeather();
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (first) {
