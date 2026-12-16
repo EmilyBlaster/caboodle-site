@@ -1181,13 +1181,14 @@ const branch = document.getElementById('branch');
 const trees = document.getElementById('trees');
 let windT = 6, windNow = 6;   // the breeze: 6 is calm, 14 a gust. the rain and snow lean with it
 const windTo = to => { windT = to; trees.classList.toggle('gust', to > 6); };
-// SAMPLE (?boil=1): line boil, the hand-drawn wobble, on the plants' ink only. three slightly different redraws, swapped 8 times a second
-if (new URLSearchParams(location.search).get('boil') === '1') {
+// line boil: the hand-drawn wobble, on the plants' ink and the steam only. three slightly different redraws, swapped 8 times a second.
+// on unless ?boil=0; off on phones (drawing memory), for reduced motion, and while the tab is hidden
+if (new URLSearchParams(location.search).get('boil') !== '0' && !matchMedia('(prefers-reduced-motion: reduce)').matches && !matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 1024px)').matches) {
   const d = document.createElement('div'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
   d.innerHTML = '<svg><defs>' + [3, 17, 41].map((sd, i) => `<filter id="boil${i}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="${sd}"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>`).join('') + '</defs></svg>';
   document.body.appendChild(d);
-  const inks = ['#prop-spider .k', '#prop-flower .k', '#prop-monstera .k'].map(q => document.querySelector(q)).filter(Boolean);
-  let f = 0; setInterval(() => { f = (f + 1) % 3; for (const k of inks) k.style.filter = `url(#boil${f})`; }, 125);
+  const inks = ['#prop-spider .k', '#prop-flower .k', '#prop-monstera .k', '#prop-tall .k', '.decsteam'].map(q => document.querySelector(q)).filter(Boolean);
+  let f = 0; setInterval(() => { if (document.hidden) return; f = (f + 1) % 3; for (const k of inks) k.style.filter = `url(#boil${f})`; }, 125);
 }
 const polaEl = document.querySelector('.pola');
 if (polaEl) polaEl.addEventListener('animationend', () => polaEl.classList.remove('sway'));
