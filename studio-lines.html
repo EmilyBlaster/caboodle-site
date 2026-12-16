@@ -426,7 +426,7 @@ html.look-c .cutp { filter: brightness(var(--ldim, 1)) drop-shadow(4px 6px 0 rgb
 html.look-c .cutp.blue { fill: #03599B; } html.look-c .cutp.mag { fill: #EC008C; }
 html.look-c .grainp { mix-blend-mode: multiply; opacity: .35; pointer-events: none; }
 html.look-c #prop-cocoa, html.look-c #prop-mugt, html.look-c .lines .nb { display: none !important; }
-html.look-c .prop .c { display: none; }
+html.look-c .prop .c { display: none; -webkit-mask: none; mask: none; background: none; }   /* no image reference either: Safari downloads masks even on hidden layers */
 
 html.look-c .prop .c { filter: brightness(var(--ldim, 1)) drop-shadow(3px 4px 0 rgba(40,30,20,.14)); }
 html.look-a .prop .c, html.look-b .prop .c { filter: brightness(var(--ldim, 1)); }
@@ -517,8 +517,8 @@ html.look-c .work.laptop { margin-left: 60px; }
 html.look-c .lampcone { transform-origin: 470px 1272px; transform: translate(40px, 48px) scale(.85); }
 
 /* look C: the name and menu sit on torn scraps (scripts/torn-paper.py): plain paper for the name, a strip of ruled notebook for the menu */
-html.look-c .mark::before { inset: -5px -8px; clip-path: none; background: url(assets/scenes/desk/stickers/paper-name.png?v=2) center / 100% 100% no-repeat; }
-html.look-c .menu::before { inset: -6px -10px; clip-path: none; background: url(assets/scenes/desk/stickers/paper-menu.png?v=2) center / 100% 100% no-repeat; }
+html.look-c .mark::before { inset: -5px -8px; clip-path: none; background: url(assets/scenes/desk/stickers/paper-name.webp?v=2) center / 100% 100% no-repeat; }
+html.look-c .menu::before { inset: -6px -10px; clip-path: none; background: url(assets/scenes/desk/stickers/paper-menu.webp?v=2) center / 100% 100% no-repeat; }
 /* the blue mount behind the board read as a mystery: gone, with the two tapes that held it */
 html.look-c .cutp.blue, html.look-c .strips .mounttape { display: none; }
 /* the tall plant on the right steps out a little, giving the books room */
@@ -553,7 +553,7 @@ html.look-c.dec .decsteam { display: block; }
 
 /* New Year's week (Dec 31 to Jan 7, or ?season=newyear): a torn desk-calendar page */
 .nycal { display: none; position: absolute; left: 1060px; top: 566px; width: 150px; height: 200px; transform: rotate(-6deg); pointer-events: none; z-index: 4;
-  background: url(assets/scenes/desk/stickers/calendar-page.png) center / 100% 100% no-repeat; filter: drop-shadow(3px 4px 3px rgba(40,30,20,.25)) brightness(var(--ldim, 1));
+  background: url(assets/scenes/desk/stickers/calendar-page.webp) center / 100% 100% no-repeat; filter: drop-shadow(3px 4px 3px rgba(40,30,20,.25)) brightness(var(--ldim, 1));
   text-align: center; color: #282828; font-family: var(--body); }
 html.look-c.ny .nycal { display: block; }
 /* the month band, printed in magenta dots like everything else in the room */
@@ -600,7 +600,8 @@ html.look-c .sscard { display: block; }
 </style>
 </head>
 <body>
-<script>const ONLY = new URLSearchParams(location.search).get('only'); if (ONLY) document.documentElement.classList.add('only-' + ONLY);</script>
+<script>const ONLY = new URLSearchParams(location.search).get('only'); if (ONLY) document.documentElement.classList.add('only-' + ONLY);
+{ const lk = (new URLSearchParams(location.search).get('look') || '').toLowerCase(); if (/^[abc]$/.test(lk)) document.documentElement.classList.add('look-' + lk); }   // before the room is parsed, so layers this look hides never download</script>
 
 <header class="bar"><a class="mark" href="index.html">emily green<b>.</b><span class="role">senior instructional designer at maestro</span></a>
   <nav class="menu" aria-label="site"><a href="approach.html">approach</a><a href="work.html">work</a><a href="labs.html">labs</a><a href="about.html">about</a><a href="contact.html">contact</a></nav></header>
@@ -614,9 +615,9 @@ html.look-c .sscard { display: block; }
     <div class="clouds" id="clouds"><img class="ca" src="assets/scenes/clouds-a2.webp?v=1" alt=""><img class="cb" src="assets/scenes/clouds-b2.webp?v=1" alt="">   <!-- clouds restacked at different heights (scripts/restack-clouds.py) --></div>
     <div class="moon" id="moon"></div>
     <canvas class="fw" id="fw" width="500" height="1130"></canvas>
-    <img class="view" id="view" src="assets/scenes/outside-day.png?v=2" alt="">
+    <img class="view" id="view" src="assets/scenes/outside-day.webp?v=2" alt="">
     <img class="balloon" id="balloon" src="assets/scenes/balloon.webp" alt="">
-    <div class="trees" id="trees"><img data-src="assets/scenes/trees-a.webp?v=4" alt=""><img data-src="assets/scenes/trees-b.webp?v=4" alt=""><img data-src="assets/scenes/trees-c.webp?v=4" alt=""></div>
+    <div class="trees" id="trees"><img data-src="assets/scenes/trees-a.webp?v=5" alt=""><img data-src="assets/scenes/trees-b.webp?v=5" alt=""><img data-src="assets/scenes/trees-c.webp?v=5" alt=""></div>
     <svg class="skyline" id="skyline" viewBox="0 0 500 1130" preserveAspectRatio="none"></svg>
     <div class="overcast" id="overcast"></div>
     <svg class="branch" id="branch" viewBox="0 0 500 1130" preserveAspectRatio="none"><g class="twigs" id="twigs"></g></svg>
@@ -625,8 +626,8 @@ html.look-c .sscard { display: block; }
     <canvas class="frost" id="frost" width="1000" height="2260"></canvas>
     <div class="glass" id="glass"></div>
   </div>
-  <img class="plate" id="day" alt="" style="--m: url(assets/scenes/wall-mask.png?v=4)">
-  <img class="plate night" id="night" alt="" style="--m: url(assets/scenes/wall-mask.png?v=4)">
+  <img class="plate" id="day" alt="" style="--m: url(assets/scenes/wall-mask.webp?v=4)">
+  <img class="plate night" id="night" alt="" style="--m: url(assets/scenes/wall-mask.webp?v=4)">
   <svg class="lines" id="lines" viewBox="0 0 2720 1530" aria-hidden="true">
     <defs>
       <radialGradient id="lampwarm"><stop offset="0" stop-color="#ffd79a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd79a" stop-opacity="0"/></radialGradient>
@@ -707,14 +708,14 @@ html.look-c .sscard { display: block; }
   <div class="lampfall" aria-hidden="true"></div>
   <div class="props" aria-hidden="true">
     <svg class="lines cord" viewBox="0 0 2720 1530"><path class="k t" d="M778 -400 V-172" /></svg>
-    <div class="prop" id="prop-monstera" style="left:628px;top:-176px;width:300px;height:346px;--f:url(assets/scenes/desk/props/monstera-fill.png);--c:url(assets/scenes/desk/props/monstera-col.png);--k:url(assets/scenes/desk/props/monstera-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
-    <div class="prop" id="prop-lights" style="left:1090px;top:-84px;width:1240px;height:167px;--f:url(assets/scenes/desk/props/lights-fill.png);--c:url(assets/scenes/desk/props/lights-col.png);--k:url(assets/scenes/desk/props/lights-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
-    <div class="prop" id="prop-flower" style="left:150px;top:808px;width:124px;height:265px;--f:url(assets/scenes/desk/props/flower-fill.png);--c:url(assets/scenes/desk/props/flower-col.png);--k:url(assets/scenes/desk/props/flower-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
-    <div class="prop" id="prop-spider" style="left:496px;top:944px;width:284px;height:280px;--f:url(assets/scenes/desk/props/spider-fill.png);--c:url(assets/scenes/desk/props/spider-col.png);--k:url(assets/scenes/desk/props/spider-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
-    <div class="prop" id="prop-cup" style="left:1500px;top:908px;width:252px;height:310px;--f:url(assets/scenes/desk/props/cup-fill.png);--c:url(assets/scenes/desk/props/cup-col.png);--k:url(assets/scenes/desk/props/cup-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
-    <div class="prop" id="prop-box" style="transform:rotate(-6deg);left:1806px;top:1087px;width:230px;height:239px;--f:url(assets/scenes/desk/props/box2-fill.png);--c:url(assets/scenes/desk/props/box2-col.png);--k:url(assets/scenes/desk/props/box2-ink.png)"><span class="pstars" aria-hidden="true"><img class="pstar" src="assets/scenes/desk/stickers/paper-star-magenta.png?v=1" alt="" style="left:78px;width:54px;--dx:-70px;--dy:-142px;--r:-200deg;animation-delay:0s"><img class="pstar" src="assets/scenes/desk/stickers/paper-star-lime.png?v=1" alt="" style="left:112px;width:46px;--dx:7px;--dy:-180px;--r:160deg;animation-delay:0.12s"><img class="pstar" src="assets/scenes/desk/stickers/paper-star-blue.png?v=1" alt="" style="left:146px;width:51px;--dx:74px;--dy:-125px;--r:220deg;animation-delay:0.06s"><img class="pstar" src="assets/scenes/desk/stickers/paper-star-magenta.png?v=1" alt="" style="left:96px;width:40px;--dx:34px;--dy:-101px;--r:-140deg;animation-delay:0.2s"></span><i class="f"></i><i class="c"></i><i class="k"></i><a class="sscard" id="sscard" href="https://community.maestrolearning.com/the-skill-set" target="_blank" rel="noopener" aria-label="the skill set: my course on claude skills for learning designers (opens in a new tab)"><span>the skill set</span></a></div>
-    <div class="prop" id="prop-tall" style="left:2596px;top:744px;width:340px;height:543px;--f:url(assets/scenes/desk/props/tall-fill.png);--c:url(assets/scenes/desk/props/tall-col.png);--k:url(assets/scenes/desk/props/tall-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
-    <div class="prop" id="prop-cocoa" data-month="12" style="left:2112px;top:1044px;width:224px;height:279px;--f:url(assets/scenes/desk/props/cocoa-fill.png);--c:url(assets/scenes/desk/props/cocoa-col.png);--k:url(assets/scenes/desk/props/cocoa-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
+    <div class="prop" id="prop-monstera" style="left:628px;top:-176px;width:300px;height:346px;--f:url(assets/scenes/desk/props/monstera-fill.png);--c:url(assets/scenes/desk/props/monstera-col.webp);--k:url(assets/scenes/desk/props/monstera-ink.webp)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
+    <div class="prop" id="prop-lights" style="left:1090px;top:-84px;width:1240px;height:167px;--f:url(assets/scenes/desk/props/lights-fill.png);--c:url(assets/scenes/desk/props/lights-col.png);--k:url(assets/scenes/desk/props/lights-ink.webp)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
+    <div class="prop" id="prop-flower" style="left:150px;top:808px;width:124px;height:265px;--f:url(assets/scenes/desk/props/flower-fill.png);--c:url(assets/scenes/desk/props/flower-col.webp);--k:url(assets/scenes/desk/props/flower-ink.webp)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
+    <div class="prop" id="prop-spider" style="left:496px;top:944px;width:284px;height:280px;--f:url(assets/scenes/desk/props/spider-fill.png);--c:url(assets/scenes/desk/props/spider-col.webp);--k:url(assets/scenes/desk/props/spider-ink.webp)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
+    <div class="prop" id="prop-cup" style="left:1500px;top:908px;width:252px;height:310px;--f:url(assets/scenes/desk/props/cup-fill.png);--c:url(assets/scenes/desk/props/cup-col.webp);--k:url(assets/scenes/desk/props/cup-ink.webp)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
+    <div class="prop" id="prop-box" style="transform:rotate(-6deg);left:1806px;top:1087px;width:230px;height:239px;--f:url(assets/scenes/desk/props/box2-fill.png);--c:url(assets/scenes/desk/props/box2-col.png);--k:url(assets/scenes/desk/props/box2-ink.webp)"><span class="pstars" aria-hidden="true"><img class="pstar" src="assets/scenes/desk/stickers/paper-star-magenta.png?v=1" alt="" style="left:78px;width:54px;--dx:-70px;--dy:-142px;--r:-200deg;animation-delay:0s"><img class="pstar" src="assets/scenes/desk/stickers/paper-star-lime.png?v=1" alt="" style="left:112px;width:46px;--dx:7px;--dy:-180px;--r:160deg;animation-delay:0.12s"><img class="pstar" src="assets/scenes/desk/stickers/paper-star-blue.png?v=1" alt="" style="left:146px;width:51px;--dx:74px;--dy:-125px;--r:220deg;animation-delay:0.06s"><img class="pstar" src="assets/scenes/desk/stickers/paper-star-magenta.png?v=1" alt="" style="left:96px;width:40px;--dx:34px;--dy:-101px;--r:-140deg;animation-delay:0.2s"></span><i class="f"></i><i class="c"></i><i class="k"></i><a class="sscard" id="sscard" href="https://community.maestrolearning.com/the-skill-set" target="_blank" rel="noopener" aria-label="the skill set: my course on claude skills for learning designers (opens in a new tab)"><span>the skill set</span></a></div>
+    <div class="prop" id="prop-tall" style="left:2596px;top:744px;width:340px;height:543px;--f:url(assets/scenes/desk/props/tall-fill.webp);--c:url(assets/scenes/desk/props/tall-col.webp);--k:url(assets/scenes/desk/props/tall-ink.webp)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
+    <div class="prop" id="prop-cocoa" data-month="12" style="left:2112px;top:1044px;width:224px;height:279px;--f:url(assets/scenes/desk/props/cocoa-fill.png);--c:url(assets/scenes/desk/props/cocoa-col.webp);--k:url(assets/scenes/desk/props/cocoa-ink.webp)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
     <div class="prop" id="prop-mugt" data-month="other" style="left:2104px;top:1120px;width:236px;height:201px;--f:url(assets/scenes/desk/props/mugt-fill.png);--c:url(assets/scenes/desk/props/mugt-col.png);--k:url(assets/scenes/desk/props/mugt-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
     <div class="prop" id="prop-phone" style="transform-origin:0 0;--f:url(assets/scenes/desk/props/phone-fill.png);--c:url(assets/scenes/desk/props/phone-col.png);--k:url(assets/scenes/desk/props/phone-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
     
@@ -725,14 +726,14 @@ html.look-c .sscard { display: block; }
     <!-- New Year's week only: the first page torn off a desk calendar, pinned over the corner of a print -->
     <div class="nycal" aria-hidden="true"><b>january</b><strong>1</strong><span class="nyyear"></span></div>
     <!-- Valentine's week only: one paper heart pinned to the board -->
-    <div class="riso val" id="val-heart" style="left:2000px;top:300px;width:140px;--k:url(assets/scenes/desk/stickers/val-heart-line.png)"><img src="assets/scenes/desk/stickers/val-heart.png" alt="" /><i></i></div>
+    <div class="riso val" id="val-heart" style="left:2000px;top:300px;width:140px;--k:url(assets/scenes/desk/stickers/val-heart-line.png)"><img src="assets/scenes/desk/stickers/val-heart.webp" alt="" /><i></i></div>
     <div class="pola" aria-hidden="true"><img src="assets/scenes/desk/photos/dogs-polaroid.webp?v=1" alt="" /></div>
     <!-- printed shadows for the line-drawn desk things, in the same blue halftone as the riso pieces' own: light from the window and lamp on the left, so every shadow falls right -->
     <!-- daylight, printed: the window's two panes fall across the desk as pale yellow halftone (scripts/riso-window-light.py);
          it leans with the sun through the day, warms at golden hour and is gone by night, when the lamp's printed beam takes over -->
     <svg class="casts" viewBox="0 0 2720 1530" aria-hidden="true">
       <!-- (the window's daylight is drawn first in here, so the shadows overprint it, and it costs no drawing layer of its own) -->
-      <g id="sunfall"><mask id="sundots" maskUnits="userSpaceOnUse" x="0" y="1190" width="900" height="300"><image href="assets/scenes/desk/stickers/window-light-mask.png?v=2" x="0" y="1190" width="900" height="300" /></mask>
+      <g id="sunfall"><mask id="sundots" maskUnits="userSpaceOnUse" x="0" y="1190" width="900" height="300"><image href="assets/scenes/desk/stickers/window-light-mask.webp?v=2" x="0" y="1190" width="900" height="300" /></mask>
       <rect x="0" y="1190" width="900" height="300" mask="url(#sundots)" /></g>
       <defs><pattern id="ht-blue" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(30)"><circle cx="2.5" cy="2.5" r="1.55" fill="#03599B" /></pattern></defs>
       <path d="M1376 1240 L1404 1250 L1412 1364 L774 1364 L760 1352 L1386 1352 Z" />
@@ -740,17 +741,17 @@ html.look-c .sscard { display: block; }
       <path d="M2090 1393 L2102 1400 L1952 1441 L1940 1432 Z" />
       <path d="M1776 1302 L1798 1312 L1794 1442 L1452 1424 L1445 1410 L1775 1428 Z" />
     </svg>
-    <div class="riso" id="riso-books" style="left:2270px;top:1080px;width:410px;--k:url(assets/scenes/desk/stickers/books-riso-line.png)"><img src="assets/scenes/desk/stickers/books-riso.png" alt="" /><i></i></div>
+    <div class="riso" id="riso-books" style="left:2270px;top:1080px;width:410px;--k:url(assets/scenes/desk/stickers/books-riso-line.png)"><img src="assets/scenes/desk/stickers/books-riso.webp" alt="" /><i></i></div>
     <div class="spinelabel" id="spinelabel" aria-hidden="true"><span>work<br>01 to 08</span></div>
-    <div class="riso" id="riso-lamp" style="--foot:0;transform-origin:220px 812px;transform:scale(.85);left:290px;top:508px;width:670px;--k:url(assets/scenes/desk/stickers/lamp-riso-line.png)"><img src="assets/scenes/desk/stickers/lamp-riso.png" alt="" /><i></i></div>
-    <div class="riso" id="riso-cup" style="left:1612px;top:1109px;width:150px;--k:url(assets/scenes/desk/stickers/cup-riso-line.png)"><img src="assets/scenes/desk/stickers/cup-riso.png" alt="" /><i></i></div>
+    <div class="riso" id="riso-lamp" style="--foot:0;transform-origin:220px 812px;transform:scale(.85);left:290px;top:508px;width:670px;--k:url(assets/scenes/desk/stickers/lamp-riso-line.webp)"><img src="assets/scenes/desk/stickers/lamp-riso.webp" alt="" /><i></i></div>
+    <div class="riso" id="riso-cup" style="left:1612px;top:1109px;width:150px;--k:url(assets/scenes/desk/stickers/cup-riso-line.webp)"><img src="assets/scenes/desk/stickers/cup-riso.webp" alt="" /><i></i></div>
     <!-- December only: a string of paper stars across the board, cocoa in the mug -->
-    <div class="riso dec" id="dec-garland" style="left:1000px;top:30px;width:1600px;--k:url(assets/scenes/desk/stickers/dec-garland-line.png?v=2)"><img src="assets/scenes/desk/stickers/dec-garland.png?v=3" alt="" /><i></i></div>
-    <div class="riso" id="riso-mug" style="left:2112px;top:1178px;width:206px;--k:url(assets/scenes/desk/stickers/mug-riso-line.png)"><img src="assets/scenes/desk/stickers/mug-riso.png" alt="" /><i></i></div>
+    <div class="riso dec" id="dec-garland" style="left:1000px;top:30px;width:1600px;--k:url(assets/scenes/desk/stickers/dec-garland-line.webp?v=2)"><img src="assets/scenes/desk/stickers/dec-garland.webp?v=3" alt="" /><i></i></div>
+    <div class="riso" id="riso-mug" style="left:2112px;top:1178px;width:206px;--k:url(assets/scenes/desk/stickers/mug-riso-line.png)"><img src="assets/scenes/desk/stickers/mug-riso.webp" alt="" /><i></i></div>
     <div class="riso dec" id="dec-cocoa" style="left:2120px;top:1182px;width:152px;--k:url(assets/scenes/desk/stickers/dec-cocoa-line.png)"><img src="assets/scenes/desk/stickers/dec-cocoa.png?v=3" alt="" /><i></i></div>
     <svg class="decsteam" viewBox="0 0 2720 1530" aria-hidden="true"><path d="M2172 1190 c-14 -22 12 -40 -2 -64 s10 -38 -4 -58" /><path d="M2222 1192 c12 -24 -12 -42 2 -66 s-10 -36 4 -56" /></svg>
     <img class="sticker" id="st-mug" src="assets/scenes/desk/stickers/mug-ht.webp" alt="" style="left:2180px;top:1046px;width:226px;transform:rotate(-2deg)" />
-    <div class="riso" id="riso-nb" style="left:1408px;top:1234px;width:392px;transform:rotate(5deg);--k:url(assets/scenes/desk/stickers/notebook-riso-line.png?v=2)"><img src="assets/scenes/desk/stickers/notebook-riso.png?v=2" alt="" /><i></i></div>
+    <div class="riso" id="riso-nb" style="left:1408px;top:1234px;width:392px;transform:rotate(5deg);--k:url(assets/scenes/desk/stickers/notebook-riso-line.png?v=2)"><img src="assets/scenes/desk/stickers/notebook-riso.webp?v=2" alt="" /><i></i></div>
     <!-- one magazine clipping taped to the wall above the lamp: the only photo-cutout in the room, and not a link -->
     <div class="clip" id="st-clip"><img src="assets/scenes/desk/stickers/clipping-balloon.webp?v=2" alt="" /></div>
     <img class="sticker" id="st-stamp" src="assets/scenes/desk/stickers/stamp-cardinal.webp" alt="" style="left:992px;top:78px;width:128px;transform:rotate(-7deg)" />
@@ -762,7 +763,7 @@ html.look-c .sscard { display: block; }
     <defs><linearGradient id="conewarm" x1="783" y1="712" x2="860" y2="1310" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd59a" stop-opacity=".36"/><stop offset="1" stop-color="#ffd59a" stop-opacity=".12"/></linearGradient>
       <radialGradient id="poolwarm"><stop offset="0" stop-color="#ffd59a" stop-opacity=".45"/><stop offset=".6" stop-color="#ffcf8f" stop-opacity=".16"/><stop offset="1" stop-color="#ffcf8f" stop-opacity="0"/></radialGradient></defs>
     <!-- the beam, printed: warm yellow halftone, dense at the shade and thinning toward the desk, like the other riso pieces -->
-    <mask id="beamdots" maskUnits="userSpaceOnUse" x="400" y="640" width="960" height="800"><image href="assets/scenes/desk/stickers/lamp-beam-mask.png?v=1" x="400" y="640" width="960" height="800" /></mask>
+    <mask id="beamdots" maskUnits="userSpaceOnUse" x="400" y="640" width="960" height="800"><image href="assets/scenes/desk/stickers/lamp-beam-mask.webp?v=1" x="400" y="640" width="960" height="800" /></mask>
     <rect x="400" y="640" width="960" height="800" fill="#ffd678" mask="url(#beamdots)" />
   </svg>
   <div class="tags" aria-hidden="true">
@@ -886,7 +887,7 @@ const prints = ITEMS.map(it => {
 
 // the laptop: four pieces take turns on its screen; tapping it leans in like a print, and the sheet offers to run the one showing
 const PIECES = [
-  { v: 'greenroom', poster: 'assets/greenroom-poster.png', k: 'ai copilot · greenroom · rag + evals · 2026', h: 'an ai copilot built on retrieval and checked with evals.', href: 'https://greenroom-strand.netlify.app', ext: true },
+  { v: 'greenroom', poster: 'assets/greenroom-poster.webp', k: 'ai copilot · greenroom · rag + evals · 2026', h: 'an ai copilot built on retrieval and checked with evals.', href: 'https://greenroom-strand.netlify.app', ext: true },
   { v: '3d', poster: 'assets/demos/fire-extinguisher-3d.webp', k: '3d trainer · global supplier program · 2025', h: 'a fire extinguisher you pick up and use.', href: 'assets/3d/fire-extinguisher.html' },
   { v: 'skip', poster: 'assets/pp-skip-or-watch.webp', k: "behavioral experiment · people's professors · 2025", h: 'skip or watch: the hook, tested on you.', href: 'assets/pp-hook-interactive.html' },
   { v: 'forest', poster: 'assets/labs/figs/reading-the-rainforest.webp', k: 'click-to-explore · lab-001 · 2026', h: 'a rainforest you learn by exploring it.', href: 'labs/reading-the-rainforest.html' },
@@ -1181,7 +1182,7 @@ setInterval(() => { const r = lit[Math.floor(Math.random() * lit.length)]; if (r
 // the branch: a bough from a tree just outside, in the top corner, close to the glass and out of focus
 const twigs = document.getElementById('twigs');
 // a real leafy branch (a Canva photo, cut out), reaching in from the top corner just outside the glass
-twigs.innerHTML = `<image href="assets/scenes/branch.webp" x="-70" y="40" width="290" height="291"/>`;
+twigs.innerHTML = `<image x="-70" y="40" width="290" height="291"/>`;   // its picture is set once the season is known, below
 const branch = document.getElementById('branch');
 // gusts: every so often the breeze picks up for a few seconds
 // in a gust the branch speeds up, the leaves flutter, and the trees outside ripple harder
@@ -1455,11 +1456,12 @@ const cardinalSeason = birdAsk ? birdAsk === 'cardinal' : (southern ? [4, 5, 6, 
 // the stamp on the board follows the bird at the window
 if (!cardinalSeason) document.getElementById('st-stamp').src = 'assets/scenes/desk/stickers/stamp-sparrow.webp';
 // cardinal season outside: a bare branch at the glass and leafless woods below the city
-if (cardinalSeason) {
-  twigs.querySelector('image').setAttribute('href', 'assets/scenes/branch-bare.webp?v=2');
-}
+twigs.querySelector('image').setAttribute('href', cardinalSeason ? 'assets/scenes/branch-bare.webp?v=2' : 'assets/scenes/branch.webp');
 // the woods load once, already in the right season (summer and winter never both download)
-document.querySelectorAll('#trees img').forEach(i => i.src = cardinalSeason ? i.dataset.src.replace(/trees-([abc])\.webp(\?v=\d+)?/, 'trees-$1-winter.webp?v=1') : i.dataset.src);
+let treesSet = false;
+function setTrees(kind) { treesSet = true; document.querySelectorAll('#trees img').forEach(i => { const s = kind ? i.dataset.src.replace(/trees-([abc])\.webp(\?v=\d+)?/, `trees-$1-${kind}.webp?v=2`) : i.dataset.src; if (i.getAttribute('src') !== s) i.src = s; }); }
+// in winter the woods wait up to 1.2s for the weather: a snowy day loads the snowy woods only, never the bare ones first
+if (!cardinalSeason) setTrees(null); else if (!isWinter) setTrees('winter'); else setTimeout(() => { if (!treesSet) setTrees('winter'); }, 1200);
 
 // a cardinal on the bare branch, winter only (a real photo, cut out). it lives inside the branch, so it sways with it.
 // every so often it turns around, shuffles along the twig, or flies off and comes back a while later. gone at night
@@ -1660,13 +1662,14 @@ let settleT = 0, snowLying = false;   // snowLying: the forecast says snow is on
 function settle(on, ms) {
   if (!isWinter) return;
   if (!on && snowLying) return;
+  if (!on && !ms && !treesSet) { setTrees('winter'); }
   clearTimeout(settleT);
   settleT = setTimeout(() => {
     const kind = on ? 'snow' : 'winter';
     const pre = new Image(); pre.onload = () => {
       twigs.querySelector('image').setAttribute('href', on ? 'assets/scenes/branch-snow.webp?v=1' : 'assets/scenes/branch-bare.webp?v=2');
       if (cardinal) cardinal.puff(on);
-      document.querySelectorAll('#trees img').forEach(i => i.src = i.src.replace(/trees-([abc])-(winter|snow)\.webp(\?v=\d+)?/, `trees-$1-${kind}.webp?v=1`));
+      setTrees(kind);
     };
     pre.src = on ? 'assets/scenes/branch-snow.webp?v=1' : 'assets/scenes/branch-bare.webp?v=2';
   }, ms ?? (on ? 20000 : 30000));
@@ -1796,7 +1799,7 @@ const fmt = (d, tz) => d.toLocaleTimeString([], { hour: 'numeric', minute: '2-di
    decorations live inside the room photos themselves (pasted-on cut-outs read fake), so each season is
    its own pair of day + night plates, swapped in by date. ?season=december previews one any day */
 const SEASONS = [
-  { name: 'december', from: [12, 1], to: [12, 31], day: 'assets/scenes/wall-day-dec.jpg?v=7', night: 'assets/scenes/wall-night-dec.jpg?v=8', mask: 'assets/scenes/wall-mask-dec.png?v=9',
+  { name: 'december', from: [12, 1], to: [12, 31], day: 'assets/scenes/wall-day-dec.jpg?v=7', night: 'assets/scenes/wall-night-dec.jpg?v=8', mask: 'assets/scenes/wall-mask-dec.webp?v=9',
     bulbs: [[23, 41, '#4ae3b6'], [118, 90, '#f33817'], [252, 89, '#1196f3'], [346, 62, '#61e4ba'], [453, 54, '#f3821f'], [523, 409, '#f0601c'], [527, 784, '#e7822d'], [546, 208, '#48e7c0'], [552, 72, '#f37a0d'], [555, 127, '#ed7a10'], [559, 518, '#ed8312'], [560, 305, '#21c0e7'], [560, 872, '#f25415'], [564, 698, '#f15117'], [627, 84, '#f03b1b'], [758, 121, '#0880f3'], [853, 117, '#42eaaf'], [963, 108, '#f0550e'], [1068, 53, '#ee710f'], [1305, 84, '#27e5a4'], [1421, 134, '#f14912'], [1578, 132, '#0c82f4'], [1692, 95, '#60e7aa'], [1806, 61, '#f1540b'], [2207, 139, '#f1640b'], [2363, 132, '#0a82f5'], [2490, 93, '#29e6a5'], [2620, 59, '#ef4e0a']] },   // tree on the desk, fairy lights around the window (the mask lets the string cross the glass)
 ];
 (() => {
@@ -1978,8 +1981,18 @@ if (ONLY) {
   card.addEventListener('focus', () => show(d)); card.addEventListener('blur', () => show(null));
 })();
 // the room fades up once its pictures are in (window load), or after 2.5s at most so a slow picture never holds it back
+// the room fades up once the pictures you'll see are in: its photos and prints, the drawn props' fills and ink, the woods. not the laptop's videos
+// or anything night, weather or a click brings later. 2.5s at most, so one slow picture never holds the room back
 { let woke = false; const wake = () => { if (woke) return; woke = true; requestAnimationFrame(() => document.documentElement.classList.add('awake')); };
-  if (document.readyState === 'complete') wake(); else addEventListener('load', wake); setTimeout(wake, 2500); }
+  setTimeout(wake, 2500);
+  const shown = e => { for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.display === 'none' || cs.visibility === 'hidden') return false; } return true; };
+  const ready = src => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = src; });
+  const gather = () => { const st = document.getElementById('stage'), urls = new Set();
+    for (const e of st.querySelectorAll('img[src], image')) if (shown(e)) urls.add(e.getAttribute('src') || e.getAttribute('href'));
+    for (const e of st.querySelectorAll('[style*="url("]')) if (shown(e)) for (const m of e.getAttribute('style').matchAll(/--[fk]\s*:\s*url\(([^)]+)\)/g)) urls.add(m[1]);
+    urls.delete(null); urls.delete(''); return [...urls]; };
+  const woods = new Promise(r => { const t = setInterval(() => { if (treesSet) { clearInterval(t); r(); } }, 50); setTimeout(() => { clearInterval(t); r(); }, 1300); });
+  woods.then(() => Promise.all(gather().map(ready))).then(wake); }
 </script>
 </body>
 </html>
