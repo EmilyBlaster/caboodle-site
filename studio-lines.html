@@ -452,7 +452,6 @@ html.look-c .spinelabel { display: grid; place-items: center; }
   mix-blend-mode: multiply; background: radial-gradient(2400px 1400px at 2270px 1650px, rgba(255,255,255,0) 45%, rgba(16,20,32,.3) 100%); }
 .lampcone { display: none; position: absolute; left: 0; top: 0; width: 2720px; height: 1530px; overflow: visible; pointer-events: none;
   mix-blend-mode: screen; opacity: var(--lnight, 0); transition: opacity 2s; }
-.lampcone .beam { filter: blur(22px); } .lampcone .pool { filter: blur(6px); } .lampcone .mouth { filter: blur(4px); }
 html.look-c .lampfall, html.look-c .lampcone { display: block; }
 html.look-c .lines .warm, html.look-c .lines .lampdraw, html.look-c .lines .grain, html.look-c #prop-cup { display: none; }   /* the old wall glow: the beam replaces it */
 
@@ -717,10 +716,9 @@ html.look-c.val .riso.val { display: block; z-index: 4; transform: rotate(8deg);
   <svg class="lampcone" viewBox="0 0 2720 1530" aria-hidden="true">
     <defs><linearGradient id="conewarm" x1="783" y1="712" x2="860" y2="1310" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd59a" stop-opacity=".36"/><stop offset="1" stop-color="#ffd59a" stop-opacity=".12"/></linearGradient>
       <radialGradient id="poolwarm"><stop offset="0" stop-color="#ffd59a" stop-opacity=".45"/><stop offset=".6" stop-color="#ffcf8f" stop-opacity=".16"/><stop offset="1" stop-color="#ffcf8f" stop-opacity="0"/></radialGradient></defs>
-    <!-- the beam: out of the shade's mouth, straight down onto the desk to the left of the laptop -->
-    <path class="beam" d="M688 744 L884 680 L1230 1300 L520 1300 Z" fill="url(#conewarm)" />
-    <ellipse class="pool" cx="870" cy="1300" rx="470" ry="110" fill="url(#poolwarm)" />
-    <ellipse class="mouth" cx="785" cy="712" rx="104" ry="26" transform="rotate(-18 785 712)" fill="#fff1d2" fill-opacity=".55" />
+    <!-- the beam, printed: warm yellow halftone, dense at the shade and thinning toward the desk, like the other riso pieces -->
+    <mask id="beamdots" maskUnits="userSpaceOnUse" x="400" y="640" width="960" height="800"><image href="assets/scenes/desk/stickers/lamp-beam-mask.png?v=1" x="400" y="640" width="960" height="800" /></mask>
+    <rect x="400" y="640" width="960" height="800" fill="#ffd678" mask="url(#beamdots)" />
   </svg>
   <div class="tags" aria-hidden="true">
     <svg class="strips" viewBox="0 0 2720 1530">
