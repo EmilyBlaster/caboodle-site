@@ -7,6 +7,7 @@ colors:
   field-blue-deep: "#024378"
   editorial-magenta: "#EC008C"
   magenta-ink: "#BC006B"
+  room-magenta: "#C4007A"
   magenta-lift: "#F24DAF"
   blue-lift: "#6FA3CC"
   graphite-ink: "#282828"
@@ -40,6 +41,12 @@ typography:
     fontSize: "1.1rem"
     fontWeight: 400
     lineHeight: 1.55
+    letterSpacing: "normal"
+  hand:
+    fontFamily: "Permanent Marker, Marker Felt, cursive"
+    fontSize: "15px to 23px"
+    fontWeight: 400
+    lineHeight: 1
     letterSpacing: "normal"
   label:
     fontFamily: "DM Sans, system-ui, sans-serif"
@@ -84,7 +91,7 @@ components:
 
 **Creative North Star: "The Field Journal"**
 
-This is the field journal of a learning designer who studies how humans actually change before she designs anything. The page is paper, not a screen: a near-white ground (#fbfcf9) carrying a faint multiply grain, the way a notebook page carries tooth. On top of it, two voices work in tension. Bauhaus Bool sets the display, lowercase and enormous, the confident hand-lettered headline of someone who has an opinion. JetBrains Mono sets the chrome: field-note stamps, call numbers, specimen labels, timestamps. The mono is the anthropologist's marginalia, the evidence that the work was observed and catalogued, not asserted.
+This is the field journal of a learning designer who studies how humans actually change before she designs anything. The page is paper, not a screen: a near-white ground (#fbfcf9) carrying a faint multiply grain, the way a notebook page carries tooth. On top of it, two voices work in tension. Bauhaus Bool sets the display, lowercase and enormous, the confident hand-lettered headline of someone who has an opinion. Small lowercase DM Sans sets the chrome: field-note stamps, call numbers, labels, timestamps. That marginalia is the evidence that the work was observed and catalogued, not asserted.
 
 The system is editorial and dense with rigor, never a portfolio brochure. Work is filed, not displayed: engagements carry call numbers (ENG-INTUIT, PROJ-PP001), lab experiments are specimens you power on in place. Color is used with discipline: the paper and graphite carry the page, and the three brand colors (lime, blue, magenta) arrive as signal, on small percentages of any given surface. The result should read as credible, direct, and slightly edgy: the translation layer between learning science and language that gets funded.
 
@@ -110,6 +117,7 @@ A near-white paper system carrying three high-signal brand colors used sparingly
 ### Tertiary
 - **Editorial Magenta** (#EC008C): The interaction and accent color. Links on hover, focus rings, the italic display payoff (the hero "adopt."), Kirkpatrick rungs, section kickers. Reserved for display sizes and true accents.
   - **Magenta Ink** (#BC006B): The small-text magenta. Bright Editorial Magenta fails contrast below ~24px, so kickers, captions, and labels on light grounds use this deeper magenta instead.
+  - **Room Magenta** (#C4007A): The homepage room's small-text magenta, used for the contact link in the menu and the white-on-magenta Skill Set button. Bright magenta is 3.9:1 on the paper; this is 5.3:1, and white on it is 5.7:1.
   - **Magenta Lift** (#F24DAF) and **Blue Lift** (#6FA3CC): The dark-panel variants. On the dark bench ground, small magenta and blue labels lift lighter rather than darker, so they clear contrast.
 
 ### Neutral
@@ -144,6 +152,10 @@ A near-white paper system carrying three high-signal brand colors used sparingly
 
 ### Named Rules
 **The Mockup-Only Mono Rule.** JetBrains Mono appears only inside pictures of software: address bars, chat windows, code. Labels, kickers, stamps, and captions are DM Sans, lowercase (changed November 2026).
+
+**The Hand Rule.** Permanent Marker (with Marker Felt fallback) is the only handwriting: words written on things inside the homepage room, such as the photo caption, the Skill Set index card and the notes on the prints. It never sets a heading, a menu or running text, and it is never used outside the room.
+
+**The Compact Clock.** On narrow screens the room's clock drops its seconds and labels and shows the time alone at 14px, so it never crowds the name card.
 
 **The Lowercase Rule.** The display face and the brand wordmark are always lowercase. "caboodle design", "ai rollouts that humans actually adopt." Lowercase is the house voice, not a bug.
 
@@ -186,6 +198,16 @@ A flat paper world where surfaces lift with long, soft, low-opacity shadows. The
 ### The Bench (signature component)
 A dark-ground stage (#282828) holding operable specimens on a tab switcher. Each specimen powers on in place: a poster gives way to a live iframe wrapped in minimal browser chrome (lime traffic-dot, mono URL stamp), with field-note annotations ("what it is / why it matters / the point") down the side in mono. Only one specimen is live at a time. This is the "run it, don't read about it" thesis made physical.
 
+### The Desk Room (homepage signature, December 2026)
+The homepage is a line-art desk room (studio-lines.html, framed by index.html). The drawing is plain ink on paper. Color comes only from things that would carry it in life: riso prints, real photos, paper craft and the live window.
+
+- **Every material keeps its own medium.** Ink lines are drawn; the work on the cork is printed (riso halftone, lossless WebP so the dots stay crisp); photos stay photographic; paper stars and stickers are cut paper; the window is real weather from the forecast.
+- **Every material keeps its own motion.** Ink lines boil gently (desktop only). Paper things bounce with a squash and stretch when pointed at. The dog polaroid swings in stop-motion when a gust comes. Riso paper stars pop out of the Skill Set box in stop-motion steps. Prints stay flat. The sky drifts: single clouds at their own heights and speeds, and stars that twinkle at night.
+- **Time and season are live.** Daylight falls through the window as halftone and leans with the hour; at night the city lights come on in drawn towers. Winter brings the cardinal and snowy woods while snow is lying outside. Seasonal touches swap in by date.
+- **Restraint.** The room is finished when it reads as a place, not an effects demo. Add a touch only if it belongs to a material already there.
+- **Motion off switches.** Reduced motion stops the bounce, swing, boil, twinkle and drift. Phones get no line boil.
+- **Load.** The room stays hidden until the pictures on screen are in, then fades up. No live SVG noise (feTurbulence) over large areas: textures like the paper grain are printed once as small seamless tiles.
+
 ## 6. Do's and Don'ts
 
 ### Do:
@@ -195,6 +217,7 @@ A dark-ground stage (#282828) holding operable specimens on a tab switcher. Each
 - **Do** file work under call numbers with small lowercase metadata, the field-journal way.
 - **Do** use Magenta Ink (#BC006B) / Magenta Lift (#F24DAF) for small magenta text; reserve bright #EC008C for display.
 - **Do** lift surfaces with long, soft, negative-spread shadows, only on hover or focus.
+- **Do** give anything new in the room the motion of its material (paper bounces, ink boils, photos swing); never a glow or sparkle.
 
 ### Don't:
 - **Don't** write "passionate about learning" energy, or any generic L&D filler.
