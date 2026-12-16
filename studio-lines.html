@@ -57,9 +57,9 @@ html.daylight .stars .tw { animation-play-state: paused; }
 @keyframes sway  { from { transform: rotate(-1.6deg); } to { transform: rotate(1.9deg); } }
 /* slow clouds drift across the daytime sky, behind the city */
 .clouds { opacity: 0; transition: opacity 3s, filter 3s; filter: blur(1.4px); }
-.clouds img { position: absolute; left: 0; width: 1100px; height: 320px; will-change: transform; animation: drift linear infinite; }
-.clouds .ca { top: 40px; animation-duration: 260s; animation-delay: -150s; }
-.clouds .cb { top: 300px; width: 880px; height: 256px; opacity: .85; animation-duration: 380s; animation-delay: -60s; }
+.clouds img { position: absolute; left: 0; width: 1100px; height: 440px; will-change: transform; animation: drift linear infinite; }
+.clouds .ca { top: 10px; animation-duration: 260s; animation-delay: -150s; }
+.clouds .cb { top: 250px; width: 880px; height: 352px; opacity: .85; animation-duration: 380s; animation-delay: -60s; }
 @keyframes drift { from { transform: translateX(520px); } to { transform: translateX(-1120px); } }
 /* a grey sky rolls in when it rains or snows */
 /* a snow sky is flat and pale, not blue: the sky drains of colour, the sun-lit clouds go, and a pale haze softens the city */
@@ -573,6 +573,24 @@ html.look-c.val .riso.val { display: block; z-index: 4; transform: rotate(8deg);
 .sscard:hover span, .sscard:focus-visible span { color: #EC008C; }
 .sscard:focus-visible { outline: 3px solid var(--mag); outline-offset: 2px; }
 html.look-c .sscard { display: block; }
+/* paper stars: when you point at the card, a few riso stars pop up out of the box and drop back in, in stop-motion (held poses, 8 a second).
+   they sit behind the box's drawing, so they come out from among the cards */
+.pstars { position: absolute; inset: 0; pointer-events: none; }
+.pstar { position: absolute; top: 44px; height: auto; visibility: hidden; }
+.pstars.pop .pstar { visibility: visible; animation: pstar 1.5s step-end both; }
+@keyframes pstar {
+  0% { opacity: 1; translate: 0 0; scale: .4; rotate: 0deg; }
+  8% { translate: calc(var(--dx) * .25) calc(var(--dy) * .45); scale: .75; rotate: calc(var(--r) * .2); }
+  17% { translate: calc(var(--dx) * .55) calc(var(--dy) * .8); scale: 1; rotate: calc(var(--r) * .45); }
+  25% { translate: calc(var(--dx) * .8) var(--dy); rotate: calc(var(--r) * .7); }
+  33% { translate: var(--dx) calc(var(--dy) * 1.03); rotate: var(--r); }
+  50% { translate: calc(var(--dx) * 1.08) calc(var(--dy) * .9); rotate: calc(var(--r) * 1.1); }
+  58% { translate: calc(var(--dx) * 1.12) calc(var(--dy) * .68); rotate: calc(var(--r) * 1.2); }
+  67% { translate: calc(var(--dx) * 1.14) calc(var(--dy) * .4); rotate: calc(var(--r) * 1.3); }
+  75% { translate: calc(var(--dx) * 1.15) calc(var(--dy) * .12); scale: .8; }
+  83% { opacity: 1; translate: calc(var(--dx) * 1.15) 10px; scale: .6; }
+  92%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pstars.pop .pstar { animation: none; visibility: hidden; } }
 </style>
 </head>
 <body>
@@ -587,7 +605,7 @@ html.look-c .sscard { display: block; }
   <div class="outside" aria-hidden="true">
     <div class="sky" id="sky"></div>
     <svg class="stars" id="stars" viewBox="0 0 500 1130" preserveAspectRatio="none"></svg>
-    <div class="clouds" id="clouds"><img class="ca" src="assets/scenes/clouds-a.webp?v=2" alt=""><img class="cb" src="assets/scenes/clouds-b.webp?v=2" alt=""></div>
+    <div class="clouds" id="clouds"><img class="ca" src="assets/scenes/clouds-a2.webp?v=1" alt=""><img class="cb" src="assets/scenes/clouds-b2.webp?v=1" alt="">   <!-- clouds restacked at different heights (scripts/restack-clouds.py) --></div>
     <div class="moon" id="moon"></div>
     <canvas class="fw" id="fw" width="500" height="1130"></canvas>
     <img class="view" id="view" src="assets/scenes/outside-day.png?v=2" alt="">
@@ -688,7 +706,7 @@ html.look-c .sscard { display: block; }
     <div class="prop" id="prop-flower" style="left:150px;top:808px;width:124px;height:265px;--f:url(assets/scenes/desk/props/flower-fill.png);--c:url(assets/scenes/desk/props/flower-col.png);--k:url(assets/scenes/desk/props/flower-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
     <div class="prop" id="prop-spider" style="left:496px;top:944px;width:284px;height:280px;--f:url(assets/scenes/desk/props/spider-fill.png);--c:url(assets/scenes/desk/props/spider-col.png);--k:url(assets/scenes/desk/props/spider-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
     <div class="prop" id="prop-cup" style="left:1500px;top:908px;width:252px;height:310px;--f:url(assets/scenes/desk/props/cup-fill.png);--c:url(assets/scenes/desk/props/cup-col.png);--k:url(assets/scenes/desk/props/cup-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
-    <div class="prop" id="prop-box" style="transform:rotate(-6deg);left:1806px;top:1087px;width:230px;height:239px;--f:url(assets/scenes/desk/props/box2-fill.png);--c:url(assets/scenes/desk/props/box2-col.png);--k:url(assets/scenes/desk/props/box2-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i><a class="sscard" id="sscard" href="https://community.maestrolearning.com/the-skill-set" target="_blank" rel="noopener" aria-label="the skill set: my course on claude skills for learning designers (opens in a new tab)"><span>the skill set</span></a></div>
+    <div class="prop" id="prop-box" style="transform:rotate(-6deg);left:1806px;top:1087px;width:230px;height:239px;--f:url(assets/scenes/desk/props/box2-fill.png);--c:url(assets/scenes/desk/props/box2-col.png);--k:url(assets/scenes/desk/props/box2-ink.png)"><span class="pstars" aria-hidden="true"><img class="pstar" src="assets/scenes/desk/stickers/paper-star-magenta.png?v=1" alt="" style="left:78px;width:54px;--dx:-70px;--dy:-142px;--r:-200deg;animation-delay:0s"><img class="pstar" src="assets/scenes/desk/stickers/paper-star-lime.png?v=1" alt="" style="left:112px;width:46px;--dx:7px;--dy:-180px;--r:160deg;animation-delay:0.12s"><img class="pstar" src="assets/scenes/desk/stickers/paper-star-blue.png?v=1" alt="" style="left:146px;width:51px;--dx:74px;--dy:-125px;--r:220deg;animation-delay:0.06s"><img class="pstar" src="assets/scenes/desk/stickers/paper-star-magenta.png?v=1" alt="" style="left:96px;width:40px;--dx:34px;--dy:-101px;--r:-140deg;animation-delay:0.2s"></span><i class="f"></i><i class="c"></i><i class="k"></i><a class="sscard" id="sscard" href="https://community.maestrolearning.com/the-skill-set" target="_blank" rel="noopener" aria-label="the skill set: my course on claude skills for learning designers (opens in a new tab)"><span>the skill set</span></a></div>
     <div class="prop" id="prop-tall" style="left:2596px;top:744px;width:340px;height:543px;--f:url(assets/scenes/desk/props/tall-fill.png);--c:url(assets/scenes/desk/props/tall-col.png);--k:url(assets/scenes/desk/props/tall-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
     <div class="prop" id="prop-cocoa" data-month="12" style="left:2112px;top:1044px;width:224px;height:279px;--f:url(assets/scenes/desk/props/cocoa-fill.png);--c:url(assets/scenes/desk/props/cocoa-col.png);--k:url(assets/scenes/desk/props/cocoa-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
     <div class="prop" id="prop-mugt" data-month="other" style="left:2104px;top:1120px;width:236px;height:201px;--f:url(assets/scenes/desk/props/mugt-fill.png);--c:url(assets/scenes/desk/props/mugt-col.png);--k:url(assets/scenes/desk/props/mugt-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
@@ -948,7 +966,9 @@ const fitGrain = () => { const g = document.getElementById('grainp'); if (!g) re
 fitGrain(); addEventListener('resize', fitGrain); document.fonts && document.fonts.ready.then(placeMenu);
 // which drawn things answer each door
 const BOING = { work: ['riso-books'], labs: ['riso-lamp'], approach: ['riso-cup'], about: ['riso-nb'], contact: ['riso-mug', 'dec-cocoa'], 'the skill set': ['prop-box'] };
-function boing(k) { for (const id of BOING[k] || []) { const e = document.getElementById(id); if (!e || e.classList.contains('boing')) continue;
+function starpop() { const s = document.querySelector('#prop-box .pstars'); if (!s || s.classList.contains('pop')) return;
+  s.classList.add('pop'); setTimeout(() => s.classList.remove('pop'), 1850); }
+function boing(k) { if (k === 'the skill set') starpop(); for (const id of BOING[k] || []) { const e = document.getElementById(id); if (!e || e.classList.contains('boing')) continue;
   e.classList.add('boing'); e.addEventListener('animationend', () => e.classList.remove('boing'), { once: true }); } }
 DOORS.forEach(d => {
   const [x, y, w, h, r] = d.box, el = document.createElement('a');
