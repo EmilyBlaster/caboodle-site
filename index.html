@@ -55,11 +55,11 @@ a { color: inherit; }
 .files ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .files li { border-bottom: 1px solid var(--line); }
 .files a { display: grid; grid-template-columns: 3ch minmax(0, 1fr) auto; gap: 20px; align-items: baseline; padding: 18px 0; text-decoration: none; }
-.files .n { font-size: 13px; color: var(--mid); font-variant-numeric: tabular-nums; }
+.files .n { font-size: 14px; color: var(--mid); font-variant-numeric: tabular-nums; }
 .files .t { font: 700 clamp(20px, 2.1vw, 28px)/1.1 var(--display); letter-spacing: -0.02em; }
-.files .c { font-size: 13px; color: var(--mid); text-align: right; }
+.files .c { font-size: 14px; color: var(--mid); text-align: right; }
 .files a:hover .t, .files a:focus-visible .t { text-decoration: underline; text-decoration-color: var(--mag); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-footer { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: baseline; justify-content: space-between; padding: 0 var(--gut) 34px; font-size: 13px; color: var(--mid); max-width: 1440px; margin: 0 auto; }
+footer { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: baseline; justify-content: space-between; padding: 0 var(--gut) 34px; font-size: 14px; color: var(--mid); max-width: 1440px; margin: 0 auto; }
 footer a { text-decoration: none; border-bottom: 1px solid var(--line); }
 footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 @media (max-width: 520px) { footer nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 10px 22px; } footer nav a { justify-self: start; } }   /* three over two on a phone, never one lone link */
@@ -116,8 +116,8 @@ setInterval(() => {
     // text colors are picked against the exact paper of the moment, so they pass WCAG AA (4.5:1) all day, dusk included
     const dark = contrast(bg, [255, 255, 255]) > contrast(bg, [40, 40, 40]);
     const ink = dark ? [246, 246, 241] : [40, 40, 40];
-    // the quieter grey: as close to the paper as it can get while still clearing 4.6:1
-    let lo = 0, hi = 1; for (let i = 0; i < 14; i++) { const t = (lo + hi) / 2; contrast(bg, mix(ink, bg, t)) >= 4.6 ? lo = t : hi = t; }
+    // the quieter grey: quieter than the headlines but still 7:1 (WCAG AAA), so the small captions read easily at night
+    let lo = 0, hi = 1; for (let i = 0; i < 14; i++) { const t = (lo + hi) / 2; contrast(bg, mix(ink, bg, t)) >= 7.1 ? lo = t : hi = t; }
     const mid = mix(ink, bg, Math.min(lo, .45)), rgb = a => `rgb(${a.map(Math.round).join(',')})`;
     const st = document.documentElement.style;
     st.setProperty('--bg', c); st.setProperty('--ink', rgb(ink)); st.setProperty('--mid', rgb(mid));

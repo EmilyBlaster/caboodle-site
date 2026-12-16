@@ -227,7 +227,7 @@ body.phone-up .stage, body.phone-up .bar, body.phone-up .clock { filter: blur(9p
 .card .pic img.full { width: 100%; height: 100%; object-fit: cover; object-position: top; box-shadow: 0 10px 24px rgba(0,0,0,.12); }
 .card.end { justify-content: center; text-align: center; padding-bottom: 60px; }
 .card.end .pic { display: none; }
-.card .k { font: 500 11px var(--body); color: var(--mid); margin-top: 16px; }
+.card .k { font: 500 12px var(--body); color: var(--mid); margin-top: 16px; }
 .card h3 { font-family: var(--display); font-weight: 700; font-size: 23px; line-height: 1.02; letter-spacing: -0.02em; margin: 6px 0 0; }
 .card h3 b { color: var(--mag); }
 .card p { font: 400 13px/1.45 var(--body); margin: 8px 0 0; color: #444; }
@@ -283,7 +283,7 @@ body.leaning .door { pointer-events: none; }
 .clock .t small { font: 500 12px var(--body); color: var(--mid); margin-left: 6px; letter-spacing: 0; }
 .clock .s { font-size: 12px; color: var(--mid); margin-top: 6px; }
 .clock input { width: 100%; margin: 12px 0 2px; accent-color: var(--mag); }
-.clock .row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--mid); }
+.clock .row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--mid); }
 .clock button { font: 600 12px var(--body); background: none; border: none; padding: 0; color: var(--ink); cursor: pointer; border-bottom: 2px solid var(--lime); }
 .clock button[hidden] { display: none; }
 /* on a small screen the clock card shrinks and moves up top, out of the way of the desk */
@@ -434,7 +434,7 @@ html.look-c.mug-photo #riso-mug { display: none; } html.look-c.mug-photo #st-mug
 .spinelabel { display: none; position: absolute; left: 2480px; top: 1248px; width: 118px; height: 54px; transform: rotate(-2.5deg);
   background: #f6f1e4; box-shadow: 1px 2px 0 rgba(40,30,20,.18); filter: brightness(var(--ldim, 1)); }
 html.look-c .spinelabel { display: grid; place-items: center; }
-.spinelabel span { font: 500 15px/1.1 'DM Sans', sans-serif; color: #282828; text-align: center; letter-spacing: .01em; }
+.spinelabel span { font: 500 min(calc(11px * var(--u, 1)), 24px)/1.05 'DM Sans', sans-serif; color: #282828; text-align: center; letter-spacing: .01em; }
 .spinelabel::before { content: ''; position: absolute; left: -10px; top: -9px; width: 46px; height: 17px; transform: rotate(-24deg); background: rgba(236,224,196,.86); }
 
 .lampfall { display: none; position: absolute; left: -1400px; top: -400px; width: 5520px; height: 2330px; pointer-events: none; opacity: var(--lnight, 0); transition: opacity 2s;
@@ -522,17 +522,17 @@ html.look-c.val .riso.val { display: block; z-index: 4; transform: rotate(8deg);
   filter: drop-shadow(1px 2px 1px rgba(0,0,0,.35)); }
 
 /* The Skill Set sticky note, stuck to the corner of the laptop screen */
-.ssnote { pointer-events: auto; position: absolute; left: 1222px; top: 872px; width: 168px; height: 150px; z-index: 6; transform: rotate(7deg); transform-origin: 50% 0;
-  background: radial-gradient(circle, rgba(120, 200, 60, .55) 38%, transparent 42%) 0 0 / 5px 5px, #c9f09c;
-  box-shadow: 0 10px 10px -8px rgba(40,40,30,.35), inset 0 -14px 16px -14px rgba(60,80,30,.35);
+.ssnote { pointer-events: auto; position: absolute; left: 1222px; top: 872px; width: 136px; height: 124px; z-index: 6; transform: rotate(7deg); transform-origin: 0 0; scale: min(var(--u, 1), 2);   /* real-size text, but never so big on a small screen that it covers the about me tag */
+  background: radial-gradient(circle, rgba(120, 200, 60, .55) 38%, transparent 42%) 0 0 / 3px 3px, #c9f09c;
+  box-shadow: 0 6px 6px -5px rgba(40,40,30,.35), inset 0 -9px 10px -9px rgba(60,80,30,.35);
   font-family: var(--body); color: #282828; }   /* not dimmed at night, like the riso prints, so the text keeps its contrast */
 .ssnote[hidden] { display: none; }
-.ssnote::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 26px; background: rgba(255,255,255,.18); }   /* the glue strip */
-.ssnote a { display: block; height: 100%; padding: 30px 14px 12px; text-decoration: none; color: inherit; }
-.ssnote .q { display: block; font: italic 500 19px/1.15 var(--body); }
-.ssnote .go { display: inline-block; margin-top: 10px; font: 600 17px var(--body); color: #B8006D; border-bottom: 2px solid #B8006D; }   /* 5:1 on the lime */
+.ssnote::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 16px; background: rgba(255,255,255,.18); }   /* the glue strip */
+.ssnote a { display: block; height: 100%; padding: 20px 10px 8px; text-decoration: none; color: inherit; }
+.ssnote .q { display: block; font: italic 500 14px/1.2 var(--body); }
+.ssnote .go { display: inline-block; margin-top: 7px; font: 600 14px var(--body); color: #B8006D; border-bottom: 1.5px solid #B8006D; }   /* 5:1 on the lime */
 .ssnote a:hover .go, .ssnote a:focus-visible .go { color: #03599B; border-color: #03599B; }
-.ssnote button { position: absolute; right: 4px; top: 2px; width: 30px; height: 30px; border: 0; background: none; font: 400 22px/1 var(--body); color: #4a5a3a; cursor: pointer; opacity: .6; }
+.ssnote button { position: absolute; right: 0; top: 0; width: 24px; height: 24px; border: 0; background: none; font: 400 17px/1 var(--body); color: #4a5a3a; cursor: pointer; opacity: .6; }
 .ssnote button:hover, .ssnote button:focus-visible { opacity: 1; }
 .ssnote.in { animation: ssSlap .55s cubic-bezier(.2,.9,.1,1) both; }
 @keyframes ssSlap { 0% { opacity: 0; transform: translate(40px, -60px) rotate(-14deg) scale(1.25); } 70% { opacity: 1; transform: rotate(9deg) scale(.98); } 100% { transform: rotate(7deg); } }
@@ -669,14 +669,14 @@ html.look-c.val .riso.val { display: block; z-index: 4; transform: rotate(8deg);
     <!-- The Skill Set: a sticky note that slaps onto the laptop a few seconds in. Peel it off and it stays off. -->
     <div class="ssnote" id="ssnote" hidden>
       <a href="https://community.maestrolearning.com/the-skill-set" target="_blank" rel="noopener">
-        <span class="q">only scratching the surface with AI?</span>
+        <span class="q">only scratching the surface with&nbsp;AI?</span>
         <span class="go">the skill set <span aria-hidden="true">&rarr;</span></span>
       </a>
       <button type="button" aria-label="Peel off the course note">&times;</button>
     </div>
     <div class="pola" aria-hidden="true"><img src="assets/scenes/desk/photos/dogs-polaroid.webp?v=1" alt="" /></div>
     <div class="riso" id="riso-books" style="left:2270px;top:1080px;width:410px;--k:url(assets/scenes/desk/stickers/books-riso-line.png)"><img src="assets/scenes/desk/stickers/books-riso.png" alt="" /><i></i></div>
-    <div class="spinelabel" id="spinelabel"><span>case nos.<br>01 to 08</span></div>
+    <div class="spinelabel" id="spinelabel" aria-hidden="true"><span>case nos.<br>01 to 08</span></div>
     <div class="riso" id="riso-lamp" style="transform-origin:220px 812px;transform:scale(.85);left:290px;top:508px;width:670px;--k:url(assets/scenes/desk/stickers/lamp-riso-line.png)"><img src="assets/scenes/desk/stickers/lamp-riso.png" alt="" /><i></i></div>
     <div class="riso" id="riso-cup" style="left:1612px;top:1109px;width:150px;--k:url(assets/scenes/desk/stickers/cup-riso-line.png)"><img src="assets/scenes/desk/stickers/cup-riso.png" alt="" /><i></i></div>
     <!-- December only: a string of paper stars across the board, cocoa in the mug -->
@@ -981,6 +981,7 @@ function fit() {
   if (ONLY_BOX) { const [bx, by, bw, bh] = ONLY_BOX; scale = Math.max(innerWidth / bw, innerHeight / bh);
     stage.style.transform = `translate(${innerWidth / 2 - (bx + bw / 2) * scale}px, ${Math.min(0, Math.max(innerHeight - (by + bh) * scale, -by * scale + (innerHeight - bh * scale) * .25))}px) scale(${scale})`; return; }
   scale = innerHeight / (1530 + HEAD);                         // the whole room, top of the window to the front of the desk, always shows
+  stage.style.setProperty('--u', (1 / scale).toFixed(4));   // undoes the room's shrink, for text that must stay readable at any screen size
   const room = 2720 * scale, min = Math.min(0, innerWidth - room);   // how far left the room can slide on a narrow screen
   if (room <= innerWidth) panX = (innerWidth - room) / 2;      // a wide screen: the room sits centered, a little more side wall and back wall either side
   else {
