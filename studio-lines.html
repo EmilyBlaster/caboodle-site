@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>the studio · line art</title>
+<base target="_top" />
+<meta name="claude:search" content="An interactive photo of a studio desk and wall where portfolio work hangs as taped and pinned prints. The light follows the time of day, the view outside the window changes from day to night, and small moments happen at the window. A phone on the desk opens the story of a course.">
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Permanent+Marker&display=swap" rel="stylesheet" />
+<style>
+/* ------------------------------------------------------------
+   THE STUDIO · step 2, the live window
+   Two photos of the same room (day + evening) with the window glass
+   cut out of both. Behind the glass sits a live outside: a sky that
+   follows the visitor's clock, the real tree line from the photo,
+   a city that lights up at night, and a branch moving in the breeze.
+   ------------------------------------------------------------ */
+@font-face { font-family: 'Bauhaus Bool'; src: url('fonts/BauhausBoolDisplay-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root { --paper: #fbfcf9; --ink: #282828; --mid: #686868; --lime: #96E650; --blue: #03599B; --mag: #EC008C;
+  --display: 'Bauhaus Bool', 'Futura', 'Century Gothic', sans-serif; --body: 'DM Sans', system-ui, sans-serif; --ease: cubic-bezier(.2,.9,.1,1); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #111; font-family: var(--body); }
+
+/* the photo is a 2720 x 1530 stage, scaled to cover the window */
+.stage { position: absolute; left: 0; top: 0; width: 2720px; height: 1530px; transform-origin: 0 0; z-index: 0; isolation: isolate; }
+
+/* ---------- outside the window (sits under the room photos) ---------- */
+.outside { position: absolute; left: 0; top: 0; width: 500px; height: 1130px; overflow: hidden; transform-origin: 0 0; transform: matrix3d(1.156340,0.372040,0,0.00050276,0.000000,1.040969,0,0.00000000,0,0,1,0,30.00,-48.37,0,1); }
+.outside > * { position: absolute; inset: 0; }
+.sky { transition: background 2s linear; }
+.stars { opacity: 0; transition: opacity 2s; }
+/* a hot-air balloon far off over the city: small, a little hazy, drifting on the wind */
+.balloon { inset: auto; left: 0; top: 0; width: 22px; height: auto; opacity: 0; will-change: transform; }
+.moon { inset: auto; left: 392px; top: 236px; width: 34px; height: 34px; border-radius: 50%; background: #f4f1e4;
+  box-shadow: 0 0 22px 8px rgba(244,241,228,.25); opacity: 0; transition: opacity 2s; filter: blur(.6px); }
+.skyline { inset: auto 0 0 0; top: 0; opacity: 0; transition: opacity 2s; filter: blur(.25px); }
+.skyline .lit { transition: opacity 1.2s; }
+.view { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; filter: brightness(1); transition: filter 2s; clip-path: inset(0 0 370px 0); }
+.branch { transform-origin: -20px -30px; filter: blur(.5px); animation: sway 7.5s ease-in-out infinite alternate; will-change: transform; }
+/* the tree line moves in the breeze. the ripple is baked into images ahead of time, so even Safari draws it cheaply */
+.trees { inset: 760px 0 0 0 !important; overflow: hidden; }
+.trees img { position: absolute; left: 0; top: 0; width: 500px; height: 370px; will-change: opacity; transition: filter 2s; }
+/* three copies of the tree line, each nudged a little as if by the wind, fading into one another */
+.trees img + img { opacity: 0; animation: breeze 5.2s ease-in-out infinite; }
+.trees img + img + img { animation-duration: 6.6s; animation-delay: -2.9s; }
+.trees.gust img + img { animation-duration: 1.7s; } .trees.gust img + img + img { animation-duration: 2.3s; }
+@keyframes breeze { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .trees img + img { animation: none; } }
+.branch.gust { animation-duration: 2.4s; }
+@keyframes sway  { from { transform: rotate(-1.6deg); } to { transform: rotate(1.9deg); } }
+/* slow clouds drift across the daytime sky, behind the city */
+.clouds { opacity: 0; transition: opacity 3s, filter 3s; filter: blur(1.4px); }
+.clouds img { position: absolute; left: 0; width: 1100px; height: 320px; will-change: transform; animation: drift linear infinite; }
+.clouds .ca { top: 40px; animation-duration: 260s; animation-delay: -150s; }
+.clouds .cb { top: 300px; width: 880px; height: 256px; opacity: .85; animation-duration: 380s; animation-delay: -60s; }
+@keyframes drift { from { transform: translateX(520px); } to { transform: translateX(-1120px); } }
+/* a grey sky rolls in when it rains or snows */
+/* a snow sky is flat and pale, not blue: the sky drains of colour, the sun-lit clouds go, and a pale haze softens the city */
+.outside .sky, .outside .clouds { transition: filter 8s, opacity 8s; }
+.outside.snowing .sky { filter: saturate(.12) brightness(1.04); }
+.outside.snowing .clouds { opacity: 0 !important; }
+.outside.snowing .overcast { background: linear-gradient(180deg, #c3c7cc 0%, #cfd2d6 60%, #d8dadc 100%); mix-blend-mode: normal; }
+/* no sun in the room under a grey sky: the whole room (prints too) goes a little dimmer and cooler */
+.gloom { position: absolute; inset: 0; pointer-events: none; background: #c4cad3; mix-blend-mode: multiply; opacity: 0; transition: opacity 8s; }
+.overcast { opacity: 0; transition: opacity 6s; background: linear-gradient(180deg, #646a72 0%, #747a82 70%, #7e848b 100%); mix-blend-mode: multiply; }
+/* it sits over the city and the tree line as well as the sky, so the whole view goes grey together, with no light band at the bottom */
+/* rain on the glass and snow beyond it */
+.fw { position: absolute; left: 0; top: 0; width: 500px; height: 1130px; pointer-events: none; mix-blend-mode: screen; }
+.wx { width: 500px; height: 1130px; opacity: 0; transition: opacity 4s; }
+/* snow that sticks to the glass: builds slowly through a snow spell, melts slowly after */
+.frost { width: 500px; height: 1130px; pointer-events: none; opacity: 0; transition: opacity 45s linear; }
+.frost.melt { transition: opacity 25s linear; }
+/* a far-off airliner by day: a few pixels of sunlit fuselage and a contrail */
+.jet path.trail { fill: none; stroke: #fff; stroke-linecap: round; filter: blur(.6px); }
+.wx.on { opacity: 1; }
+/* a moth after dark, drawn to the lamp, bumping the glass */
+.moth { filter: brightness(.92) drop-shadow(0 0 2px rgba(255,214,150,.55)) drop-shadow(0 0 9px rgba(255,196,120,.3)); }
+.moth .wing { transform-box: fill-box; animation: moth 70ms linear infinite alternate; }
+.moth .wl { transform-origin: 100% 50%; } .moth .wr { transform-origin: 0% 50%; }
+@keyframes moth { from { transform: scaleX(1); } to { transform: scaleX(.3); } }
+@media (prefers-reduced-motion: reduce) { .clouds img { animation: none; transform: translateX(-200px); } }
+/* little visitors at the window: a bird on the ledge, birds or a plane crossing the sky */
+.visit { pointer-events: none; overflow: visible; }
+.visit .sil { fill: var(--sil, #3b3329); }
+.bird { filter: blur(.6px); }
+.bird .photo { filter: brightness(var(--birdB, 1)) saturate(var(--birdS, .9)) drop-shadow(0 2px 1.5px rgba(0,0,0,.18)); }
+.bird > g { transform-box: fill-box; transform-origin: 50% 100%; }
+/* one bird: the sparrow photo when it's down, and six photo frames of the same bird for flight
+   (wings up, level, down, half folded, the landing flare, the take-off crouch) */
+.bird .wing { display: none; filter: brightness(var(--birdB, 1)) saturate(var(--birdS, .9)); }
+.bird.flying .photo { display: none; }
+.bird .wing.on { display: inline; }
+.flock { filter: blur(.6px); }
+.flock .fb { animation: flap .32s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-.5); } }
+.plane circle { animation: blink 1.4s steps(1) infinite; }
+@keyframes blink { 0% { opacity: .25; } 65% { opacity: 1; } }
+.plane { filter: drop-shadow(0 0 4px rgba(255,140,120,.9)); }
+/* the glass itself: a faint sheen, and the lamp's reflection after dark */
+.glass { pointer-events: none; transition: opacity 2s; }
+@media (prefers-reduced-motion: reduce) { .branch { animation: none; } }
+/* ---------- the room: both photos, with the glass cut out ---------- */
+.plate { position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  -webkit-mask-image: var(--m); mask-image: var(--m);
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.plate.night { transition: opacity 2s ease, filter 1.6s ease; }
+/* the writing on the sticky notes: real text, so it stays sharp at any size. multiply lets the paper's light show through the ink */
+.ink { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; }
+.ink p { position: absolute; margin: 0; display: grid; place-content: center; text-align: center; white-space: nowrap; font: 400 16px/1.12 'Permanent Marker', 'Marker Felt', cursive; color: #2a272a; letter-spacing: .01em; text-transform: uppercase; }
+/* december: a few bulbs swell or flicker now and then, after dark only */
+.twinkle { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 2s ease; mix-blend-mode: screen; }
+.twinkle i { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, var(--c) 0 6%, color-mix(in srgb, var(--c) 55%, transparent) 16%, transparent 66%); }
+/* after dark the room light comes on: the wall lifts and a warm wash falls from above, so the work stays readable */
+.roomlight { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity 1.6s ease;
+  background: radial-gradient(46% 70% at 38% 66%, rgba(255,178,108,.46), rgba(255,166,96,.16) 50%, transparent 78%),
+    radial-gradient(20% 28% at 29% 46%, rgba(255,196,130,.2), transparent 75%); }   /* the desk lamp: a pool down and right of the shade, a soft halo on the wall around it */
+.tint { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; transition: opacity 2s ease, background 2s ease; }
+/* on a grey or wet day the desk lamp gets switched on early: a hot spot at the shade's mouth and a warm pool on the desk */
+.daylamp { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity 3s ease;
+  background: radial-gradient(4.2% 3.2% at 28.9% 48.2%, rgba(255,250,232,1), rgba(255,226,170,.75) 40%, transparent 100%),
+    radial-gradient(9% 7% at 29.5% 51%, rgba(255,214,150,.5), transparent 100%),
+    radial-gradient(15% 11% at 30% 85.5%, rgba(255,204,136,.55), rgba(255,186,116,.2) 55%, transparent 100%),
+    radial-gradient(22% 30% at 30% 66%, rgba(255,190,120,.2), transparent 80%); }
+
+/* the laptop on the desk: its screen plays the four pieces that move on their own. tap it like a print */
+.work.laptop, .work.laptop:hover, .work.laptop:focus-visible { transform: none; }
+.work.laptop .ph { position: absolute; left: 0; top: 0; width: 960px; height: 600px; transform-origin: 0 0; padding: 0; background: #0b0c0e; box-shadow: none; overflow: hidden; border-radius: 2px; }
+/* a screen photographed with the room, not a video pasted on it: a shadow where the glass meets the bezel, then a soft glare */
+.work.laptop .ph::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.55), inset 0 0 18px rgba(0,0,0,.35);
+  background: linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,0) 30%, rgba(0,0,0,.14)); }
+.work.laptop .ph::after { z-index: 3; background: linear-gradient(112deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.10) 30%, rgba(255,255,255,0) 46%, rgba(255,255,255,0) 70%, rgba(255,255,255,.05) 84%, rgba(255,255,255,0) 95%); }
+.work.laptop video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease;
+  filter: contrast(.84) brightness(.86) saturate(.9) blur(.35px); }   /* toned and softened to match the photo */
+.work.laptop video.on { opacity: 1; }
+.work.laptop:focus-visible { outline: 4px solid var(--mag); outline-offset: 6px; }
+.screenglow { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity 1.6s;
+  background: radial-gradient(22% 16% at 38.5% 86%, rgba(150,180,230,.38), transparent 75%), radial-gradient(18% 22% at 38.5% 70%, rgba(140,170,220,.16), transparent 80%); }
+/* anything placed onto the photo: a w x h box warped onto a quad */
+.warp { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+
+/* ---------- the work on the wall: photo prints, pictures only ----------
+   each one is held up its own way (a strip of tape, tape on the corners, a pin, a binder clip, a polaroid)
+   and tilted a little. the room's light is sampled from the photos so each print sits in the same light as the wall */
+.work { position: absolute; display: block; text-decoration: none; outline: none; cursor: pointer;
+  transform: rotate(var(--r)); transform-origin: 50% 0; transition: transform .55s var(--ease); }
+.work .ph { position: relative; background: #f4f2ec; padding: var(--pad, 0);
+  box-shadow: calc(var(--sx, 1px) * .3) calc(var(--sy, 3px) * .3) 3px rgba(0,0,0,.28), var(--sx, 1px) var(--sy, 12px) 18px -10px rgba(0,0,0,var(--sa, .4)); transition: box-shadow 1.6s; }
+/* the light on the print, laid over it rather than filtered into it, so the photo keeps its sharpness and color:
+   .shade darkens (multiply) toward the side away from the light, .glow adds the lamp's warm spill on the near side */
+.work .shade, .work .glow { position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity 1.6s, background 1.6s; }
+.work .shade { mix-blend-mode: multiply; }
+.work .glow { mix-blend-mode: screen; opacity: 0; }
+.work.focus .shade { opacity: .35; } .work.focus .glow { opacity: 0 !important; }
+.work img { display: block; width: 100%; height: auto; }
+/* a faint gloss across the photo paper */
+.work .ph::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(125deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.12) 46%, rgba(255,255,255,0) 60%); }
+/* hover: the print comes up off the wall a touch and its color comes back */
+.work:hover, .work:focus-visible { transform: rotate(var(--r)) scale(1.05); }
+.work:hover .ph, .work:focus-visible .ph { box-shadow: 0 6px 8px rgba(0,0,0,.2), 0 26px 34px -16px rgba(0,0,0,.5); }
+.work:focus-visible .ph { outline: 5px solid var(--lime); outline-offset: 8px; }
+/* masking tape, torn at the ends */
+.tape { position: absolute; z-index: 2; width: 92px; height: 32px; background: rgba(233,222,194,.86);
+  clip-path: polygon(0 12%, 4% 0, 9% 10%, 14% 2%, 86% 4%, 92% 0, 97% 11%, 100% 3%, 98% 88%, 100% 100%, 95% 91%, 89% 100%, 11% 96%, 6% 100%, 2% 90%); }
+.tape.top { top: -17px; left: 50%; margin-left: -46px; transform: rotate(var(--tr, -3deg)); }
+.tape.tl { top: -8px; left: -30px; transform: rotate(-38deg); width: 84px; }
+.tape.tr { top: -8px; right: -30px; transform: rotate(36deg); width: 84px; }
+/* a push pin */
+.pin { position: absolute; z-index: 2; top: -9px; left: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 32%, #6d6d6d, #1d1d1d 55%, #090909); box-shadow: 5px 7px 5px rgba(0,0,0,.33); }
+.pin.mag { background: radial-gradient(circle at 34% 32%, #ff8ccc, #EC008C 52%, #7d0049); }
+/* a binder clip hanging from a pin */
+.clipper { position: absolute; z-index: 2; top: -58px; left: 50%; width: 84px; height: 80px; margin-left: -42px; overflow: visible; filter: drop-shadow(4px 6px 4px rgba(0,0,0,.35)); }
+
+/* the phone on the desk: its screen wakes now and then, and lifts when clicked */
+.screen { overflow: hidden; mix-blend-mode: screen; opacity: .9; pointer-events: none; border-radius: 26px; background: #000; transition: filter .6s; }
+.screen > img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.8) saturate(.95); }
+.screen.on { filter: brightness(1.25); }
+/* when a notification lands the picture behind it dims and softens, like a phone waking on a desk */
+.screen > img { transition: filter .6s; }
+.scrim { position: absolute; inset: 0; background: rgba(0,0,0,.74); opacity: 0; transition: opacity .6s; }
+.screen.pinged .scrim { opacity: 1; }
+.screen.pinged > img { filter: brightness(.8) saturate(.95) blur(3px); }
+/* a notification sliding down from the top of the screen */
+.notif { position: absolute; left: 50%; top: 7%; width: 72%; height: 26%; transform: translate(-50%, -150%); transition: transform .6s var(--ease);
+  background: rgba(246,246,248,.96); border-radius: 24px; display: flex; align-items: center; gap: 16px; padding: 0 20px; }
+.notif.in { transform: translate(-50%, 0); }
+.notif i { width: 48px; height: 48px; border-radius: 12px; background: #111; flex: none; box-shadow: inset 4px 0 0 #25f4ee, inset -4px 0 0 #fe2c55; }
+.notif b { display: block; font: 700 20px var(--body); color: #111; }
+.notif span { display: block; font: 500 19px var(--body); color: #333; white-space: nowrap; }
+.phoneglow { position: absolute; left: 1300px; top: 1240px; width: 320px; height: 200px; border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(255,150,205,.55), rgba(255,150,205,0)); filter: blur(12px); transition: opacity 2s; }
+/* steam off the coffee: soft wisps that rise, drift and fade */
+.steam { position: absolute; z-index: 5; left: 1004px; top: 851px; width: 130px; height: 260px; pointer-events: none; filter: blur(4px) drop-shadow(0 0 3px rgba(70,55,40,.3)); transition: opacity 2s; }
+.steam path { fill: none; stroke: rgba(255,255,255,.9); stroke-width: 9; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: 50% 100%;
+  animation: rise 6.5s ease-out infinite; }
+.steam path:nth-child(2) { animation-delay: -2.2s; animation-duration: 7.2s; stroke-width: 7; }
+.steam path:nth-child(3) { animation-delay: -4.4s; animation-duration: 5.8s; stroke-width: 11; }
+@keyframes rise { 0% { opacity: 0; transform: translateY(40px) scaleX(.7) skewX(0); } 25% { opacity: .55; } 60% { opacity: .35; transform: translateY(-20px) scaleX(1.1) skewX(-6deg); }
+  100% { opacity: 0; transform: translateY(-70px) scaleX(1.4) skewX(8deg); } }
+@media (prefers-reduced-motion: reduce) { .steam path { animation: none; opacity: .25; } }
+.phonehit { cursor: pointer; display: block; }
+.phonehit:focus-visible { outline: 8px solid var(--lime); }
+
+.lift { position: fixed; inset: 0; z-index: 40; transform: translateZ(1000px); display: grid; grid-template-columns: auto minmax(0, 360px); align-items: center; justify-content: center; gap: clamp(28px, 5vw, 72px);
+  opacity: 0; pointer-events: none; transition: opacity .45s; }
+/* while the phone is up, the room behind softens and dims (done on the room itself: Safari won't blur through the warped prints) */
+.stage, .bar, .clock { transition: filter .45s; }
+body.phone-up .stage, body.phone-up .bar, body.phone-up .clock { filter: blur(9px) brightness(.45); }
+.lift.open { opacity: 1; pointer-events: auto; }
+.handset { width: min(340px, 40vh); aspect-ratio: 9 / 19.2; background: #0d0d0f; border-radius: 46px; padding: 11px; box-shadow: 0 40px 90px rgba(0,0,0,.55), inset 0 0 0 1.5px #2b2b30; position: relative; }
+.handset::after { content: ''; position: absolute; top: 20px; left: 50%; width: 30%; height: 22px; transform: translateX(-50%); background: #000; border-radius: 20px; }
+.feed { width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: #f3eee2; position: relative; }
+/* the phone tells the course's story, one card at a time, like stories on an app */
+.bars { position: absolute; top: 46px; left: 16px; right: 16px; display: flex; gap: 4px; z-index: 3; }
+.bars i { flex: 1; height: 3px; border-radius: 3px; background: rgba(40,40,40,.18); overflow: hidden; }
+.bars i b { display: block; height: 100%; width: 0; background: var(--ink); }
+.card { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 70px 22px 26px; opacity: 0; transition: opacity .45s; color: var(--ink); }
+.card.on { opacity: 1; }
+.card .pic { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.card .pic img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px; }
+.card .pic img.full { width: 100%; height: 100%; object-fit: cover; object-position: top; box-shadow: 0 10px 24px rgba(0,0,0,.12); }
+.card.end { justify-content: center; text-align: center; padding-bottom: 60px; }
+.card.end .pic { display: none; }
+.card .k { font: 500 11px var(--body); color: var(--mid); margin-top: 16px; }
+.card h3 { font-family: var(--display); font-weight: 700; font-size: 23px; line-height: 1.02; letter-spacing: -0.02em; margin: 6px 0 0; }
+.card h3 b { color: var(--mag); }
+.card p { font: 400 13px/1.45 var(--body); margin: 8px 0 0; color: #444; }
+.card .cta { display: block; margin-top: 14px; text-align: center; font: 600 14px var(--body); color: #fff; background: var(--ink); text-decoration: none; padding: 12px; border-radius: 99px; }
+.card .cta.alt { background: none; color: var(--ink); padding: 6px; margin-top: 4px; }
+.tap { position: absolute; top: 0; bottom: 0; width: 35%; z-index: 2; background: none; border: 0; cursor: pointer; }
+.tap.prev { left: 0; } .tap.next { right: 0; }
+.lift-copy { color: #fff; }
+.lift-copy .k { font-size: 13px; color: rgba(255,255,255,.7); }
+.lift-copy h2 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 3vw, 44px); line-height: 1; letter-spacing: -0.02em; margin: 10px 0 0; }
+.lift-copy a { display: inline-block; margin-top: 24px; margin-right: 18px; font: 600 15px var(--body); color: #fff; text-decoration: none; border-bottom: 3px solid var(--lime); padding-bottom: 2px; }
+.lift-copy button { display: block; margin-top: 34px; font: 500 13px var(--body); color: rgba(255,255,255,.7); background: none; border: none; padding: 0; cursor: pointer; }
+@media (max-width: 760px) { .lift { grid-template-columns: 1fr; justify-items: center; gap: 20px; } .lift-copy { text-align: center; padding: 0 20px; } .handset { width: min(280px, 34vh); } }
+
+/* chrome */
+.stage { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.stage img { -webkit-user-drag: none; }
+.hint { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 19; background: rgba(251,252,249,.94); color: var(--ink);
+  font: 500 13px var(--body); padding: 9px 14px; box-shadow: 0 8px 24px rgba(0,0,0,.3); transition: opacity .6s; pointer-events: none; }
+.hint.gone { opacity: 0; }
+
+.bar { position: fixed; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(20px, 3vw, 40px); z-index: 20; pointer-events: none; }
+.bar > * { pointer-events: auto; }   /* the bar itself lets clicks through to the wall behind it */
+.mark { position: relative; isolation: isolate; display: inline-block; font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: -0.02em;
+  color: var(--ink); text-decoration: none; padding: 10px 18px 9px; transform: rotate(-1.8deg); filter: drop-shadow(0 3px 4px rgba(0,0,0,.28)); }
+/* a strip of paper tape with torn ends, the same tape that holds the prints up */
+.mark::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #efe6cf;
+  clip-path: polygon(0 10%, 2% 0, 6% 8%, 10% 1%, 90% 3%, 95% 0, 98% 9%, 100% 2%, 99% 90%, 100% 100%, 96% 93%, 92% 100%, 8% 97%, 4% 100%, 1% 92%); }
+.mark b { color: var(--mag); }
+/* the menu: the same torn paper tape as the name, for visitors who'd rather not explore the room */
+.menu { position: relative; isolation: isolate; display: flex; gap: 2px; padding: 7px 10px 6px; transform: rotate(1.2deg); filter: drop-shadow(0 3px 4px rgba(0,0,0,.28)); }
+.menu::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #efe6cf;
+  clip-path: polygon(0 8%, 2% 0, 5% 7%, 9% 1%, 91% 2%, 95% 0, 98% 8%, 100% 3%, 99% 92%, 100% 100%, 96% 94%, 92% 100%, 8% 97%, 4% 100%, 1% 93%); }
+.menu a { font: 500 15px var(--body); color: var(--ink); text-decoration: none; padding: 5px 9px; text-underline-offset: 4px; }
+.menu a:hover { text-decoration: underline; text-decoration-color: var(--mag); text-decoration-thickness: 2px; }
+.menu a:focus-visible { outline: 2px solid var(--mag); outline-offset: 1px; }
+.menu a:last-child { color: var(--mag); }
+@media (max-width: 640px) { .mark { max-width: 140px; } .menu { position: fixed; left: clamp(20px, 3vw, 40px); top: var(--menu-top, 100px); padding: 5px 6px 4px; transform: rotate(-.8deg); } .menu a { font-size: 13px; padding: 4px 6px; } }   /* the clock owns the top right on a phone, so the menu tucks under the name */
+body.leaning .menu { opacity: 0; pointer-events: none; transition: opacity .4s; }
+/* doors: things already in the photo that lead somewhere. no new objects, just a hand-sized target and a caption */
+.door { position: absolute; display: block; z-index: 4; cursor: pointer; border-radius: 6px; outline: none; }
+.door::after { content: ''; position: absolute; inset: -6%; border-radius: 10px; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(closest-side, rgba(255,250,235,.22), rgba(255,250,235,0)); mix-blend-mode: screen; pointer-events: none; }
+.door:hover::after, .door:focus-visible::after { opacity: 1; }
+.door:focus-visible { outline: 3px solid var(--mag); outline-offset: 4px; }
+body.leaning .door { pointer-events: none; }
+.cap { position: fixed; left: clamp(20px, 3vw, 40px); bottom: 24px; z-index: 20; background: var(--paper); padding: 14px 18px; max-width: 420px; opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .25s var(--ease); pointer-events: none; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.cap.on { opacity: 1; transform: none; }
+.cap .k { font-size: 12px; color: var(--mid); }
+.cap .h { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.05; letter-spacing: -0.02em; margin-top: 5px; color: var(--ink); }
+.clock { position: fixed; right: clamp(20px, 3vw, 40px); bottom: 22px; z-index: 20; background: rgba(251,252,249,.94); color: var(--ink); padding: 12px 16px; width: 290px; box-shadow: 0 10px 30px rgba(0,0,0,.3); backdrop-filter: blur(6px); }
+.clock .t { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -0.02em; line-height: 1; }
+.clock .t small { font: 500 12px var(--body); color: var(--mid); margin-left: 6px; letter-spacing: 0; }
+.clock .s { font-size: 12px; color: var(--mid); margin-top: 6px; }
+.clock input { width: 100%; margin: 12px 0 2px; accent-color: var(--mag); }
+.clock .row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--mid); }
+.clock button { font: 600 12px var(--body); background: none; border: none; padding: 0; color: var(--ink); cursor: pointer; border-bottom: 2px solid var(--lime); }
+.clock button[hidden] { display: none; }
+/* on a small screen the clock card shrinks and moves up top, out of the way of the desk */
+@media (max-width: 900px) {
+  .clock { top: 14px; bottom: auto; width: 200px; padding: 8px 12px; }
+  .clock .t { font-size: 19px; } .clock .s, .clock .row span { display: none; } .clock input { margin: 6px 0 0; }
+  .cap { right: clamp(20px, 3vw, 40px); max-width: none; }
+}
+/* ---------- the lean-in: tap a print and the room moves in on it, then its case file rises ---------- */
+.stage.moving { transition: transform 1.9s cubic-bezier(.45,0,.2,1); }
+body.leaning .stage { cursor: zoom-out; }
+body.leaning .work:not(.focus) { pointer-events: none; }
+.work.focus { transition: transform .55s var(--ease); }
+body.leaning .cap, body.leaning .hint, body.leaning .clock { opacity: 0; pointer-events: none; transition: opacity .4s; }
+.casesheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: var(--paper); color: var(--ink);
+  padding: clamp(22px, 3.4vw, 40px) clamp(20px, 5vw, 72px) clamp(24px, 3.6vw, 44px);
+  box-shadow: 0 -18px 40px rgba(0,0,0,.28); transform: translateY(105%); transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.casesheet.open { transform: none; }
+.casesheet:focus { outline: none; }
+.casesheet[hidden] { display: none; }
+.casesheet .in { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 48px; align-items: end; }
+.casesheet .k { font-size: 13px; color: var(--mid); }
+.casesheet h2 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 3.2vw, 44px); line-height: 1.02; letter-spacing: -0.025em; margin: 8px 0 0; max-width: 20ch; text-wrap: balance; }
+.casesheet .acts { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.casesheet a { font: 600 16px var(--body); color: var(--ink); background: var(--lime); text-decoration: none; padding: 13px 20px; }
+.casesheet a:hover { background: var(--ink); color: var(--paper); }
+.casesheet a:focus-visible { outline: 3px solid var(--mag); outline-offset: 4px; }
+.casesheet button { font: 600 15px var(--body); background: none; border: none; padding: 4px 0; color: var(--ink); cursor: pointer; border-bottom: 2px solid var(--lime); }
+.casesheet button:focus-visible { outline: 3px solid var(--mag); outline-offset: 4px; }
+@media (max-width: 700px) { .casesheet .in { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .stage.moving { transition: none; } .casesheet { transition: none; } }
+/* ---------- embed modes: ?only=window or ?only=laptop shows just that part, for the editorial page ---------- */
+html.only-window .stage > :not(.outside), html.only-laptop .stage > .work:not(.laptop), html.only-laptop .door,
+html[class*="only-"] .bar, html[class*="only-"] .clock, html[class*="only-"] .hint, html[class*="only-"] .cap, html[class*="only-"] .phonehit { display: none !important; }
+html[class*="only-"] .stage { pointer-events: none; cursor: default; }
+html[class*="only-"] body { background: transparent; }
+
+/* ============================================================
+   LINE-ART ROOM (studio-lines): the same room, every part where it was,
+   drawn in one even line instead of photographed. The photo plates and
+   their light layers are hidden; colors follow the hour via lineTone()
+   ============================================================ */
+.plate, .twinkle, .roomlight, .tint, .daylamp, .gloom, .screenglow, .phoneglow, .steam { display: none !important; }
+.stage { --lpaper: #fbfcf9; --link: #282828; --lwood: #ece4d6; --lframe: #e9e6df; --lrev: #e4e1da; --lcork: #f1ebdf; --lblue: #9abdd7; --lpink2: #f799d1; --lime2: #b6ee85; --lterra: #e7a98c; --lleaf: #b9d99a; --lpink: #f8cfe6; --lyel: #f8eaa6; --lmug: #d5f5b9; --lon: 0; }
+html, body { background: var(--lpaper-page, #fbfcf9); transition: background 2s; }
+.lines { position: absolute; inset: 0; width: 2720px; height: 1530px; overflow: visible; pointer-events: none; }
+.lines .k { fill: none; stroke: var(--link); stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; transition: stroke 2s; }
+.lines .k.t { stroke-width: 3; }
+.lines .p { fill: var(--lpaper); transition: fill 2s; } .lines .w { fill: var(--lwood); transition: fill 2s; } .lines .fr { fill: var(--lframe); transition: fill 2s; }
+.lines .pk { fill: var(--lpink); transition: fill 2s; } .lines .yl { fill: var(--lyel); transition: fill 2s; } .lines .mg { fill: var(--lmug); transition: fill 2s; }
+.lines .rv, .lines .sd { fill: var(--lrev); transition: fill 2s; } .lines .sd2 { fill: var(--lrev); }
+.lines .hatch { fill: none; stroke: var(--link); stroke-width: 2; opacity: .22; }
+.lines .bl { fill: var(--lblue); transition: fill 2s; } .lines .pk2 { fill: var(--lpink2); transition: fill 2s; }
+.lines .mg2 { fill: var(--lime2); transition: fill 2s; } .lines .tc { fill: var(--lterra); transition: fill 2s; } .lines .lf { fill: var(--lleaf); transition: fill 2s; }
+.lines .glass { fill: var(--lblue); fill-opacity: .28; } .lines .pinh { fill: var(--pc); stroke: var(--link); stroke-width: 4; }
+.lines .cork { fill: var(--lcork); transition: fill 2s; }
+.lines .grain { fill: none; stroke: var(--link); stroke-width: 2; opacity: .18; }
+.lines .warm { opacity: var(--lon); transition: opacity 2s; }
+.lines text { font: 600 17px var(--body); fill: var(--link); letter-spacing: .02em; }
+.ink { mix-blend-mode: normal; }
+/* the prints: a drawn edge instead of a photographed shadow, no lighting laid over them */
+.work .ph { box-shadow: none !important; outline: 4px solid var(--link); outline-offset: 0; background: var(--lpaper); }
+.work .ph::after, .work .shade, .work .glow { display: none; }
+.work:focus-visible .ph { outline: 5px solid var(--lime); outline-offset: 8px; }
+.tape { background: var(--lwood); }
+.pin { width: 38px; height: 38px; margin-left: -19px; top: -17px; border: 4px solid var(--link); box-shadow: 3px 4px 0 rgba(40,40,40,.18);
+  background: radial-gradient(circle at 36% 32%, rgba(255,255,255,.95) 0 16%, transparent 18%), var(--pc, #EC008C); }
+.pin.l { left: 7%; } .pin.r { left: 93%; background: radial-gradient(circle at 36% 32%, rgba(255,255,255,.95) 0 16%, transparent 18%), var(--pc2, #2f7fd0); }
+.clipper { filter: none; }
+/* the laptop and phone screens: flat, untoned, as if drawn */
+.work.laptop .ph { outline: none; }
+.work.laptop .ph::before, .work.laptop .ph::after { display: none; }
+.work.laptop video { filter: none; }
+.screen { mix-blend-mode: normal; opacity: 1; border-radius: 14px; }
+.screen > img { filter: none; }
+@media (min-width: 641px) { .bar { justify-content: flex-end; gap: 12px; } }
+@media (min-width: 641px) { .clock { width: 300px; padding: 8px 14px; bottom: 14px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 14px; box-shadow: 0 4px 14px rgba(0,0,0,.16); }
+  .clock .t { font-size: 20px; } .clock .t small, .clock .s, .clock .row span { display: none; } .clock input { margin: 0; } .clock .row { grid-column: 1 / -1; justify-content: flex-end; } .clock .row:has(button[hidden]) { display: none; } }
+
+/* line-art props: paper fill, then colour, then the line; colours dim at night, the line turns to chalk */
+.props { position: absolute; inset: 0; pointer-events: none; }
+.props .cord { position: absolute; left: 0; top: 0; width: 2720px; height: 1530px; overflow: visible; }
+.prop { position: absolute; }
+.prop i { position: absolute; inset: 0; }
+.prop .f { background: var(--lpaper); -webkit-mask: var(--f) 0 0 / 100% 100% no-repeat; mask: var(--f) 0 0 / 100% 100% no-repeat; transition: background-color 2s; }
+.prop .c { background: var(--c) 0 0 / 100% 100% no-repeat; filter: brightness(var(--ldim, 1)) saturate(var(--lsat, 1)); transition: filter 2s; }
+.prop .k { background: var(--link); -webkit-mask: var(--k) 0 0 / 100% 100% no-repeat; mask: var(--k) 0 0 / 100% 100% no-repeat; }
+#prop-lights .c { filter: saturate(calc(1 + var(--lnight, 0) * .4)) drop-shadow(0 0 calc(var(--lnight, 0) * 16px) rgba(255, 210, 150, calc(var(--lnight, 0) * .85))); }
+html:not(.dec) #prop-cocoa, html.dec #prop-mugt { display: none; }
+
+/* ---------- three treatments, picked with ?look=a|b|c ----------
+   all three: no string lights, no flower on the sill, no books; the index-card box holds the case files */
+html[class*="look-"] #prop-lights, html[class*="look-"] #prop-flower, html[class*="look-"] .lines .books { display: none; }
+.cutp, .grainp, .sticker { display: none; }
+.sticker { position: absolute; height: auto; filter: brightness(var(--ldim, 1)) drop-shadow(5px 8px 7px rgba(0,0,0,.2)); transition: filter 2s; }
+/* the spot colour: one flat ink per object, set by --spot, using the object's colour shapes as the stencil */
+html[class*="look-"] .prop .c { background: var(--spot, transparent); -webkit-mask: var(--c) 0 0 / 100% 100% no-repeat; mask: var(--c) 0 0 / 100% 100% no-repeat; filter: none; }
+/* A · ink and spot colour: white paper, black line, magenta and deep blue printed slightly off the line */
+html.look-a .prop .c { transform: translate(7px, 6px); opacity: .92; }
+html.look-a #prop-monstera, html.look-a #prop-spider, html.look-a #prop-tall { --spot: #03599B; }
+html.look-a #prop-cup, html.look-a #prop-cocoa, html.look-a #prop-mugt { --spot: #EC008C; }
+html.look-a .lines .pk, html.look-a .lines .yl, html.look-a .lines .mg, html.look-a .lines .bl, html.look-a .lines .pk2 { transform: translate(6px, 5px); transform-box: fill-box; }
+/* B · colour field: a deep blue room, cream line, two lit accents */
+html.look-b #prop-cup { --spot: #EC008C; } html.look-b #prop-cocoa, html.look-b #prop-mugt { --spot: #96E650; }
+html.look-b .lines .hatch { opacity: .35; }
+/* C · collage: ink room on warm paper, cut-paper colour, halftone photo stickers */
+html.look-c .cutp, html.look-c .grainp { display: block; } html.look-c .sticker { display: block; }
+html.look-c .cutp { filter: brightness(var(--ldim, 1)) drop-shadow(4px 6px 0 rgba(40,30,20,.16)); transition: filter 2s; }
+html.look-c .cutp.blue { fill: #03599B; } html.look-c .cutp.mag { fill: #EC008C; }
+html.look-c .grainp { mix-blend-mode: multiply; opacity: .35; pointer-events: none; }
+html.look-c #prop-cocoa, html.look-c #prop-mugt, html.look-c .lines .nb { display: none !important; }
+html.look-c .prop .c { display: none; }
+
+html.look-c .prop .c { filter: brightness(var(--ldim, 1)) drop-shadow(3px 4px 0 rgba(40,30,20,.14)); }
+html.look-a .prop .c, html.look-b .prop .c { filter: brightness(var(--ldim, 1)); }
+
+/* look C, halftone pass: no sticky notes; dotted-oval tags name the stickers and lead somewhere */
+.tags { display: none; }
+html.look-c .tags { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+html.look-c .ink, html.look-c .lines .notes { display: none; }
+.tags .leaders { position: absolute; left: 0; top: 0; width: 2720px; height: 1530px; overflow: visible; }
+.tags .leaders path { fill: none; stroke: var(--link); stroke-width: 2.5; stroke-linecap: round; transition: stroke 2s; }
+.tag { position: absolute; display: grid; place-items: center; width: 200px; height: 80px; border-radius: 50%; pointer-events: auto;
+  border: 3px dotted var(--link); background: var(--lpaper); color: var(--link); text-decoration: none;
+  font: italic 500 31px/1 'DM Sans', sans-serif; letter-spacing: -.01em; transition: transform .35s cubic-bezier(.22,1,.36,1), color 2s, background 2s, border-color 2s; }
+.tag:hover { transform: rotate(-4deg) scale(1.06); color: #EC008C; }
+html.look-c .sticker { transition: transform .35s cubic-bezier(.22,1,.36,1), filter 2s; }
+
+/* the notebook lies on the desk: same sticker, seen from above at an angle, on a torn scrap of graph paper */
+.sticker.flat { transform-origin: 50% 100%; transform: rotate(-5deg) skewX(-16deg) scaleY(.6); }
+.sticker.flat .graph { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(7deg); filter: drop-shadow(2px 3px 0 rgba(40,30,20,.12)); }
+.sticker.flat img:not(.graph) { position: absolute; left: 36px; top: 14px; width: 330px; }
+html.look-c .sticker.flat { filter: brightness(var(--ldim, 1)); }
+.tags .strips, .tags .mark { position: absolute; left: 0; top: 0; width: 2720px; height: 1530px; overflow: visible; }
+.tags .strips path { fill: rgba(236,224,196,.86); stroke: rgba(160,140,100,.25); stroke-width: 1; }
+.tags .mark path { fill: none; stroke: #EC008C; stroke-width: 5; stroke-linecap: round; }
+
+/* riso test: ?mug=riso swaps the photo sticker for the room's own mug, printed in two inks */
+.riso { position: absolute; display: none; }
+.riso img { display: block; width: 100%; height: auto; }
+/* the outline is printed in the room's own line colour: dark by day, cream after dark */
+.riso i { position: absolute; inset: 0; background: var(--link); transition: background 2s;
+  -webkit-mask: var(--k) 0 0 / 100% 100% no-repeat; mask: var(--k) 0 0 / 100% 100% no-repeat; }
+html.look-c .riso { display: block; } html.look-c #st-mug { display: none; }
+html.look-c.mug-photo #riso-mug { display: none; } html.look-c.mug-photo #st-mug { display: block; }
+
+/* the spine label: a typed paper label taped onto the bottom book, the way you'd label a box of files */
+.spinelabel { display: none; position: absolute; left: 2480px; top: 1248px; width: 118px; height: 54px; transform: rotate(-2.5deg);
+  background: #f6f1e4; box-shadow: 1px 2px 0 rgba(40,30,20,.18); filter: brightness(var(--ldim, 1)); }
+html.look-c .spinelabel { display: grid; place-items: center; }
+.spinelabel span { font: 500 15px/1.1 'DM Sans', sans-serif; color: #282828; text-align: center; letter-spacing: .01em; }
+.spinelabel::before { content: ''; position: absolute; left: -10px; top: -9px; width: 46px; height: 17px; transform: rotate(-24deg); background: rgba(236,224,196,.86); }
+
+.lampfall { display: none; position: absolute; left: -1400px; top: -400px; width: 5520px; height: 2330px; pointer-events: none; opacity: var(--lnight, 0); transition: opacity 2s;
+  mix-blend-mode: multiply; background: radial-gradient(2400px 1400px at 2270px 1650px, rgba(255,255,255,0) 45%, rgba(16,20,32,.3) 100%); }
+.lampcone { display: none; position: absolute; left: 0; top: 0; width: 2720px; height: 1530px; overflow: visible; pointer-events: none;
+  mix-blend-mode: screen; opacity: var(--lnight, 0); transition: opacity 2s; }
+.lampcone .beam { filter: blur(22px); } .lampcone .pool { filter: blur(6px); } .lampcone .mouth { filter: blur(4px); }
+html.look-c .lampfall, html.look-c .lampcone { display: block; }
+html.look-c .lines .warm, html.look-c .lines .lampdraw, html.look-c .lines .grain, html.look-c #prop-cup { display: none; }   /* the old wall glow: the beam replaces it */
+
+.clip { display: none; position: absolute; left: 646px; top: 190px; width: 214px; transform: rotate(-4deg); pointer-events: none;
+  filter: drop-shadow(2px 3px 2px rgba(40,36,30,.18)); }
+.clip img { display: block; width: 100%; filter: brightness(var(--ldim, 1)); }
+/* a strip of masking tape across the top edge */
+.clip::before { content: ''; position: absolute; left: 60px; top: -12px; width: 76px; height: 24px; transform: rotate(4deg);
+  background: rgba(236,224,196,.86); box-shadow: 0 0 0 1px rgba(160,140,100,.2); z-index: 1; }
+html.look-c .clip { display: block; }
+
+.pola { display: none; position: absolute; left: 2282px; top: 706px; width: 120px; transform: rotate(4deg);
+  filter: drop-shadow(3px 4px 3px rgba(40,30,20,.28)); pointer-events: none; }
+.pola img { display: block; width: 100%; filter: brightness(var(--ldim, 1)); }
+/* a blue push pin through the top border */
+.pola::after { content: ''; position: absolute; left: 51px; top: 3px; width: 18px; height: 18px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #7fb4e8, #2f7fd0 45%, #1d5a9c); box-shadow: 2px 3px 3px rgba(0,0,0,.3); }
+html.look-c .lines .swatch, html.look-c .lines .swatchpin { display: none; }
+html.look-c .pola { display: block; }
+
+/* desk rearrangement, look C: laptop and phone a step to the right, the lamp's beam follows the lamp */
+html.look-c .lines .lap { transform: translate(60px, 0); }
+html.look-c .work.laptop { margin-left: 60px; }
+html.look-c .lampcone { transform-origin: 470px 1272px; transform: translate(40px, 48px) scale(.85); }
+
+/* look C: the name and menu sit on torn scraps (scripts/torn-paper.py): plain paper for the name, a strip of ruled notebook for the menu */
+html.look-c .mark::before { inset: -5px -8px; clip-path: none; background: url(assets/scenes/desk/stickers/paper-name.png?v=2) center / 100% 100% no-repeat; }
+html.look-c .menu::before { inset: -6px -10px; clip-path: none; background: url(assets/scenes/desk/stickers/paper-menu.png?v=2) center / 100% 100% no-repeat; }
+/* the blue mount behind the board read as a mystery: gone, with the two tapes that held it */
+html.look-c .cutp.blue, html.look-c .strips .mounttape { display: none; }
+/* the tall plant on the right steps out a little, giving the books room */
+html.look-c #prop-tall { margin-left: 110px; }
+
+/* look C pins: real metal thumbtacks from her Canva, brass mostly, a pearl one now and then */
+html.look-c .pin { width: 24px; height: 24px; margin-left: -12px; top: -10px; border: 0; border-radius: 0; box-shadow: none;
+  background: url(assets/scenes/desk/canva/tack-brass.webp) center / contain no-repeat; filter: drop-shadow(2px 4px 2px rgba(40,30,20,.35)) brightness(var(--ldim, 1)); }
+html.look-c .work:nth-of-type(3n) .pin, html.look-c .pin.r { background-image: url(assets/scenes/desk/canva/tack-pearl.webp); }
+html.look-c .pola::after { background: url(assets/scenes/desk/canva/tack-pearl.webp) center / contain no-repeat; box-shadow: none; width: 22px; height: 22px; left: 49px; top: 2px;
+  filter: drop-shadow(1px 2px 1px rgba(0,0,0,.35)); }
+.dried { display: none; position: absolute; pointer-events: none; filter: drop-shadow(3px 4px 3px rgba(40,30,20,.22)); }
+.dried img { display: block; width: 100%; filter: brightness(var(--ldim, 1)); }
+html.look-c .dried { display: block; }
+.dried.daisy { left: 1400px; top: 664px; width: 118px; transform: rotate(-12deg); }
+.dried.daisy::after { content: ''; position: absolute; left: 47px; top: 46px; width: 24px; height: 24px; background: url(assets/scenes/desk/canva/tack-brass.webp) center / contain no-repeat;
+  filter: drop-shadow(1px 2px 1px rgba(0,0,0,.35)); }
+.dried.stem { left: 2196px; top: 600px; width: 96px; transform: rotate(-28deg); }
+.dried.stem::after { display: none; content: ''; position: absolute; left: 22px; top: 118px; width: 64px; height: 20px; transform: rotate(-24deg);
+  background: rgba(236,224,196,.86); box-shadow: 0 0 0 1px rgba(160,140,100,.2); }
+
+/* December: shown only in the month (or with ?season=december) */
+html.look-c .riso.dec, .decsteam { display: none; }
+html.look-c.dec .riso.dec { display: block; }
+#dec-garland { z-index: 4; }   /* the stars hang in front of the prints */
+.decsteam { position: absolute; left: 0; top: 0; width: 2720px; height: 1530px; pointer-events: none; overflow: visible; }
+html.look-c.dec .decsteam { display: block; }
+.decsteam path { fill: none; stroke: var(--link); stroke-width: 3; stroke-linecap: round; opacity: 0; animation: decsteam 5.5s ease-in-out infinite; }
+.decsteam path + path { animation-delay: -2.7s; }
+@keyframes decsteam { 0% { opacity: 0; transform: translateY(8px); } 35% { opacity: .45; } 100% { opacity: 0; transform: translateY(-30px); } }
+@media (prefers-reduced-motion: reduce) { .decsteam path { animation: none; opacity: .3; } }
+
+/* New Year's week (Dec 31 to Jan 7, or ?season=newyear): a torn desk-calendar page */
+.nycal { display: none; position: absolute; left: 1060px; top: 566px; width: 150px; height: 200px; transform: rotate(-6deg); pointer-events: none; z-index: 4;
+  background: url(assets/scenes/desk/stickers/calendar-page.png) center / 100% 100% no-repeat; filter: drop-shadow(3px 4px 3px rgba(40,30,20,.25)) brightness(var(--ldim, 1));
+  text-align: center; color: #282828; font-family: var(--body); }
+html.look-c.ny .nycal { display: block; }
+/* the month band, printed in magenta dots like everything else in the room */
+.nycal b { display: block; margin: 40px 10px 0; padding: 6px 0 5px; font: italic 500 17px var(--body); color: #fff; letter-spacing: .02em;
+  background: #EC008C; }
+.nycal strong { display: block; font: 600 88px/1 var(--display); margin-top: 6px; letter-spacing: -.03em; }
+.nycal span { display: block; font: 500 15px var(--body); color: #686868; margin-top: 4px; }
+.nycal::after { content: ''; position: absolute; left: 63px; top: 12px; width: 24px; height: 24px; background: url(assets/scenes/desk/canva/tack-brass.webp) center / contain no-repeat;
+  filter: drop-shadow(1px 2px 1px rgba(0,0,0,.35)); }
+
+/* Valentine's week (Feb 8 to 14, or ?season=valentine): one paper heart, a brass tack through the top */
+html.look-c .riso.val { display: none; }
+html.look-c.val .riso.val { display: block; z-index: 4; transform: rotate(8deg); }
+#val-heart::after { content: ''; position: absolute; left: 58px; top: 20px; width: 24px; height: 24px; background: url(assets/scenes/desk/canva/tack-brass.webp) center / contain no-repeat;
+  filter: drop-shadow(1px 2px 1px rgba(0,0,0,.35)); }
+
+/* The Skill Set sticky note, stuck to the corner of the laptop screen */
+.ssnote { pointer-events: auto; position: absolute; left: 1222px; top: 872px; width: 168px; height: 150px; z-index: 6; transform: rotate(7deg); transform-origin: 50% 0;
+  background: radial-gradient(circle, rgba(120, 200, 60, .55) 38%, transparent 42%) 0 0 / 5px 5px, #c9f09c;
+  box-shadow: 0 10px 10px -8px rgba(40,40,30,.35), inset 0 -14px 16px -14px rgba(60,80,30,.35);
+  filter: brightness(var(--ldim, 1)); font-family: var(--body); color: #282828; }
+.ssnote[hidden] { display: none; }
+.ssnote::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 26px; background: rgba(255,255,255,.18); }   /* the glue strip */
+.ssnote a { display: block; height: 100%; padding: 30px 14px 12px; text-decoration: none; color: inherit; }
+.ssnote .q { display: block; font: italic 500 19px/1.15 var(--body); }
+.ssnote .go { display: inline-block; margin-top: 10px; font: 600 17px var(--body); color: #EC008C; border-bottom: 2px solid #EC008C; }
+.ssnote a:hover .go, .ssnote a:focus-visible .go { color: #03599B; border-color: #03599B; }
+.ssnote button { position: absolute; right: 4px; top: 2px; width: 30px; height: 30px; border: 0; background: none; font: 400 22px/1 var(--body); color: #4a5a3a; cursor: pointer; opacity: .6; }
+.ssnote button:hover, .ssnote button:focus-visible { opacity: 1; }
+.ssnote.in { animation: ssSlap .55s cubic-bezier(.2,.9,.1,1) both; }
+@keyframes ssSlap { 0% { opacity: 0; transform: translate(40px, -60px) rotate(-14deg) scale(1.25); } 70% { opacity: 1; transform: rotate(9deg) scale(.98); } 100% { transform: rotate(7deg); } }
+.ssnote.out { animation: ssPeel .5s ease-in both; }
+@keyframes ssPeel { to { opacity: 0; transform: translate(30px, 40px) rotate(24deg) scale(.9); } }
+@media (prefers-reduced-motion: reduce) { .ssnote.in, .ssnote.out { animation: none; } }
+</style>
+</head>
+<body>
+<script>const ONLY = new URLSearchParams(location.search).get('only'); if (ONLY) document.documentElement.classList.add('only-' + ONLY);</script>
+
+<header class="bar"><a class="mark" href="index.html">emily green<b>.</b></a>
+  <nav class="menu" aria-label="site"><a href="approach.html">approach</a><a href="work.html">work</a><a href="labs.html">labs</a><a href="about.html">about</a><a href="contact.html">contact</a></nav></header>
+
+
+
+<div class="stage" id="stage">
+  <div class="outside" aria-hidden="true">
+    <div class="sky" id="sky"></div>
+    <svg class="stars" id="stars" viewBox="0 0 500 1130" preserveAspectRatio="none"></svg>
+    <div class="clouds" id="clouds"><img class="ca" src="assets/scenes/clouds-a.webp?v=2" alt=""><img class="cb" src="assets/scenes/clouds-b.webp?v=2" alt=""></div>
+    <div class="moon" id="moon"></div>
+    <canvas class="fw" id="fw" width="500" height="1130"></canvas>
+    <img class="view" id="view" src="assets/scenes/outside-day.png?v=2" alt="">
+    <img class="balloon" id="balloon" src="assets/scenes/balloon.webp" alt="">
+    <div class="trees" id="trees"><img data-src="assets/scenes/trees-a.webp?v=4" alt=""><img data-src="assets/scenes/trees-b.webp?v=4" alt=""><img data-src="assets/scenes/trees-c.webp?v=4" alt=""></div>
+    <svg class="skyline" id="skyline" viewBox="0 0 500 1130" preserveAspectRatio="none"></svg>
+    <div class="overcast" id="overcast"></div>
+    <svg class="branch" id="branch" viewBox="0 0 500 1130" preserveAspectRatio="none"><g class="twigs" id="twigs"></g></svg>
+    <svg class="visit" id="visit" viewBox="0 0 500 1130" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <canvas class="wx" id="wx" width="500" height="1130"></canvas>
+    <canvas class="frost" id="frost" width="1000" height="2260"></canvas>
+    <div class="glass" id="glass"></div>
+  </div>
+  <img class="plate" id="day" alt="" style="--m: url(assets/scenes/wall-mask.png?v=4)">
+  <img class="plate night" id="night" alt="" style="--m: url(assets/scenes/wall-mask.png?v=4)">
+  <svg class="lines" id="lines" viewBox="0 0 2720 1530" aria-hidden="true">
+    <defs>
+      <radialGradient id="lampwarm"><stop offset="0" stop-color="#ffd79a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd79a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <!-- the back wall, from the corner on -->
+    <path class="p" d="M600 -400 H4400 V1540 H600 Z" />
+    <!-- the side wall, turned toward you, with the window in it (glass left open so the live outside shows) -->
+    <path class="sd" fill-rule="evenodd" d="M-1400 -400 H600 V1220 L-1400 1790.0 Z M30.0 -48.4 L486.0 110.0 L486.0 1050.0 L30.0 1127.9 Z" />
+    <path class="hatch" d="M594 -300 L540 -246 M594 -60 L540 -6 M594 180 L540 234 M594 420 L540 474 M594 660 L540 714 M594 900 L540 954" />
+    <path class="k" d="M600 -400 V1220" />
+    <!-- lamp light on the wall and desk, after dark -->
+    <ellipse class="warm" cx="820" cy="760" rx="300" ry="220" fill="url(#lampwarm)" />
+    <ellipse class="warm" cx="930" cy="1290" rx="380" ry="90" fill="url(#lampwarm)" />
+    <!-- the window, in perspective: frame, the mullion, a deep sill -->
+    <path class="fr" fill-rule="evenodd" d="M-14.2 -104.1 L513.3 88.3 L513.3 1061.7 L-14.2 1156.7 Z M30.0 -48.4 L486.0 110.0 L486.0 1050.0 L30.0 1127.9 Z" />
+    <path class="fr" d="M267.1 34.0 L299.5 45.2 L299.5 1081.9 L267.1 1087.4 Z" />
+    <path class="fr" d="M-52.8 1163.7 L542.5 1056.5 L542.5 1090.3 L-52.8 1209.0 Z" /><path class="sd2" d="M-52.8 1209.0 L542.5 1090.3 L542.5 1104.8 L-52.8 1228.4 Z" />
+    <path class="k" d="M-14.2 -104.1 L513.3 88.3 L513.3 1061.7 L-14.2 1156.7 Z M30.0 -48.4 L486.0 110.0 L486.0 1050.0 L30.0 1127.9 Z M267.1 34.0 L267.1 1087.4 M299.5 45.2 L299.5 1081.9" />
+    <path class="k" d="M-52.8 1163.7 L542.5 1056.5 L542.5 1090.3 L-52.8 1209.0 Z M-52.8 1209.0 L542.5 1090.3 L542.5 1104.8 L-52.8 1228.4 Z" />
+    <!-- the desk: it meets the side wall along a line running toward you -->
+    <path class="w" d="M-1400 1790 L600 1220 H4400 V1462 L-1400 1700 Z" /><path class="fr" d="M-1400 1700 L-10 1462 H4400 V1540 H-1400 Z" />
+    <path class="k" d="M-1400 1790 L600 1220 H4400 M-10 1462 H4400" />
+    <path class="grain" d="M40 1300 C600 1290 1200 1312 1900 1296 S2600 1306 2700 1300 M120 1390 C700 1380 1500 1402 2100 1386 S2620 1392 2700 1390 M300 1250 C900 1244 1600 1258 2500 1248" />
+    <!-- look C: a sheet of cut paper the board is mounted on -->
+    <path class="cutp blue" d="M968 52 L1420 40 L1906 58 L2380 44 L2632 62 L2626 420 L2640 852 L2180 864 L1620 850 L1104 866 L962 852 L972 460 Z" />
+    <!-- the pinboard the work hangs on -->
+    <rect class="fr" x="1000" y="80" width="1590" height="740" /><rect class="cork" x="1022" y="102" width="1546" height="696" />
+    <path class="k" d="M1000 80 H2590 V820 H1000 Z M1022 102 H2568 V798 H1022 Z" />
+    <!-- pinned on the board too: a swatch card and a small sketch -->
+    <g class="swatch" transform="rotate(-3 2096 724)"><rect class="p" x="1980" y="672" width="232" height="104" /><rect class="k" x="1980" y="672" width="232" height="104" />
+      <rect class="mg" x="1996" y="688" width="56" height="56" /><rect class="bl" x="2068" y="688" width="56" height="56" /><rect class="pk2" x="2140" y="688" width="56" height="56" />
+      <path class="k t" d="M1996 688 h56 v56 h-56 Z M2068 688 h56 v56 h-56 Z M2140 688 h56 v56 h-56 Z M1996 760 H2060 M2068 760 H2110 M2140 760 H2180" /></g>
+    <circle class="pinh swatchpin" cx="2096" cy="680" r="12" style="--pc:#2f7fd0" />
+    <g class="lampdraw">
+    <!-- the desk lamp -->
+    <ellipse class="p" cx="470" cy="1272" rx="138" ry="28" /><ellipse class="k" cx="470" cy="1272" rx="138" ry="28" />
+    <path class="p" d="M458 1246 L290 806 L312 798 L480 1244 Z" /><path class="k" d="M458 1246 L290 806 L312 798 L480 1244 Z" /><circle class="p" cx="300" cy="800" r="17" /><circle class="k" cx="300" cy="800" r="17" />
+    <path class="p" d="M300 784 L656 586 L664 610 L310 812 Z" /><path class="k" d="M300 784 L656 586 L664 610 L310 812 Z" /><circle class="p" cx="664" cy="596" r="15" /><circle class="k" cx="664" cy="596" r="15" />
+    <path class="k t" d="M440 1246 C380 1180 330 1060 340 960" />
+    <path class="p" d="M676 566 L748 500 L790 516 L888 676 C820 732 740 752 678 748 Z" /><path class="k" d="M676 566 L748 500 L790 516 L888 676 C820 732 740 752 678 748 Z M678 748 C760 700 840 680 888 676" />
+    <circle class="p" cx="752" cy="500" r="22" /><circle class="k" cx="752" cy="500" r="22" />
+    </g>
+    <ellipse class="warm" cx="790" cy="712" rx="70" ry="30" fill="url(#lampwarm)" />
+    <!-- look C: a torn paper desk mat under the laptop -->
+    <path class="cutp mag" d="M640 1262 L760 1252 L900 1266 L1060 1250 L1240 1262 L1420 1254 L1452 1300 L1440 1360 L1458 1430 L1300 1442 L1120 1430 L940 1446 L760 1432 L628 1440 L644 1380 L630 1320 Z" />
+    <!-- the laptop (its screen is live, set into this lid) -->
+    <g class="lap"><path class="p" d="M796 898 H1314 V1236 H778 Z" /><path class="k" d="M796 898 H1314 V1236 H778 Z M809 912 H1300 V1223 H794 Z" />
+    <path class="p" d="M778 1236 H1314 L1320 1338 H696 Z" /><path class="k" d="M778 1236 H1314 L1320 1338 H696 Z M696 1338 V1350 H1320 V1338" />
+    <path class="k t" d="M790 1250 H1300 L1302 1292 H776 Z M786 1264 H1301 M782 1278 H1301 M888 1300 H1122 L1126 1328 H884 Z" /></g>
+    <g class="nb">
+    <!-- an open notebook, a pencil across it -->
+    <path class="p" d="M1404 1300 L1548 1292 L1556 1392 L1398 1400 Z" /><path class="p" d="M1548 1292 L1700 1298 L1712 1398 L1556 1392 Z" />
+    <path class="k" d="M1404 1300 L1548 1292 L1700 1298 L1712 1398 L1556 1392 L1398 1400 Z M1548 1292 L1556 1392" />
+    <path class="k t" d="M1420 1322 L1536 1316 M1422 1342 L1538 1336 M1424 1362 L1540 1356 M1568 1318 L1684 1322 M1570 1338 L1688 1342" />
+    <path class="yl" d="M1460 1384 L1660 1352 L1664 1366 L1464 1398 Z" /><path class="k" d="M1460 1384 L1660 1352 L1664 1366 L1464 1398 Z M1660 1352 L1690 1354 L1664 1366 M1478 1382 L1482 1396" />
+    
+    <path class="pk" d="M2000 1300 L2112 1294 L2118 1334 L2004 1340 Z" /><path class="k" d="M2000 1300 L2112 1294 L2118 1334 L2004 1340 Z" />
+    </g>
+    <g class="books">
+    <!-- two books -->
+    <path class="bl" d="M2330 1206 H2626 V1298 H2330 Z" /><path class="k" d="M2330 1206 H2626 V1298 H2330 Z M2604 1210 V1294" />
+    <path class="pk2" d="M2296 1112 H2610 V1206 H2296 Z" /><path class="k" d="M2296 1112 H2610 V1206 H2296 Z M2588 1116 V1202" />
+    <path class="k t" d="M2610 1126 H2596 M2610 1146 H2592 M2610 1166 H2592 M2610 1186 H2596 M2626 1226 H2612 M2626 1250 H2612 M2626 1274 H2612" />
+    </g>
+    <g class="notes">
+    <!-- the sticky notes with writing (the writing itself is the .ink layer) -->
+    <g transform="rotate(-3 895.0 302.0)"><rect class="pk" x="840" y="250" width="110" height="104" /><rect class="k" x="840" y="250" width="110" height="104" /><rect class="p" x="881.0" y="242" width="28" height="15" /><rect class="k t" x="881.0" y="242" width="28" height="15" /></g>
+    <g transform="rotate(2 2355.0 741.5)"><rect class="pk" x="2300" y="690" width="110" height="103" /><rect class="k" x="2300" y="690" width="110" height="103" /><rect class="p" x="2341.0" y="682" width="28" height="15" /><rect class="k t" x="2341.0" y="682" width="28" height="15" /></g>
+    <g transform="rotate(-2 1411.5 970.5)"><rect class="pk" x="1356" y="924" width="111" height="93" /><rect class="k" x="1356" y="924" width="111" height="93" /><rect class="p" x="1397.5" y="916" width="28" height="15" /><rect class="k t" x="1397.5" y="916" width="28" height="15" /></g>
+    <g transform="rotate(1.5 2164.5 983.5)"><rect class="yl" x="2112" y="934" width="105" height="99" /><rect class="k" x="2112" y="934" width="105" height="99" /><rect class="p" x="2150.5" y="926" width="28" height="15" /><rect class="k t" x="2150.5" y="926" width="28" height="15" /></g>
+    </g>
+    <filter id="papergrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" /><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .26  0 0 0 0 .2  0 0 0 .55 0" /></filter>
+    <rect class="grainp" x="-1400" y="-400" width="5800" height="1940" filter="url(#papergrain)" />
+  </svg>
+  <!-- line-art props from the Canva set (Desk line art, pages 3 to 6), coloured by hand region by region -->
+  <div class="lampfall" aria-hidden="true"></div>
+  <div class="props" aria-hidden="true">
+    <svg class="lines cord" viewBox="0 0 2720 1530"><path class="k t" d="M778 -400 V-172" /></svg>
+    <div class="prop" id="prop-monstera" style="left:628px;top:-176px;width:300px;height:346px;--f:url(assets/scenes/desk/props/monstera-fill.png);--c:url(assets/scenes/desk/props/monstera-col.png);--k:url(assets/scenes/desk/props/monstera-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
+    <div class="prop" id="prop-lights" style="left:1090px;top:-84px;width:1240px;height:167px;--f:url(assets/scenes/desk/props/lights-fill.png);--c:url(assets/scenes/desk/props/lights-col.png);--k:url(assets/scenes/desk/props/lights-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
+    <div class="prop" id="prop-flower" style="left:150px;top:808px;width:124px;height:265px;--f:url(assets/scenes/desk/props/flower-fill.png);--c:url(assets/scenes/desk/props/flower-col.png);--k:url(assets/scenes/desk/props/flower-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
+    <div class="prop" id="prop-spider" style="left:496px;top:944px;width:284px;height:280px;--f:url(assets/scenes/desk/props/spider-fill.png);--c:url(assets/scenes/desk/props/spider-col.png);--k:url(assets/scenes/desk/props/spider-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
+    <div class="prop" id="prop-cup" style="left:1500px;top:908px;width:252px;height:310px;--f:url(assets/scenes/desk/props/cup-fill.png);--c:url(assets/scenes/desk/props/cup-col.png);--k:url(assets/scenes/desk/props/cup-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
+    <div class="prop" id="prop-box" style="transform:rotate(-6deg);left:1806px;top:1112px;width:230px;height:214px;--f:url(assets/scenes/desk/props/box-fill.png);--c:url(assets/scenes/desk/props/box-col.png);--k:url(assets/scenes/desk/props/box-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
+    <div class="prop" id="prop-tall" style="left:2596px;top:744px;width:340px;height:543px;--f:url(assets/scenes/desk/props/tall-fill.png);--c:url(assets/scenes/desk/props/tall-col.png);--k:url(assets/scenes/desk/props/tall-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
+    <div class="prop" id="prop-cocoa" data-month="12" style="left:2112px;top:1044px;width:224px;height:279px;--f:url(assets/scenes/desk/props/cocoa-fill.png);--c:url(assets/scenes/desk/props/cocoa-col.png);--k:url(assets/scenes/desk/props/cocoa-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
+    <div class="prop" id="prop-mugt" data-month="other" style="left:2104px;top:1120px;width:236px;height:201px;--f:url(assets/scenes/desk/props/mugt-fill.png);--c:url(assets/scenes/desk/props/mugt-col.png);--k:url(assets/scenes/desk/props/mugt-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
+    <div class="prop" id="prop-phone" style="transform-origin:0 0;--f:url(assets/scenes/desk/props/phone-fill.png);--c:url(assets/scenes/desk/props/phone-col.png);--k:url(assets/scenes/desk/props/phone-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
+    
+    <!-- the dogs: a Polaroid pinned on the board where the swatch card was. not a link -->
+    <!-- from her Canva (Desk line art, p.7): a pressed daisy pinned on the board, a dried flower taped to the wall on the right -->
+    <div class="dried daisy" aria-hidden="true"><img src="assets/scenes/desk/canva/daisy-pressed.webp" alt="" /></div>
+    <div class="dried stem" aria-hidden="true"><img src="assets/scenes/desk/canva/flower-dried.webp" alt="" /></div>
+    <!-- New Year's week only: the first page torn off a desk calendar, pinned over the corner of a print -->
+    <div class="nycal" aria-hidden="true"><b>january</b><strong>1</strong><span class="nyyear"></span></div>
+    <!-- Valentine's week only: one paper heart pinned to the board -->
+    <div class="riso val" id="val-heart" style="left:2000px;top:300px;width:140px;--k:url(assets/scenes/desk/stickers/val-heart-line.png)"><img src="assets/scenes/desk/stickers/val-heart.png" alt="" /><i></i></div>
+    <!-- The Skill Set: a sticky note that slaps onto the laptop a few seconds in. Peel it off and it stays off. -->
+    <div class="ssnote" id="ssnote" hidden>
+      <a href="https://community.maestrolearning.com/the-skill-set" target="_blank" rel="noopener">
+        <span class="q">only scratching the surface with AI?</span>
+        <span class="go">the skill set <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <button type="button" aria-label="Peel off the course note">&times;</button>
+    </div>
+    <div class="pola" aria-hidden="true"><img src="assets/scenes/desk/photos/dogs-polaroid.webp?v=1" alt="" /></div>
+    <div class="riso" id="riso-books" style="left:2270px;top:1080px;width:410px;--k:url(assets/scenes/desk/stickers/books-riso-line.png)"><img src="assets/scenes/desk/stickers/books-riso.png" alt="" /><i></i></div>
+    <div class="spinelabel" id="spinelabel"><span>case nos.<br>01 to 08</span></div>
+    <div class="riso" id="riso-lamp" style="transform-origin:220px 812px;transform:scale(.85);left:290px;top:508px;width:670px;--k:url(assets/scenes/desk/stickers/lamp-riso-line.png)"><img src="assets/scenes/desk/stickers/lamp-riso.png" alt="" /><i></i></div>
+    <div class="riso" id="riso-cup" style="left:1612px;top:1109px;width:150px;--k:url(assets/scenes/desk/stickers/cup-riso-line.png)"><img src="assets/scenes/desk/stickers/cup-riso.png" alt="" /><i></i></div>
+    <!-- December only: a string of paper stars across the board, cocoa in the mug -->
+    <div class="riso dec" id="dec-garland" style="left:1000px;top:30px;width:1600px;--k:url(assets/scenes/desk/stickers/dec-garland-line.png?v=2)"><img src="assets/scenes/desk/stickers/dec-garland.png?v=3" alt="" /><i></i></div>
+    <div class="riso" id="riso-mug" style="left:2112px;top:1178px;width:206px;--k:url(assets/scenes/desk/stickers/mug-riso-line.png)"><img src="assets/scenes/desk/stickers/mug-riso.png" alt="" /><i></i></div>
+    <div class="riso dec" id="dec-cocoa" style="left:2120px;top:1182px;width:152px;--k:url(assets/scenes/desk/stickers/dec-cocoa-line.png)"><img src="assets/scenes/desk/stickers/dec-cocoa.png?v=3" alt="" /><i></i></div>
+    <svg class="decsteam" viewBox="0 0 2720 1530" aria-hidden="true"><path d="M2172 1190 c-14 -22 12 -40 -2 -64 s10 -38 -4 -58" /><path d="M2222 1192 c12 -24 -12 -42 2 -66 s-10 -36 4 -56" /></svg>
+    <img class="sticker" id="st-mug" src="assets/scenes/desk/stickers/mug-ht.webp" alt="" style="left:2180px;top:1046px;width:226px;transform:rotate(-2deg)" />
+    <div class="riso" id="riso-nb" style="left:1408px;top:1234px;width:392px;transform:rotate(5deg);--k:url(assets/scenes/desk/stickers/notebook-riso-line.png?v=2)"><img src="assets/scenes/desk/stickers/notebook-riso.png?v=2" alt="" /><i></i></div>
+    <!-- one magazine clipping taped to the wall above the lamp: the only photo-cutout in the room, and not a link -->
+    <div class="clip" id="st-clip"><img src="assets/scenes/desk/stickers/clipping-balloon.webp?v=2" alt="" /></div>
+    <img class="sticker" id="st-stamp" src="assets/scenes/desk/stickers/stamp-cardinal.webp" alt="" style="left:996px;top:34px;width:128px;transform:rotate(-7deg)" />
+  </div>
+  <div class="twinkle" id="twinkle" aria-hidden="true"></div>
+  <!-- look C: each sticker is named by a dotted oval and a leader line, and the oval is a link too -->
+  <!-- after dark in look C: the desk lamp lights a pool around the desk, the corners fall away -->
+  <svg class="lampcone" viewBox="0 0 2720 1530" aria-hidden="true">
+    <defs><linearGradient id="conewarm" x1="783" y1="712" x2="860" y2="1310" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd59a" stop-opacity=".36"/><stop offset="1" stop-color="#ffd59a" stop-opacity=".12"/></linearGradient>
+      <radialGradient id="poolwarm"><stop offset="0" stop-color="#ffd59a" stop-opacity=".45"/><stop offset=".6" stop-color="#ffcf8f" stop-opacity=".16"/><stop offset="1" stop-color="#ffcf8f" stop-opacity="0"/></radialGradient></defs>
+    <!-- the beam: out of the shade's mouth, straight down onto the desk to the left of the laptop -->
+    <path class="beam" d="M688 744 L884 680 L1230 1300 L520 1300 Z" fill="url(#conewarm)" />
+    <ellipse class="pool" cx="870" cy="1300" rx="470" ry="110" fill="url(#poolwarm)" />
+    <ellipse class="mouth" cx="785" cy="712" rx="104" ry="26" transform="rotate(-18 785 712)" fill="#fff1d2" fill-opacity=".55" />
+  </svg>
+  <div class="tags" aria-hidden="true">
+    <svg class="strips" viewBox="0 0 2720 1530">
+      <path d="M1024 44 l4 -6 l-3 -6 l84 -12 l3 6 l-2 6 l2 6 l-3 6 l-84 12 l2 -6 z" transform="rotate(-12 1066 36)" />
+      <path class="mounttape" d="M2570 60 l4 -6 l-3 -6 l96 6 l3 6 l-2 6 l2 6 l-3 6 l-96 -6 l2 -6 z" transform="rotate(38 2618 64)" />
+      <path class="mounttape" d="M940 852 l4 -6 l-3 -6 l90 2 l3 6 l-2 6 l2 6 l-3 6 l-90 -2 l2 -6 z" transform="rotate(-38 985 852)" /></svg>
+    <svg class="leaders" viewBox="0 0 2720 1530"><path d="M1740 926 C1738 1030 1722 1140 1698 1214 M1698 1214 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0
+      M930 458 C902 560 856 680 808 757 M808 757 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0
+      M2140 914 C2170 1000 2190 1100 2196 1196 M2196 1196 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0
+      M2560 926 C2550 990 2520 1060 2500 1124 M2500 1124 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0
+      M1490 1230 C1500 1258 1512 1288 1526 1318 M1526 1318 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0" /></svg>
+    <a class="tag" href="approach.html" tabindex="-1" style="left:1640px;top:846px">approach</a>
+    <a class="tag" href="labs.html" tabindex="-1" style="left:880px;top:380px">the labs</a>
+    <a class="tag" href="contact.html" tabindex="-1" style="left:2010px;top:836px">say hello</a>
+    <a class="tag" href="work.html" tabindex="-1" style="left:2470px;top:848px">case files</a>
+    <a class="tag" href="about.html" tabindex="-1" style="left:1398px;top:1150px;width:176px">about me</a>
+  </div>
+  <div class="ink" id="ink" aria-hidden="true">
+    <p style="left:840px;top:250px;width:110px;height:104px;transform:rotate(-3deg)">the<br>thinking<br>is the job</p>
+    <p style="left:2300px;top:690px;width:110px;height:103px;transform:rotate(2deg);font-size:15.5px">behavior<br>&gt;<br>checkbox</p>
+    <p style="left:1356px;top:924px;width:111px;height:93px;transform:rotate(-2deg);font-size:16px">test it<br>on a real<br>learner</p>
+    <p style="left:2112px;top:934px;width:105px;height:99px;transform:rotate(1.5deg);font-size:18px">now @<br>maestro</p>
+  </div>
+  <div class="roomlight" id="roomlight"></div>
+  <div class="daylamp" id="daylamp"></div>
+  <svg class="steam" id="steam" viewBox="0 0 130 260" aria-hidden="true">
+    <path d="M60 250 C42 212 82 188 70 152 C60 122 96 98 88 60"/>
+    <path d="M72 250 C94 216 60 192 82 158 C100 128 74 102 98 72"/>
+    <path d="M52 250 C68 222 48 200 64 170 C76 146 60 126 76 96"/>
+  </svg>
+  <div class="tint" id="tint"></div>
+</div>
+
+<div class="clock" id="clock">
+  <div class="t" id="ct"></div>
+  <div class="s" id="cs"></div>
+  <input type="range" id="cr" min="0" max="23.99" step="0.05" aria-label="preview another time of day">
+  <div class="row"><span>drag to try another hour</span><button id="cnow" hidden>back to now</button></div>
+</div>
+<div class="lift" id="lift" role="dialog" aria-modal="true" aria-label="the people's professors" aria-hidden="true">
+  <div class="handset" id="handset"><div class="feed" id="feed"></div></div>
+  <div class="lift-copy">
+    <div class="k">the people's professors · 2026</div>
+    <h2>a thesis about tiktok. so i built the proof.</h2>
+    <a href="work/peoples-professors.html">read the case file</a><a href="https://emilyblaster.github.io/The-People-s-Professors/#/" target="_blank" rel="noopener">try the course</a>
+    <button id="liftclose">put the phone down</button>
+  </div>
+</div>
+<section class="casesheet" id="case" role="dialog" aria-labelledby="case-h" tabindex="-1" hidden>
+  <div class="in">
+    <div><div class="k" id="case-k"></div><h2 id="case-h"></h2></div>
+    <div class="acts"><a id="case-go" href="#">open the case file</a><button id="case-back">back to the room</button></div>
+  </div>
+</section>
+<div class="hint" id="hint" hidden>drag to look around the room</div>
+<div class="cap" id="cap"><div class="k" id="capk"></div><div class="h" id="caph"></div></div>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+
+const C = {
+  airbnb:  { img: 'assets/work-covers/gallery/airbnb-3.webp',       href: 'work/airbnb.html',             k: 'airbnb · ai 101 · 2026',              h: '5 modules in 90 days, built for adoption.' },
+  intuit:  { img: 'assets/work-covers/gallery/intuit-2.webp',       href: 'work/intuit.html',             k: 'intuit · career growth',              h: 'ai-powered career growth for 10k+ employees.' },
+  affirm:  { img: 'assets/work-covers/gallery/affirm-library.webp', href: 'work/affirm.html',             k: 'affirm · native ai workflows · 2026', h: 'ai workflows built so a team runs more efficiently.' },
+  tmobile: { img: 'assets/work-covers/gallery/tmobile.webp',        href: 'work/tmobile.html',            k: 't-mobile · legal + privacy',          h: 'legal training that cut inquiries 40%.' },
+  gitlab:  { img: 'assets/work-covers/gallery/gitlab.webp',         href: 'work/gitlab.html',             k: 'gitlab · works council',              h: 'works council training delivered in 2 months.' },
+  apple:   { img: 'assets/work-covers/gallery/apple.webp',          href: 'work/apple.html',              k: 'apple · supplier responsibility',     h: 'supplier training across 251 companies, 31 countries.' },
+  trust20: { img: 'assets/work-covers/gallery/trust20.webp',        href: 'work/trust20.html',            k: 'trust20 · gordon food services',      h: 'accredited alcohol server training in 5 weeks.' },
+};
+/* the prints on the bare wall, in stage pixels: x is the print's center, top its top edge, w its width, r its tilt.
+   sized up and hung over the blank sticky notes, so only the notes with writing show. the people's professors lives on the phone */
+const ITEMS = [
+  { c: 'airbnb',  x: 1336, top: 150, w: 540, r: -1.0, hold: 'pins2', pc: '#EC008C', pc2: '#2f7fd0' },
+  { c: 'affirm',  x: 1858, top: 170, w: 420, r:  1.2, hold: 'pin', pc: '#96E650' },
+  { c: 'tmobile', x: 2330, top: 158, w: 390, r: -1.4, hold: 'pin', pc: '#f2c230' },
+  { c: 'gitlab',  x: 1246, top: 520, w: 340, r:  1.6, hold: 'tape', tr: -4 },
+  { c: 'intuit',  x: 1704, top: 512, w: 440, r: -1.2, hold: 'pin', pc: '#ff6b4a' },
+  { c: 'trust20', x: 2066, top: 452, w: 226, r:  2.8, hold: 'polaroid' },
+  { c: 'apple',   x: 2396, top: 486, w: 270, r: -1.6, hold: 'clip' },
+];
+const CLIP = `<svg class="clipper" viewBox="0 0 84 80" aria-hidden="true">
+  <path d="M24 52 L38 12 M60 52 L46 12" stroke="#b9b9b6" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="42" cy="9" r="7" fill="#1a1a1a"/><circle cx="40" cy="7" r="2.2" fill="#777"/>
+  <path d="M10 50 L74 50 L70 74 L14 74 Z" fill="#141414"/><path d="M12 52 L72 52 L71 57 L13 57 Z" fill="#3a3a3a"/></svg>`;
+
+function warp(el, w, h, q) {
+  // lay a w x h element onto four corners. a flat (affine) fit, not a perspective one:
+  // the phone barely tapers, and Safari can draw a perspective matrix in the wrong place
+  const [p0, p1, p2, p3] = q;
+  const ux = ((p1[0] + p2[0]) - (p0[0] + p3[0])) / 2, uy = ((p1[1] + p2[1]) - (p0[1] + p3[1])) / 2;
+  const vx = ((p2[0] + p3[0]) - (p0[0] + p1[0])) / 2, vy = ((p2[1] + p3[1]) - (p0[1] + p1[1])) / 2;
+  const cx = (p0[0] + p1[0] + p2[0] + p3[0]) / 4, cy = (p0[1] + p1[1] + p2[1] + p3[1]) / 4;
+  el.style.width = w + 'px'; el.style.height = h + 'px';
+  el.style.transform = `matrix(${ux / w},${uy / w},${vx / h},${vy / h},${cx - (ux + vx) / 2},${cy - (uy + vy) / 2})`;
+}
+
+const stage = document.getElementById('stage'), cap = document.getElementById('cap');
+function show(c) { if (!c) { cap.classList.remove('on'); return; } document.getElementById('capk').textContent = c.k; document.getElementById('caph').textContent = c.h; cap.classList.add('on'); }
+const steamEl = document.getElementById('steam');
+const prints = ITEMS.map(it => {
+  const c = C[it.c], el = document.createElement('a');
+  el.className = 'work'; el.href = c.href; el.setAttribute('aria-label', c.k + ': ' + c.h);
+  el.style.left = (it.x - it.w / 2) + 'px'; el.style.top = it.top + 'px'; el.style.width = it.w + 'px';
+  el.style.setProperty('--r', it.r + 'deg');
+  if (it.tr) el.style.setProperty('--tr', it.tr + 'deg');
+  if (it.pc) el.style.setProperty('--pc', it.pc); if (it.pc2) el.style.setProperty('--pc2', it.pc2);
+  const pad = { corners: '2.6%', tape: '3.2%', polaroid: '5% 5% 21%' }[it.hold] || '0';
+  el.style.setProperty('--pad', pad);
+  const holder = { corners: '<i class="tape tl"></i><i class="tape tr"></i>', tape: '<i class="tape top"></i>', polaroid: '<i class="tape top"></i>',
+    pin: '<i class="pin"></i>', pins2: '<i class="pin l"></i><i class="pin r"></i>', 'pin mag': '<i class="pin mag"></i>', clip: CLIP }[it.hold];
+  el.innerHTML = `<div class="ph"><img src="${c.img}" alt=""><i class="shade"></i><i class="glow"></i></div>${holder}`;
+  el.addEventListener('pointerenter', () => show(c)); el.addEventListener('pointerleave', () => show(null));
+  el.addEventListener('focus', () => show(c)); el.addEventListener('blur', () => show(null));
+  stage.appendChild(el);
+  return { it, el };
+});
+
+// the laptop: four pieces take turns on its screen; tapping it leans in like a print, and the sheet offers to run the one showing
+const PIECES = [
+  { v: 'greenroom', poster: 'assets/greenroom-poster.png', k: 'ai copilot · greenroom · rag + evals · 2026', h: 'an ai copilot built on retrieval and checked with evals.', href: 'https://greenroom-strand.netlify.app', ext: true },
+  { v: '3d', poster: 'assets/demos/fire-extinguisher-3d.webp', k: '3d trainer · global supplier program · 2025', h: 'a fire extinguisher you pick up and use.', href: 'assets/3d/fire-extinguisher.html' },
+  { v: 'skip', poster: 'assets/pp-skip-or-watch.webp', k: "behavioral experiment · people's professors · 2025", h: 'skip or watch: the hook, tested on you.', href: 'assets/pp-hook-interactive.html' },
+  { v: 'forest', poster: 'assets/labs/figs/reading-the-rainforest.webp', k: 'click-to-explore · lab-001 · 2026', h: 'a rainforest you learn by exploring it.', href: 'labs/reading-the-rainforest.html' },
+];
+const laptop = (() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;   // a still frame of each piece instead
+  const el = document.createElement('a'); el.className = 'work laptop';
+  // the lid leans back, so the glass is a tapered shape, slightly different in the day and night photos.
+  // corners (top-left, top-right, bottom-right, bottom-left) in photo px, measured off each photo
+  const K = 1.41176, GLASS = {
+    day:   [[1142, 1287], [1836, 1287], [1836, 1726], [1121, 1726]],
+    night: [[1142, 1287], [1836, 1287], [1836, 1726], [1121, 1726]],
+  };
+  const ALL = [...GLASS.day, ...GLASS.night].map(([x, y]) => [x / K, y / K]);
+  const bx = Math.min(...ALL.map(p => p[0])), by = Math.min(...ALL.map(p => p[1]));
+  Object.assign(el.style, { left: bx + 'px', top: by + 'px', width: (Math.max(...ALL.map(p => p[0])) - bx) + 'px', height: (Math.max(...ALL.map(p => p[1])) - by) + 'px' });
+  // a 960 x 600 screen bent onto four corners (a perspective warp, so the taper is true)
+  const bend = quad => {
+    const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = quad.map(([x, y]) => [x / K - bx, y / K - by]);
+    const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+    const den = dx1 * dy2 - dx2 * dy1, g = (dx3 * dy2 - dx2 * dy3) / den, h = (dx1 * dy3 - dx3 * dy1) / den;
+    const a = x1 - x0 + g * x1, b = x3 - x0 + h * x3, d = y1 - y0 + g * y1, e = y3 - y0 + h * y3;
+    return `matrix3d(${a / 960},${d / 960},0,${g / 960},${b / 600},${e / 600},0,${h / 600},0,0,1,0,${x0},${y0},0,1)`;
+  };
+  const BENT = { day: bend(GLASS.day), night: bend(GLASS.night) };
+  el.innerHTML = '<div class="ph">' + PIECES.map(p => `<video muted loop playsinline preload="metadata" poster="${p.poster}" src="assets/demos/loops/loop-${p.v}.mp4"></video>`).join('') + '</div>';
+  const vids = [...el.querySelectorAll('video')];
+  let at = 0;
+  const set = i => {
+    at = i; const p = PIECES[i];
+    vids.forEach((v, j) => { v.classList.toggle('on', j === i); if (j === i && !still) v.play().catch(() => {}); });
+    setTimeout(() => vids.forEach((v, j) => { if (j !== at) v.pause(); }), 1300);
+    C.laptop = { k: p.k, h: p.h, href: p.href, ext: p.ext };
+    el.href = p.href; el.setAttribute('aria-label', 'on the laptop, ' + p.k + ': ' + p.h);
+    if (el.matches(':hover, :focus')) show(C.laptop);
+  };
+  set(0);
+  if (!still) setInterval(() => { if (leaning !== el && !document.hidden) set((at + 1) % PIECES.length); }, 9000);   // holds still while you're looking at it
+  el.addEventListener('pointerenter', () => show(C.laptop)); el.addEventListener('pointerleave', () => show(null));
+  el.addEventListener('focus', () => show(C.laptop)); el.addEventListener('blur', () => show(null));
+  stage.appendChild(el);
+  const glowEl = document.createElement('div'); glowEl.className = 'screenglow'; document.getElementById('ink').after(glowEl);
+  let side = '';
+  const fitGlass = night => { const k = night > .5 ? 'night' : 'day'; if (k !== side) { side = k; el.firstChild.style.transform = BENT[k]; } };
+  fitGlass(0);
+  return { it: { c: 'laptop' }, el, glow: glowEl, fitGlass };
+})();
+
+// doors: the case-file books, the notes and the mug lead to the rest of the site (stage px boxes, measured off the photo)
+const DOORS_WORK_BOX = /^[abc]$/.test((new URLSearchParams(location.search).get('look') || '').toLowerCase());
+const LOOKC = (new URLSearchParams(location.search).get('look') || '').toLowerCase() === 'c';
+// holidays, one small thing at a time: December gets paper stars and cocoa. ?season=december previews it any day
+{ // New Year's week: Dec 31 to Jan 7. the page shows the year that's starting
+  const q = new URLSearchParams(location.search).get('season'), n = new Date(), m = n.getMonth(), d = n.getDate();
+  if (q === 'newyear' || (!q && ((m === 0 && d <= 7) || (m === 11 && d === 31)))) {
+    document.documentElement.classList.add('ny');
+    document.querySelector('.nyyear').textContent = m === 11 ? n.getFullYear() + 1 : n.getFullYear();
+  }
+}
+{ // Valentine's week: Feb 8 to 14
+  const q = new URLSearchParams(location.search).get('season'), n = new Date();
+  if (q === 'valentine' || (!q && n.getMonth() === 1 && n.getDate() >= 8 && n.getDate() <= 14)) document.documentElement.classList.add('val');
+}
+if (new URLSearchParams(location.search).get('season') === 'december' || (!new URLSearchParams(location.search).get('season') && new Date().getMonth() === 11)) document.documentElement.classList.add('dec');
+const DOORS = LOOKC ? [
+  { href: 'work.html',     box: [2296, 1110, 330, 205, 0], k: 'the case files', h: 'every project, start to finish.' },
+  { href: 'labs.html',     box: [680, 655, 196, 230, 0],     k: 'the labs',       h: 'ideas i build before anyone asks for them.' },
+  { href: 'approach.html', box: [1612, 1109, 150, 178, 0],    k: 'approach',       h: 'how i design for behavior change.' },
+  { href: 'about.html',    box: [1440, 1258, 300, 150, 5],  k: 'about',          h: "who's behind the desk." },
+  { href: 'contact.html',  box: [2120, 1180, 190, 170, 0],   k: 'contact',        h: 'pour a coffee and say hello.' },
+] : [
+  { href: 'work.html',     box: DOORS_WORK_BOX ? [1846, 1050, 230, 214, 0] : [2330, 1108, 300, 190, 0],    k: 'the case files',          h: 'every project, start to finish.' },
+  { href: 'labs.html',     box: [1356, 924, 111, 93, -2],   k: 'the labs',                h: 'ideas i build before anyone asks for them.' },
+  { href: 'approach.html', box: [840, 250, 110, 104, -3],     k: 'approach',                h: 'how i design for behavior change.' },
+  { href: 'about.html',    box: [2112, 934, 105, 99, 1.5],     k: 'about',                   h: "who's behind the desk." },
+  { href: 'contact.html',  box: [2104, 1044, 236, 279, 0],    k: 'contact',                 h: 'pour a coffee and say hello.' },
+];
+const placeMenu = () => { const m = document.querySelector('.mark').getBoundingClientRect(); document.documentElement.style.setProperty('--menu-top', Math.round(m.bottom + 8) + 'px'); };
+placeMenu(); addEventListener('resize', placeMenu); document.fonts && document.fonts.ready.then(placeMenu);
+DOORS.forEach(d => {
+  const [x, y, w, h, r] = d.box, el = document.createElement('a');
+  el.className = 'door'; el.href = d.href; el.setAttribute('aria-label', d.k + ': ' + d.h);
+  Object.assign(el.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', transform: `rotate(${r}deg)` });
+  el.addEventListener('pointerenter', () => show(d)); el.addEventListener('pointerleave', () => show(null));
+  el.addEventListener('focus', () => show(d)); el.addEventListener('blur', () => show(null));
+  stage.appendChild(el);
+});
+
+// the light on each print: read how bright and how warm the bare wall is right where the print hangs,
+// in the day photo and the night photo, so paint() can put the print in the same light as the wall
+function sampleLight() {
+  const S = 0.1, cw = 272, ch = 153, cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  const read = img => { ctx.clearRect(0, 0, cw, ch); ctx.filter = 'blur(2px)'; ctx.drawImage(img, 0, 0, cw, ch); return ctx.getImageData(0, 0, cw, ch).data; };
+  const D = read(document.getElementById('day')), N = read(document.getElementById('night'));
+  prints.forEach(p => {
+    const { x, top, w } = p.it, h = w * 0.62;
+    let n = 0; const sum = { d: [0, 0, 0], n: [0, 0, 0] };
+    for (let yy = top; yy < top + h; yy += 12) for (let xx = x - w / 2; xx < x + w / 2; xx += 12) {
+      const i = (Math.round(yy * S) * cw + Math.round(xx * S)) * 4;
+      for (let k = 0; k < 3; k++) { sum.d[k] += D[i + k]; sum.n[k] += N[i + k]; } n++;
+    }
+    const lum = a => (0.3 * a[0] + 0.59 * a[1] + 0.11 * a[2]) / n, warm = a => Math.max(0, (a[0] - a[2]) / (a[0] + a[2] + 1));
+    // photo paper is a good deal lighter than concrete in the same light
+    p.light = { bd: Math.min(1, lum(sum.d) * 1.55 / 255), bn: Math.min(1, lum(sum.n) * 1.2 / 255), wd: warm(sum.d), wn: warm(sum.n) };
+  });
+  paint();
+}
+let roomOn = 0;
+// where the light comes from, in stage px. by day it's the window on the left; after dark it's the desk lamp,
+// whose shade (measured on the night photo) opens down and to the right, so the wall above it only gets spill
+const WINDOW = [230, 520], LAMP = [790, 705], LAMP_AIM = [.78, .62];
+function lightPrints(night) {
+  const on = roomOn;
+  prints.forEach(p => {
+    if (!p.light) return;
+    const L = p.light, h = p.el.offsetHeight || p.it.w * .62;
+    const cx = p.it.x, cy = p.it.top + h / 2;
+    // the lamp: falls off with distance, strongest inside its cone, a little spill outside it
+    const lx = cx - LAMP[0], ly = cy - LAMP[1], d = Math.hypot(lx, ly) || 1;
+    const cone = Math.max(0, (lx * LAMP_AIM[0] + ly * LAMP_AIM[1]) / d);
+    const lampI = (0.28 + 0.72 * cone * cone) / (1 + (d / 650) ** 2);
+    // brightness of the print overall: the sampled wall by day, the lamp after dark
+    const day = Math.min(1, .34 + L.bd * .78);   // follows the room's daylight, but never so dim the work gets hard to read
+    const nightB = Math.min(1, .5 + lampI * 1.1);   // after dark only the lamp lights the work: near and in its cone bright, far corners dim
+    const lit = day + (nightB - day) * night;
+    // which way the light falls across the print, and how much brighter the near edge is than the far one
+    const src = night > .5 && on > .2 ? LAMP : WINDOW;
+    const ang = Math.atan2(cy - src[1], cx - src[0]) * 180 / Math.PI + 90;   // css gradient angle pointing away from the light
+    const fall = night > .5 ? Math.min(.38, .1 + lampI * .5) : .08;
+    const near = Math.min(1, lit + fall * .35), far = Math.max(.48, lit - fall * .65);
+    const warm = L.wd + (L.wn - L.wd) * night;
+    const tint = (v, w) => `rgb(${Math.round(255 * v)},${Math.round(255 * v * (1 - w * .1))},${Math.round(255 * v * (1 - w * .28))})`;
+    const sh = p.el.querySelector('.shade'), gl = p.el.querySelector('.glow');
+    sh.style.background = `linear-gradient(${ang.toFixed(0)}deg, ${tint(near, warm)}, ${tint(far, warm)})`;
+    gl.style.background = `linear-gradient(${ang.toFixed(0)}deg, rgba(255,186,112,${(lampI * .5).toFixed(3)}), rgba(255,186,112,0) 70%)`;
+    gl.style.opacity = (on * night).toFixed(2);
+    // the shadow behind the print falls away from the light
+    const sx = (cx - src[0]) / Math.hypot(cx - src[0], cy - src[1]), sy = (cy - src[1]) / Math.hypot(cx - src[0], cy - src[1]);
+    const len = night > .5 ? 8 + 10 * Math.min(1, lampI * 1.5) : 6;
+    p.el.style.setProperty('--sx', (sx * len).toFixed(1) + 'px');
+    p.el.style.setProperty('--sy', (Math.max(2, sy * len + 6)).toFixed(1) + 'px');
+    p.el.style.setProperty('--sa', (night > .5 ? .25 + lampI * .4 : .4).toFixed(2));
+  });
+}
+Promise.all(['day', 'night'].map(id => { const im = document.getElementById(id); return im.complete ? im.decode().catch(() => {}) : new Promise(r => im.addEventListener('load', r, { once: true })); })).then(sampleLight);
+
+stage.appendChild(steamEl);   // keep the steam in front of the prints
+steamEl.style.display = 'none';   // the mug it rose from now sits behind the laptop
+const gloom = document.createElement('div'); gloom.className = 'gloom'; document.getElementById('ink').after(gloom);   // grey-sky daylight over the room, under the prints so the work stays readable
+/* the room fills the window. on a narrow or tall screen it can't all fit, so the room pans sideways:
+   drag it, swipe it, or scroll. it starts on the window side, where the outside is */
+let panX = null, scale = 1;
+const hint = document.getElementById('hint');
+const ONLY_BOX = new URLSearchParams(location.search).get('box') === 'tall' ? [0, 40, 500, 1000]   // the whole view: bird, sky, skyline, treetops
+  : { window: [0, 70, 500, 900], laptop: [690, 820, 720, 470] }[ONLY];   // stage px: x, y, w, h
+const HEAD = 190;   // stage px of wall shown above the top of the photo's frame
+function fit() {
+  if (ONLY_BOX) { const [bx, by, bw, bh] = ONLY_BOX; scale = Math.max(innerWidth / bw, innerHeight / bh);
+    stage.style.transform = `translate(${innerWidth / 2 - (bx + bw / 2) * scale}px, ${Math.min(0, Math.max(innerHeight - (by + bh) * scale, -by * scale + (innerHeight - bh * scale) * .25))}px) scale(${scale})`; return; }
+  scale = innerHeight / (1530 + HEAD);                         // the whole room, top of the window to the front of the desk, always shows
+  const room = 2720 * scale, min = Math.min(0, innerWidth - room);   // how far left the room can slide on a narrow screen
+  if (room <= innerWidth) panX = (innerWidth - room) / 2;      // a wide screen: the room sits centered, a little more side wall and back wall either side
+  else {
+    if (panX === null) panX = room > innerWidth * 1.35 ? 0 : min / 2;   // a phone starts at the window; a laptop sees the middle
+    panX = Math.min(0, Math.max(min, panX));
+  }
+  stage.style.transform = leaning ? leanTransform(leaning) : `translate(${panX}px, ${-Math.max(-HEAD, 1530 - innerHeight / scale) * scale}px) scale(${scale})`;
+  hint.hidden = false;
+  hint.textContent = min > -40 || room <= innerWidth ? 'tap a print to look closer' : 'drag to look around · tap a print to look closer';
+}
+/* ---------- the lean-in ----------
+   tap a print: the whole room moves in until that print fills the top of the screen, then its case file
+   rises from the bottom. back (button, Escape, or a tap on the room) moves out to where you were */
+let leaning = null, leanTimer = 0;
+const sheet = document.getElementById('case'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function leanTransform(el) {
+  const sheetH = Math.min(innerHeight * .4, Math.max(200, sheet.offsetHeight || 240));
+  const room = { w: innerWidth, h: innerHeight - sheetH };                 // the space above the case sheet
+  const w = el.offsetWidth, h = el.offsetHeight + (el.querySelector('.clipper') ? 58 : 18);
+  const s = Math.min(room.w * (innerWidth < 700 ? .9 : .72) / w, room.h * .8 / h);   // on a phone the print can run nearly edge to edge
+  const cx = el.offsetLeft + w / 2, cy = el.offsetTop + el.offsetHeight / 2 - (h - el.offsetHeight) / 2;
+  return `translate(${room.w / 2 - cx * s}px, ${room.h / 2 + 10 - cy * s}px) scale(${s})`;
+}
+function leanIn(p, byKey) {
+  clearTimeout(leanTimer);
+  const c = C[p.it.c];
+  document.getElementById('case-k').textContent = c.k;
+  document.getElementById('case-h').textContent = c.h;
+  const go = document.getElementById('case-go');
+  go.href = c.href; go.textContent = p.it.c === 'laptop' ? 'run it' : 'open the case file';
+  if (c.ext) { go.target = '_blank'; go.rel = 'noopener'; } else { go.removeAttribute('target'); go.removeAttribute('rel'); }
+  sheet.hidden = false;
+  hint.classList.add('gone');
+  leaning = p.el; p.el.classList.add('focus'); document.body.classList.add('leaning'); show(null);
+  stage.classList.add('moving'); fit();
+  leanTimer = setTimeout(() => { sheet.classList.add('open'); document.getElementById(byKey ? 'case-go' : 'case').focus({ preventScroll: true }); }, reduce ? 0 : 1500);
+}
+function leanBack() {
+  if (!leaning) return;
+  clearTimeout(leanTimer);
+  const el = leaning; sheet.classList.remove('open');
+  leanTimer = setTimeout(() => {
+    leaning = null; el.classList.remove('focus'); document.body.classList.remove('leaning'); fit();
+    el.focus({ preventScroll: true });
+    leanTimer = setTimeout(() => { stage.classList.remove('moving'); sheet.hidden = true; }, reduce ? 0 : 1950);
+  }, reduce ? 0 : 350);
+}
+[...prints, laptop].forEach(p => p.el.addEventListener('click', e => {
+  if (e.defaultPrevented) return;          // it was a drag, not a tap
+  e.preventDefault();
+  if (leaning === p.el) return;
+  leanIn(p, e.detail === 0);          // detail 0: it came from Enter on the keyboard, so move focus to the link
+}));
+stage.addEventListener('click', e => { if (leaning && !e.target.closest('.work.focus')) { e.preventDefault(); e.stopPropagation(); leanBack(); } }, true);
+document.getElementById('case-back').addEventListener('click', leanBack);
+addEventListener('keydown', e => { if (e.key === 'Escape' && leaning) leanBack(); });
+
+addEventListener('resize', fit); fit();
+// a nudge for first-timers: a few seconds in, one print in view lifts off the wall and settles back
+setTimeout(() => {
+  if (reduce || leaning || hint.classList.contains('gone')) return;
+  const seen = prints.filter(p => { const r = p.el.getBoundingClientRect(); return r.left > 0 && r.right < innerWidth && r.top > 60 && r.bottom < innerHeight; });
+  const p = seen.find(q => q.it.c === 'intuit') || seen[0]; if (!p) return;
+  p.el.animate([{ transform: `rotate(${p.it.r}deg)` }, { transform: `rotate(${p.it.r}deg) scale(1.06)`, offset: .35 }, { transform: `rotate(${p.it.r}deg) scale(1.06)`, offset: .6 }, { transform: `rotate(${p.it.r}deg)` }],
+    { duration: 1600, easing: 'cubic-bezier(.3,0,.2,1)' });
+}, 3200);
+setTimeout(() => hint.classList.add('gone'), 14000);
+function panBy(dx) { if (dx) { panX += dx; fit(); hint.classList.add('gone'); } }
+addEventListener('wheel', e => { if (!document.body.classList.contains('phone-up') && !leaning) panBy(-(Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY)); }, { passive: true });
+addEventListener('keydown', e => { if (leaning) return; if (e.key === 'ArrowRight') panBy(-120); if (e.key === 'ArrowLeft') panBy(120); });
+// drag to pan. a drag that moves more than a few pixels doesn't count as a click on a print
+let drag = null, dragged = false;
+stage.addEventListener('pointerdown', e => { if (leaning) return; drag = { x: e.clientX, p: panX }; dragged = false; });
+addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) dragged = true; if (dragged) { panX = drag.p + dx; fit(); hint.classList.add('gone'); } });
+addEventListener('pointerup', () => { drag = null; });
+stage.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+stage.addEventListener('dragstart', e => e.preventDefault());
+
+/* ---------- building the outside ---------- */
+// a seeded random, so the city and the branch look the same on every visit
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// stars: a sparse scatter in the upper sky
+const stars = document.getElementById('stars');
+for (let i = 0; i < 70; i++) {
+  const c = document.createElementNS(NS, 'circle');
+  c.setAttribute('cx', (rnd() * 500).toFixed(1)); c.setAttribute('cy', (rnd() * 700).toFixed(1));
+  c.setAttribute('r', (0.6 + rnd() * 1.3).toFixed(2)); c.setAttribute('fill', '#fff'); c.setAttribute('opacity', (0.25 + rnd() * 0.6).toFixed(2));
+  stars.appendChild(c);
+}
+
+// the city across the way: dark blocks along the horizon, with windows that light up after dusk
+const skyline = document.getElementById('skyline'), lit = [];
+// the far city after dark: the photo's own towers darken, a warm glow rises behind them and their windows light up
+skyline.innerHTML = `<defs><linearGradient id="cityglow" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ff9a52" stop-opacity="0"/><stop offset=".7" stop-color="#ffab66" stop-opacity=".34"/><stop offset="1" stop-color="#ffc07a" stop-opacity=".5"/></linearGradient>
+  <filter id="bloom" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <rect x="0" y="760" width="500" height="150" fill="url(#cityglow)"/><g id="citylit" filter="url(#bloom)"></g>`;
+const CITY_WINDOWS = [[68.2,872.4],[70.6,872.4],[75.4,872.4],[85.0,872.4],[87.4,872.4],[140.2,872.4],[29.8,875.6],[32.2,875.6],[70.6,875.6],[73.0,875.6],[89.8,875.6],[137.8,875.6],[140.2,875.6],[145.0,875.6],[149.8,875.6],[22.6,878.8],[25.0,878.8],[70.6,878.8],[85.0,878.8],[89.8,878.8],[137.8,878.8],[22.6,882.0],[27.4,882.0],[32.2,882.0],[68.2,882.0],[73.0,882.0],[80.2,882.0],[137.8,882.0],[140.2,882.0],[147.4,882.0],[461.8,882.0],[464.2,882.0],[22.6,885.2],[27.4,885.2],[32.2,885.2],[34.6,885.2],[111.4,885.2],[116.2,885.2],[140.2,885.2],[147.4,885.2],[255.4,885.2],[257.8,885.2],[358.6,885.2],[370.6,885.2],[34.6,888.4],[68.2,888.4],[82.6,888.4],[87.4,888.4],[89.8,888.4],[104.2,888.4],[111.4,888.4],[137.8,888.4],[149.8,888.4],[173.8,888.4],[255.4,888.4],[365.8,888.4],[368.2,888.4],[370.6,888.4],[373.0,888.4],[404.2,888.4],[406.6,888.4],[411.4,888.4],[416.2,888.4],[421.0,888.4],[423.4,888.4],[473.8,888.4],[3.4,891.6],[27.4,891.6],[29.8,891.6],[32.2,891.6],[34.6,891.6],[61.0,891.6],[70.6,891.6],[77.8,891.6],[87.4,891.6],[111.4,891.6],[121.0,891.6],[137.8,891.6],[142.6,891.6],[166.6,891.6],[173.8,891.6],[178.6,891.6],[253.0,891.6],[255.4,891.6],[257.8,891.6],[358.6,891.6],[365.8,891.6],[368.2,891.6],[373.0,891.6],[404.2,891.6],[406.6,891.6],[409.0,891.6],[413.8,891.6],[416.2,891.6],[423.4,891.6],[471.4,891.6],[27.4,894.8],[34.6,894.8],[39.4,894.8],[68.2,894.8],[70.6,894.8],[106.6,894.8],[137.8,894.8],[176.2,894.8],[183.4,894.8],[231.4,894.8],[233.8,894.8],[238.6,894.8],[248.2,894.8],[257.8,894.8],[358.6,894.8],[363.4,894.8],[368.2,894.8],[370.6,894.8],[373.0,894.8],[409.0,894.8],[418.6,894.8],[423.4,894.8],[461.8,894.8],[464.2,894.8],[469.0,894.8],[471.4,894.8],[20.2,898.0],[25.0,898.0],[29.8,898.0],[53.8,898.0],[56.2,898.0],[61.0,898.0],[68.2,898.0],[73.0,898.0],[82.6,898.0],[85.0,898.0],[89.8,898.0],[104.2,898.0],[147.4,898.0],[149.8,898.0],[169.0,898.0],[176.2,898.0],[181.0,898.0],[226.6,898.0],[236.2,898.0],[262.6,898.0],[361.0,898.0],[368.2,898.0],[373.0,898.0],[418.6,898.0],[464.2,898.0],[1.0,901.2],[20.2,901.2],[22.6,901.2],[27.4,901.2],[75.4,901.2],[92.2,901.2],[149.8,901.2],[166.6,901.2],[169.0,901.2],[229.0,901.2],[238.6,901.2],[248.2,901.2],[253.0,901.2],[305.8,901.2],[308.2,901.2],[349.0,901.2],[358.6,901.2],[363.4,901.2],[373.0,901.2],[411.4,901.2],[416.2,901.2],[418.6,901.2],[421.0,901.2],[423.4,901.2],[469.0,901.2],[471.4,901.2],[473.8,901.2]];   // x, y of windows on the photo towers (stage px), traced from trees-a.webp
+for (const [x, y] of CITY_WINDOWS) {
+  const r = document.createElementNS(NS, 'rect');
+  r.setAttribute('x', x - .3); r.setAttribute('y', y - .3); r.setAttribute('width', 2.1); r.setAttribute('height', 2.5);
+  r.setAttribute('fill', rnd() > 0.2 ? '#ffcf86' : '#d4e4ff'); r.setAttribute('class', 'lit');
+  r.style.opacity = rnd() > 0.15 ? (.6 + rnd() * .4).toFixed(2) : 0;
+  skyline.querySelector('#citylit').appendChild(r); lit.push(r);
+}
+// now and then someone switches a light on or off
+setInterval(() => { const r = lit[Math.floor(Math.random() * lit.length)]; if (r) r.style.opacity = r.style.opacity === '0' ? .85 : 0; }, 2600);
+
+// the branch: a bough from a tree just outside, in the top corner, close to the glass and out of focus
+const twigs = document.getElementById('twigs');
+// a real leafy branch (a Canva photo, cut out), reaching in from the top corner just outside the glass
+twigs.innerHTML = `<image href="assets/scenes/branch.webp" x="-70" y="40" width="290" height="291"/>`;
+const branch = document.getElementById('branch');
+// gusts: every so often the breeze picks up for a few seconds
+// in a gust the branch speeds up, the leaves flutter, and the trees outside ripple harder
+const trees = document.getElementById('trees');
+let windT = 6, windNow = 6;   // the breeze: 6 is calm, 14 a gust. the rain and snow lean with it
+const windTo = to => { windT = to; trees.classList.toggle('gust', to > 6); };
+(function gust() { setTimeout(() => { branch.classList.add('gust'); windTo(14); setTimeout(() => { branch.classList.remove('gust'); windTo(6); gust(); }, 4000 + Math.random() * 3000); }, 9000 + Math.random() * 14000); })();
+
+/* ---------- the phone on the desk ---------- */
+// its screen, seen lying flat (measured on the 2720 plate). picking it up tells the story of the people's professors
+const PHONE = [[1800, 1346], [1925, 1335], [1938, 1409], [1811, 1420]];
+const CASE = 'work/peoples-professors.html', COURSE = 'https://emilyblaster.github.io/The-People-s-Professors/#/';
+// every line below is from the case file
+const STORY = [
+  { img: 'assets/scenes/desk/phone/pp-cover.webp', k: "the people's professors · 2026", h: 'tiktok is a learning system. <b>i built the proof.</b>' },
+  { img: 'assets/scenes/desk/phone/pp-creator.webp', k: 'the challenge', h: 'tiktok creators are outperforming l&d. why?',
+    p: "Creators with no training background, no budget, and no LMS are changing behavior at scale. I wanted to know what they know that we've forgotten." },
+  { img: 'assets/scenes/desk/phone/pp-stickers.webp', k: 'the approach', h: 'five strategies. <b>one module each.</b>',
+    p: 'Hook, chunking, visual attention, engagement and sequencing. Each strategy became a module. Each module earned a sticker.' },
+  { img: 'assets/scenes/desk/phone/pp-algorithm.webp', k: 'the algorithm', h: 'an ai chatbot lives in the course.',
+    p: 'Ask it questions, go deeper, explore the research.' },
+  { img: 'assets/scenes/desk/phone/pp-skip-or-watch.webp', k: 'spot the strategy', h: 'a course that proves its own thesis.',
+    p: 'Learners watch real video scenarios and identify which of the five strategies the creator used.' },
+  { k: "the people's professors", h: 'the algorithm rewards good teaching. <b>so does the brain.</b>', end: true },
+];
+// look C: the phone lies more askew, turned about its middle and set a little right
+const askew = q => { if (!LOOKC) return q; const cx = 1874, cy = 1377, t = -13 * Math.PI / 180, c = Math.cos(t), sn = Math.sin(t);   // all turned about the phone's middle, so the screen stays in its frame
+  // turned, then flattened: it lies back on the desk, seen from above at the same angle as the notebook
+  return q.map(([x, y]) => [cx + 120 + (x - cx) * c - (y - cy) * sn, cy + 14 + ((x - cx) * sn + (y - cy) * c) * .6]); };
+const PHONE_ART = askew([[1784, 1336], [1948, 1322], [1966, 1418], [1798, 1432]]);
+PHONE.splice(0, 4, ...askew(PHONE.slice()));
+const phoneArt = document.getElementById('prop-phone'); warp(phoneArt, 831, 480, PHONE_ART);
+const glow = document.createElement('div'); glow.className = 'phoneglow'; stage.appendChild(glow);   // the screen's light on the desk
+const screen = document.createElement('div'); screen.className = 'warp screen';
+screen.innerHTML = `<img src="assets/pp-cover.webp" alt=""><div class="scrim"></div><div class="notif"><i></i><div><b>tiktok</b><span></span></div></div>`;
+warp(screen, 640, 360, PHONE); stage.appendChild(screen);
+const hit = document.createElement('a'); hit.className = 'warp phonehit'; hit.href = CASE;
+hit.setAttribute('aria-label', "pick up the phone: the people's professors, a course on what tiktok creators know about teaching");
+warp(hit, 640, 360, PHONE_ART); stage.appendChild(hit);
+hit.addEventListener('pointerenter', () => { screen.classList.add('on'); show({ k: "the people's professors · 2026", h: 'a thesis about tiktok. so i built the proof.' }); });
+hit.addEventListener('pointerleave', () => { screen.classList.remove('on'); show(null); });
+// tiktok keeps buzzing: a notification drops in every so often and the screen brightens with it
+const PINGS = ['new comment on your video', 'new follower', 'someone shared your video', '12 new likes', 'the algorithm has a question'];
+const notif = screen.querySelector('.notif');
+let pingAt = 0;
+function ping() {
+  if (!lift.classList.contains('open')) {
+    notif.querySelector('span').textContent = PINGS[pingAt++ % PINGS.length];
+    notif.classList.add('in'); screen.classList.add('on', 'pinged');
+    setTimeout(() => { notif.classList.remove('in'); screen.classList.remove('pinged'); if (!hit.matches(':hover')) screen.classList.remove('on'); }, 3800);
+  }
+  setTimeout(ping, 7000 + Math.random() * 7000);
+}
+setTimeout(ping, 2500);
+
+// the story on the phone: cards advance on their own, tap the right side for next, left for back
+const lift = document.getElementById('lift'), handset = document.getElementById('handset'), feed = document.getElementById('feed');
+feed.innerHTML = `<div class="bars">${STORY.map(() => '<i><b></b></i>').join('')}</div>` +
+  STORY.map(c => `<div class="card${c.end ? ' end' : ''}">${c.img ? `<div class="pic"><img src="${c.img}" alt="" class="${c.full ? 'full' : ''}" loading="lazy"></div>` : '<div class="pic"></div>'}
+    <div class="k">${c.k}</div><h3>${c.h}</h3>${c.p ? `<p>${c.p}</p>` : ''}
+    ${c.end ? `<a class="cta" href="${CASE}">read the case file</a><a class="cta alt" href="${COURSE}" target="_blank" rel="noopener">try the course</a>` : ''}</div>`).join('') +
+  `<button class="tap prev" aria-label="previous"></button><button class="tap next" aria-label="next"></button>`;
+const cards = feed.querySelectorAll('.card'), fills = feed.querySelectorAll('.bars b'), STEP = 5200;
+let at = 0, timer, barAnim;
+function go(i) {
+  at = Math.max(0, Math.min(STORY.length - 1, i));
+  cards.forEach((c, k) => c.classList.toggle('on', k === at));
+  fills.forEach((f, k) => { f.getAnimations().forEach(a => a.cancel()); f.style.width = k < at ? '100%' : '0'; });
+  clearTimeout(timer);
+  if (at < STORY.length - 1) {   // the last card stays put, it holds the links
+    barAnim = fills[at].animate([{ width: '0%' }, { width: '100%' }], { duration: STEP, fill: 'forwards' });
+    timer = setTimeout(() => go(at + 1), STEP);
+  } else fills[at].style.width = '100%';
+}
+feed.querySelector('.tap.next').addEventListener('click', () => go(at + 1));
+feed.querySelector('.tap.prev').addEventListener('click', () => go(at - 1));
+lift.inert = true;
+function openPhone(e) {
+  e && e.preventDefault(); show(null); screen.classList.remove('on');
+  lift.classList.add('open'); document.body.classList.add('phone-up'); lift.setAttribute('aria-hidden', 'false'); lift.inert = false;
+  const from = hit.getBoundingClientRect(), to = handset.getBoundingClientRect();
+  const dx = from.left + from.width / 2 - (to.left + to.width / 2), dy = from.top + from.height / 2 - (to.top + to.height / 2);
+  handset.animate([
+    { transform: `translate(${dx}px, ${dy}px) perspective(900px) rotateX(62deg) rotateZ(-90deg) scale(${from.width / to.height})`, opacity: .4 },
+    { transform: 'none', opacity: 1 }
+  ], { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 750, easing: 'cubic-bezier(.2,.9,.1,1)' });
+  go(0);
+  document.getElementById('liftclose').focus({ preventScroll: true });
+}
+function closePhone() { lift.classList.remove('open'); document.body.classList.remove('phone-up'); lift.setAttribute('aria-hidden', 'true'); lift.inert = true; clearTimeout(timer); hit.focus({ preventScroll: true }); }
+hit.addEventListener('click', openPhone);
+document.getElementById('liftclose').addEventListener('click', closePhone);
+lift.addEventListener('click', e => { if (e.target === lift) closePhone(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && lift.classList.contains('open')) closePhone(); });
+
+/* ---------- visitors at the window ----------
+   every half minute or so something small happens outside: a bird lands on the ledge and pecks around,
+   a few birds cross the sky (a plane after dark).
+   one at a time, never all at once, and none of it if the visitor prefers less motion */
+const visit = document.getElementById('visit');
+const svgEl = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+let nightNow = 0, busy = false;
+const once = f => async () => { if (busy) return; busy = true; try { await f(); } finally { busy = false; } };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const anim = (el, frames, opts) => el.animate(frames, { fill: 'forwards', ...opts }).finished;
+
+// a sparrow in silhouette, feet at (0,0), facing right; one group for perched, one for flying
+const FLY = [[-39.6, -87.1, 75.0, 106.4], [-41.8, -59.7, 94.6, 55.6], [-31.2, -66.9, 80.8, 67.4], [-32.2, -63.7, 78.0, 64.8], [-44.4, -108.0, 83.8, 108.0], [-37.2, -83.0, 72.8, 83.0]];   // x, y, w, h: each frame placed so its body (or, landing and taking off, its feet) sits where the perched photo's does
+function makeBird() {
+  const g = svgEl('g', { class: 'bird' }, visit), b = svgEl('g', {}, g);
+  // the photo faces right and the flight frames face left; both are centred on the bird's body so it can turn in place
+  b.innerHTML = `<image class="photo" href="assets/scenes/sparrow.webp" x="-61.5" y="-70.5" width="98" height="70"/><g class="wings">` +
+    FLY.map(([x, y, w, h], i) => `<image class="wing" href="assets/scenes/sparrow-fly-${i}.webp" x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('') + '</g>';
+  const wings = [...b.querySelectorAll('.wing')], photo = b.querySelector('.photo'), wg = b.querySelector('.wings');
+  const frame = i => wings.forEach((w, j) => { w.classList.toggle('on', j === i); w.style.opacity = ''; });
+  const face = dir => {                       // 'left' or 'right': the way the bird is looking
+    photo.setAttribute('transform', dir === 'left' ? 'scale(-1,1)' : '');
+    wg.setAttribute('transform', dir === 'right' ? 'scale(-1,1)' : '');
+  };
+  return { g, b, frame, face, photo, wings };
+}
+async function birdVisit() {
+  if (cardinalSeason) return;   // the sparrow's months are March to October; the cardinal has the window the rest of the year
+  // it flies in from past the right edge of the frame facing the way it's going, flares, and settles on the sill
+  // in the same spot. it pecks, looks back over its shoulder, then turns and flies out to the right, head first
+  const { g, b, frame, face, photo, wings } = makeBird(), X = 150, Y = 1150, K = 1.7;   // the outside ledge at the foot of the left pane, clear of the lamp; sized to the window
+  const CYCLE = [0, 1, 2, 3, 2, 1];
+  let flapT = 0, k = 0;
+  const flap = () => { clearInterval(flapT); k = 0; frame(CYCLE[0]); flapT = setInterval(() => frame(CYCLE[++k % CYCLE.length]), 48); };
+  const still = i => { clearInterval(flapT); frame(i); };
+  const peck = () => anim(b, [{ transform: 'rotate(0)' }, { transform: `rotate(${b.dataset.dir === 'right' ? 24 : -24}deg)` }, { transform: 'rotate(0)' }], { duration: 380, easing: 'ease-in-out' });
+  const turn = dir => { b.dataset.dir = dir; face(dir); };
+
+  turn('left'); g.classList.add('flying'); flap();
+  // a gentle glide down that levels out just above the sill, so the last metres are almost straight down
+  const inbound = anim(g, [{ transform: `translate(590px, 820px) scale(${K * .94})` }, { transform: `translate(${X + 40}px, ${Y - 70}px) scale(${K})`, offset: .78 }, { transform: `translate(${X}px, ${Y}px) scale(${K})` }],
+    { duration: 1300, easing: 'cubic-bezier(.22,.6,.35,1)' });
+  setTimeout(() => still(4), 1000);           // wings flared, feet out
+  await inbound;
+  // touchdown: the perched photo fades up under the flared frame, which folds away
+  g.classList.remove('flying');
+  photo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 170, fill: 'forwards' });
+  await wings[4].animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, fill: 'forwards' }).finished;
+  frame(-1);
+
+  await wait(800); await peck(); await wait(300); await peck(); await wait(1100);
+  turn('right'); await wait(1300);           // a look back the way it came
+  turn('left'); await wait(600); await peck(); await wait(1500);
+
+  turn('right'); await wait(320);            // turn to face out, crouch, go
+  still(5); wings[5].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 90, fill: 'forwards' });
+  photo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90, fill: 'forwards' });
+  await wait(140); g.classList.add('flying'); flap();
+  await anim(g, [{ transform: `translate(${X}px, ${Y}px) scale(${K})` }, { transform: `translate(${X + 60}px, ${Y - 90}px) scale(${K})`, offset: .35 }, { transform: `translate(620px, 780px) scale(${K * .94})` }],
+    { duration: 1000, easing: 'cubic-bezier(.45,0,.75,.7)' });
+  clearInterval(flapT); g.remove();
+}
+// a few birds crossing the sky
+async function flockVisit() {
+  const g = svgEl('g', { class: 'flock' }, visit), y0 = 230 + Math.random() * 180;
+  for (let i = 0; i < 5; i++) {
+    const s = svgEl('g', { transform: `translate(${-i * 44 - Math.random() * 20} ${(i % 2) * 30 + Math.random() * 16}) scale(${(2.2 + Math.random() * .5).toFixed(2)})` }, g);
+    const w = svgEl('path', { class: 'sil fb', d: 'M-7 0 Q-3.5 -4 0 0 Q3.5 -4 7 0 L0 1.5 Z' }, s);
+    w.style.animationDelay = (-Math.random()).toFixed(2) + 's';
+  }
+  await anim(g, [{ transform: `translate(-40px, ${y0}px)` }, { transform: `translate(560px, ${y0 - 90}px)` }], { duration: 11000, easing: 'linear' });
+  g.remove();
+}
+// after dark: a plane, far off, its light blinking
+async function planeVisit() {
+  const g = svgEl('g', { class: 'plane' }, visit), y0 = 150 + Math.random() * 150;
+  svgEl('circle', { r: 3.4, fill: '#ff5a4a' }, g); svgEl('circle', { r: 2.4, cx: 8, fill: '#fff', style: 'animation-delay:-.7s' }, g);
+  await anim(g, [{ transform: `translate(520px, ${y0}px)` }, { transform: `translate(-30px, ${y0 + 40}px)` }], { duration: 26000, easing: 'linear' });
+  g.remove();
+}
+// by day: an airliner high and far off, crossing the sky with a contrail that spreads and fades behind it
+async function jetVisit() {
+  if (wxKind) return;
+  const g = svgEl('g', { class: 'jet' }, visit);
+  const ltr = Math.random() < .5, y0 = 110 + Math.random() * 200, dy = 25 + Math.random() * 30;
+  const x0 = ltr ? -30 : 530, x1 = ltr ? 530 : -30, T = 38000 + Math.random() * 8000;
+  const trail = svgEl('path', { class: 'trail' }, g), trail2 = svgEl('path', { class: 'trail' }, g);
+  const jet = svgEl('g', {}, g);
+  // fuselage, swept wings, tail: about 9px long, lit from above, a touch darker underneath
+  jet.innerHTML = `<g transform="scale(${ltr ? 1 : -1},1)"><path d="M-4.6 0 L4.2 -.45 Q5 0 4.2 .45 Z" fill="#eef1f4"/><path d="M-4.6 .2 L4.2 .45 L-4.6 .5 Z" fill="#9aa3ad"/>` +
+    `<path d="M.6 0 L-1.6 -3.2 L-2.3 -3.2 L-.9 0 Z" fill="#dfe4e9"/><path d="M.6 .2 L-1.9 2.2 L-2.5 2.2 L-.9 .3 Z" fill="#c7ced6"/><path d="M-3.6 0 L-4.6 -1.6 L-5 -1.6 L-4.6 0 Z" fill="#dfe4e9"/></g>`;
+  const t0 = performance.now(), pts = [];
+  await new Promise(done => { (function step(now) {
+    const t = (now - t0) / T; if (t >= 1.25) return done();
+    const k = Math.min(1, t), x = x0 + (x1 - x0) * k, y = y0 + dy * k;
+    if (t <= 1) { jet.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`); pts.push([x - (ltr ? 5 : -5), y, now]); }
+    else jet.setAttribute('opacity', 0);
+    // the contrail: starts a little behind the engines, widens and fades with age
+    const live = pts.filter(p => now - p[2] < 14000);
+    const seg = (from, to) => live.slice(from, to).map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+    const n = live.length, young = live.findIndex(p => now - p[2] < 5000);
+    trail.setAttribute('d', seg(young < 0 ? n : young, Math.max(0, n - 8))); trail.style.strokeWidth = 1.1; trail.style.opacity = .55;
+    trail2.setAttribute('d', seg(0, (young < 0 ? n : young) + 1)); trail2.style.strokeWidth = 2.4; trail2.style.opacity = .22;
+    requestAnimationFrame(step); })(t0); });
+  g.remove();
+}
+// a clear morning or afternoon: a hot-air balloon drifts across the far sky, rising a little, bobbing gently
+async function balloonVisit() {
+  if (wxKind || nightNow > .2 || isWinter || (liveWx && liveWx !== 'clear')) return;   // balloons fly in fair, mild weather: not in winter
+  const b = document.getElementById('balloon'), ltr = Math.random() < .5;
+  const y0 = 640 + Math.random() * 120, rise = 40 + Math.random() * 50, T = 110000 + Math.random() * 30000;
+  const s = .8 + Math.random() * .45;   // nearer or farther away
+  const x0 = ltr ? -30 : 510, x1 = ltr ? 510 : -30, frames = [];
+  for (let i = 0; i <= 12; i++) { const k = i / 12; frames.push({ transform: `translate(${(x0 + (x1 - x0) * k).toFixed(1)}px, ${(y0 - rise * k + Math.sin(k * 9) * 3).toFixed(1)}px) scale(${s.toFixed(2)})` }); }
+  b.style.opacity = 1;
+  await anim(b, frames, { duration: T, easing: 'linear' });
+  b.style.opacity = 0;
+}
+// after dark: a moth finds the lamp light through the glass, bumps it a few times, gives up
+async function mothVisit() {
+  const g = svgEl('g', { class: 'moth' }, visit), m = svgEl('g', {}, g);
+  // a real moth photo, split down the body so each wing can beat on its own
+  const half = (vx, cls, x0) => `<g class="wing ${cls}"><svg x="${x0}" y="-17" width="29" height="34" viewBox="${vx} 0 180 214" preserveAspectRatio="none" overflow="hidden"><image href="assets/scenes/moth.webp" width="360" height="214"/></svg></g>`;
+  m.innerHTML = half(0, 'wl', -29) + half(180, 'wr', 0);
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  let x = 520, y = rnd(380, 560);
+  const go = (nx, ny, ms, s = 1) => anim(g, [{ transform: `translate(${x}px, ${y}px) scale(${s === 1 ? 1 : 1})` }, { transform: `translate(${nx}px, ${ny}px) scale(${s})` }], { duration: ms, easing: 'ease-in-out' }).then(() => { x = nx; y = ny; });
+  await go(rnd(380, 430), rnd(520, 620), 1400);
+  for (let i = 0, n = 7 + Math.floor(Math.random() * 5); i < n; i++) {
+    if (Math.random() < .45) {   // a bump: dart at the glass and bounce back
+      await anim(g, [{ transform: `translate(${x}px, ${y}px) scale(1)` }, { transform: `translate(${x + rnd(-4, 4)}px, ${y + rnd(-4, 4)}px) scale(1.28)` }, { transform: `translate(${x}px, ${y}px) scale(1)` }], { duration: 170, easing: 'ease-out' });
+    } else await go(Math.min(460, Math.max(290, x + rnd(-45, 45))), Math.min(780, Math.max(430, y + rnd(-40, 40))), rnd(260, 620));
+    await wait(rnd(60, 380));
+  }
+  await go(rnd(560, 620), rnd(200, 420), 1600);
+  g.remove();
+}
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // the distant flock was cut: drawn birds read fake next to the photo sparrow
+  const day = [birdVisit, jetVisit, balloonVisit].map(once), dark = [planeVisit, mothVisit].map(once);
+  let last;
+  (async function loop() {
+    await wait(9000);
+    for (;;) {
+      const all = nightNow > .6 ? dark : day, rest = all.filter(f => f !== last), pool = rest.length ? rest : all;
+      last = pool[Math.floor(Math.random() * pool.length)];
+      if (!document.hidden) await last().catch(() => {});
+      await wait(22000 + Math.random() * 26000);
+    }
+  })();
+}
+
+/* ---------- weather ----------
+   now and then a spell of weather comes through: rain beading and running down the glass,
+   or, from December to February, snow falling outside. it builds, lingers a minute or two, and clears */
+const wx = document.getElementById('wx'), wxc = wx.getContext('2d');
+// winter where the visitor is: Dec to Feb up north, Jun to Aug in the southern hemisphere (guessed from the time zone)
+const SOUTH = /^(Australia|Antarctica)\/|^Pacific\/(Auckland|Chatham|Fiji|Tongatapu|Noumea)|^America\/(Argentina|Santiago|Punta_Arenas|Sao_Paulo|Montevideo|Asuncion)|^Africa\/(Johannesburg|Maputo|Harare|Windhoek|Gaborone|Maseru|Mbabane|Lusaka|Blantyre)|^Indian\/(Mauritius|Reunion|Antananarivo)|^Atlantic\/Stanley/;
+const southern = SOUTH.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+const isWinter = (southern ? [5, 6, 7] : [11, 0, 1]).includes(new Date().getMonth());
+// one bird per season, never both: the cardinal from November to February (the bare-branch months), the sparrow the rest of the year.
+// ?bird=cardinal or ?bird=sparrow previews either one any day
+const birdAsk = new URLSearchParams(location.search).get('bird');
+const cardinalSeason = birdAsk ? birdAsk === 'cardinal' : (southern ? [4, 5, 6, 7] : [10, 11, 0, 1]).includes(new Date().getMonth());
+// the stamp on the board follows the bird at the window
+if (!cardinalSeason) document.getElementById('st-stamp').src = 'assets/scenes/desk/stickers/stamp-sparrow.webp';
+// cardinal season outside: a bare branch at the glass and leafless woods below the city
+if (cardinalSeason) {
+  twigs.querySelector('image').setAttribute('href', 'assets/scenes/branch-bare.webp?v=2');
+}
+// the woods load once, already in the right season (summer and winter never both download)
+document.querySelectorAll('#trees img').forEach(i => i.src = cardinalSeason ? i.dataset.src.replace(/trees-([abc])\.webp(\?v=\d+)?/, 'trees-$1-winter.webp?v=1') : i.dataset.src);
+
+// a cardinal on the bare branch, winter only (a real photo, cut out). it lives inside the branch, so it sways with it.
+// every so often it turns around, shuffles along the twig, or flies off and comes back a while later. gone at night
+const cardinal = (() => {
+  if (!cardinalSeason && !new URLSearchParams(location.search).get('cardinal')) return null;
+  const NS = 'http://www.w3.org/2000/svg', still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // the perch, in the branch's own units: a point on the twig, and the twig's slope there
+  const P = { x: 101, y: 211 };
+  // two real photos, one facing each way, each with where its feet grip (as a share of the picture) and the tilt that sets its feet on our twig.
+  // 1.045 undoes the window's slight stretch
+  const POSE = {
+    1:  { href: 'assets/scenes/cardinal.webp?v=2',   W: 80,   H: 80 * 538 / 360 * 1.045,   ax: .306, ay: .595, tilt: 5 },
+    '-1': { href: 'assets/scenes/cardinal-r.webp?v=1', W: 81.1, H: 81.1 * 545 / 365 * 1.045, ax: .619, ay: .641, tilt: 10 },
+  };
+  const g = document.createElementNS(NS, 'g'), body = document.createElementNS(NS, 'g'), img = document.createElementNS(NS, 'image');
+  const pose = () => { const q = POSE[facing]; img.setAttribute('href', q.href); img.setAttribute('x', -q.ax * q.W); img.setAttribute('y', -q.ay * q.H); img.setAttribute('width', q.W); img.setAttribute('height', q.H); img.style.transformOrigin = `${q.ax * 100}% ${q.ay * 100}%`; };
+  new Image().src = POSE[-1].href;   // fetch the other way round now, so the first turn doesn't blink
+  body.appendChild(img); g.appendChild(body); twigs.appendChild(g);
+  g.style.transition = 'opacity 2.5s';
+  const SLOPE = 53;   // degrees the twig falls, left to right
+  let along = 0, facing = 1, puffed = 0, away = false, nightNow = 0;
+  pose();
+  const place = () => {
+    const r = SLOPE * Math.PI / 180, x = P.x + along * Math.cos(r), y = P.y + along * Math.sin(r);
+    g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${POSE[facing].tilt})`);
+    body.style.transform = `scale(${1 + puffed * .06}, ${1 + puffed * .03})`;
+  };
+  body.style.transformOrigin = '0 0';   // no transition: a mirror flip that animates looks like a card turning over
+  place();
+  const show = () => { g.style.opacity = away || nightNow > .55 ? 0 : 1; };
+  const hop = to => {   // a little bounce along the twig
+    if (still) return;
+    along = to; place();
+    body.animate([{ translate: '0 0' }, { translate: '0 -7px' }, { translate: '0 0' }], { duration: 260, easing: 'ease-out' });
+  };
+  const settle = () => body.animate([{ translate: '0 0' }, { translate: '0 2.5px', scale: '1.02 .97' }, { translate: '0 0' }], { duration: 420, easing: 'ease-in-out' });
+  // a slow breath, so it's never perfectly still
+  if (!still) img.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(1.018)' }], { duration: 1300, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+  img.style.transformBox = 'fill-box';   // it breathes from its feet (set per photo in pose)
+  // the branch springs when it lets go and dips when it lands: that snap reads as flight more than any wing would
+  twigs.style.transformBox = 'view-box'; twigs.style.transformOrigin = '-60px 45px';   // the bough's base, top left
+  const springs = (kick) => twigs.animate([{ rotate: '0deg' }, { rotate: `${kick}deg` }, { rotate: `${-kick * .45}deg` }, { rotate: `${kick * .18}deg` }, { rotate: '0deg' }],
+    { duration: 900, easing: 'ease-out' });
+  // flight: real photo frames of the same bird, flicked through like the sparrow's. they face left;
+  // flying right they're mirrored, which nobody can see at flapping speed. each is placed so its face sits where the perched bird's does
+  const FLY = {
+    up:   { href: 'assets/scenes/cardinal-fly-up.webp?v=1',   box: [-21.5, -111.6, 111.7, 104.7] },
+    down: { href: 'assets/scenes/cardinal-fly-down.webp?v=1', box: [-22.3, -73.7, 119.4, 89.9] },
+  };
+  const wings = document.createElementNS(NS, 'g'); body.appendChild(wings);
+  const fl = {};
+  for (const k in FLY) {
+    const [x, y, w, h] = FLY[k].box, e = document.createElementNS(NS, 'image');
+    e.setAttribute('href', FLY[k].href); e.setAttribute('x', x); e.setAttribute('y', y); e.setAttribute('width', w); e.setAttribute('height', h);
+    e.style.display = 'none'; wings.appendChild(e); fl[k] = e;
+    if (!still) new Image().src = FLY[k].href;
+  }
+  const frame = k => {   // k: a flight frame's name, or null for the perched photo
+    img.style.display = k ? 'none' : '';
+    for (const n in fl) fl[n].style.display = n === k ? '' : 'none';
+    wings.setAttribute('transform', `rotate(${-POSE[facing].tilt}) scale(${facing}, 1)`);   // level, and pointing the way it flies
+  };
+  let flapT = 0;
+  const flap = () => { clearInterval(flapT); let up = true; frame('up'); flapT = setInterval(() => frame((up = !up) ? 'up' : 'down'), 58); };
+  const stopFlap = () => clearInterval(flapT);
+  const flyOff = () => {
+    away = true;
+    const dir = facing;   // it leaves the way it faces, up and out of the glass
+    // a quick crouch on the perch, then it springs and its wings go
+    body.animate([{ translate: '0 0', scale: '1 1' }, { translate: '0 3px', scale: '1.04 .93' }], { duration: 110, easing: 'ease-in', fill: 'forwards' }).onfinish = function () {
+      this.cancel(); springs(-1.8); flap();
+      const a = body.animate([
+        { translate: '0 0', offset: 0 },
+        { translate: `${-dir * 34}px -40px`, offset: .3 },
+        { translate: `${-dir * 380}px -250px`, offset: 1 },
+      ], { duration: 950, easing: 'cubic-bezier(.4,0,.75,.75)', fill: 'forwards' });
+      a.onfinish = () => {
+        stopFlap(); g.style.transition = 'none'; g.style.opacity = 0;
+        setTimeout(() => land(a), 60000 + Math.random() * 120000);
+      };
+    };
+  };
+  const land = (a) => {
+    a.cancel(); along = (Math.random() - .5) * 30; facing = Math.random() < .5 ? 1 : -1; pose(); place();   // it lands facing whichever way it likes: the only time it changes direction
+    if (nightNow > .55) { frame(null); away = false; return; }
+    const from = facing;   // flying the way it will face, so it comes in from behind itself
+    flap(); g.style.opacity = 1;
+    const b = body.animate([
+      { translate: `${from * 380}px -230px`, offset: 0 },
+      { translate: `${from * 40}px -34px`, offset: .78 },
+      { translate: '0 0', offset: 1 },
+    ], { duration: 1150, easing: 'cubic-bezier(.22,.6,.35,1)' });
+    setTimeout(() => { stopFlap(); frame('up'); }, 980);   // wings up and held, braking
+    b.onfinish = () => {
+      frame(null); springs(1.5);   // feet on, wings folded: the twig dips under it
+      body.animate([{ translate: '0 3px', scale: '1.04 .93' }, { translate: '0 0', scale: '1 1' }], { duration: 220, easing: 'ease-out' });
+      away = false; g.style.transition = 'opacity 2.5s';
+    };
+  };
+  if (!still) (function next() {
+    setTimeout(() => {
+      if (!away && nightNow < .55 && !document.hidden) {
+        const r = Math.random();
+        if (r < .45) settle();                                                        // a little dip as it shifts its weight
+        else if (r < .85) hop(Math.max(-22, Math.min(22, along + (Math.random() - .5) * 26)));   // shuffles along
+        else flyOff();
+      }
+      next();
+    }, 3500 + Math.random() * 7000);
+  })();
+  return { flyOff, light(night) { nightNow = night; show(); }, puff(on) { puffed = on ? 1 : 0; place(); } };
+})();
+let wxKind = null, wxRaf = 0, wxEnd = 0, drops = [], flakes = [], streaks = [];
+// one bead of water: dark rim, bright catchlight, drawn once and reused (a warm one catches the lamp after dark)
+const makeDrop = hi => {
+  const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d');
+  const g = x.createRadialGradient(12, 11, .5, 16, 16, 15);
+  g.addColorStop(0, `rgba(${hi},.95)`); g.addColorStop(.22, `rgba(${hi},.35)`); g.addColorStop(.55, 'rgba(160,175,190,.12)');
+  g.addColorStop(.82, 'rgba(25,32,40,.5)'); g.addColorStop(1, 'rgba(20,25,30,0)');
+  x.fillStyle = g; x.beginPath(); x.arc(16, 16, 15, 0, 7); x.fill(); return c;
+};
+const dropDay = makeDrop('255,255,255'), dropNight = makeDrop('255,205,140');
+const inPane = (px, py) => py > 40 && py < 1100 && ((px > 0 && px < 200) || (px > 264 && px < 465));
+function wxFrame(t) {
+  const fading = t > wxEnd, W = 500, H = 1130;
+  if (fading && overcast) overcastTo(0);
+  wxc.clearRect(0, 0, W, H);
+  windNow += (windT - windNow) * .02;   // ease into and out of each gust
+  const lean = 1.5 + windNow * .35;
+  if (wxKind === 'rain') {
+    // fine rain falling outside, far behind the glass
+    wxc.strokeStyle = `rgba(215,222,232,${nightNow > .5 ? .12 : .3})`; wxc.lineWidth = 1; wxc.beginPath();
+    for (const s of streaks) { s.y += s.v; s.x -= lean * .3; if (s.y > H || s.x < -30) { s.y = -40; s.x = Math.random() * (W + 120); } wxc.moveTo(s.x, s.y); wxc.lineTo(s.x - lean, s.y + 26); }
+    wxc.stroke();
+    // beads land on the glass; now and then one grows heavy and runs
+    if (!fading && drops.length < 280 && Math.random() < .8) {
+      const px = Math.random() * W, py = Math.random() * H;
+      if (inPane(px, py)) drops.push({ x: px, y: py, r: 1.5 + Math.random() * Math.random() * 4.5, v: 0 });
+    }
+    for (let i = drops.length - 1; i >= 0; i--) {
+      const d = drops[i];
+      if (d.v === 0 && d.r > 3.6 && Math.random() < .005) d.v = .6 + Math.random();
+      if (d.v) { d.y += d.v; d.x += Math.sin(d.y / 23) * .25; if (Math.random() < .08) drops.push({ x: d.x, y: d.y - 4, r: .9, v: 0 }); }
+      if (fading) d.r -= .012;
+      if (d.r <= .4 || d.y > 1100) { drops.splice(i, 1); continue; }
+      const s = d.r * 2.6; wxc.drawImage(nightNow > .5 ? dropNight : dropDay, d.x - s / 2, d.y - s / 2, s, s * (d.v ? 1.25 : 1));
+    }
+    if (fading && !drops.length) return wxStop();
+  } else {
+    // snow: soft flakes of three sizes, the near ones bigger, faster, blurrier
+    wxc.fillStyle = '#fff';
+    for (const f of flakes) {
+      f.y += f.v; f.x += Math.sin((t / 1000) * f.w + f.p) * .35 - (windNow - 3) * .09 * (.5 + f.v * .6);
+      if (f.x < -10) f.x += W + 20;
+      if (f.y > H) { if (fading) { f.dead = true; continue; } f.y = -10; f.x = Math.random() * (W + 60); }
+      wxc.globalAlpha = f.a * (nightNow > .5 ? .7 : 1); wxc.beginPath(); wxc.arc(f.x, f.y, f.r, 0, 7); wxc.fill();
+    }
+    wxc.globalAlpha = 1;
+    if (fading && flakes.every(f => f.dead)) return wxStop();
+  }
+  wxRaf = requestAnimationFrame(wxFrame);
+}
+function wxStop() { if (wxKind === 'snow') frostOff(); cancelAnimationFrame(wxRaf); wxRaf = 0; wxc.clearRect(0, 0, 500, 1130); wx.classList.remove('on'); wxKind = null; drops = []; flakes = []; overcastTo(0); }
+// snow that sticks: drifts along the bottom of each pane, wedges in the corners, single flakes caught on the glass.
+// painted once at the start of a snow spell, then faded up slowly; it melts away slowly after the snow stops
+const frost = document.getElementById('frost'), fc = frost.getContext('2d');
+const PANES = [[6, 202], [258, 466]], GLASS_TOP = 44;
+const glassBottom = x => 1112.5 -0.1936 * x + 3;   // the bottom rail slopes up to the right (fitted to the wall mask); +3 tucks the snow under it
+function paintFrost() {
+  fc.setTransform(2, 0, 0, 2, 0, 0); fc.clearRect(0, 0, 500, 1130);
+  const blob = (x, y, r, a) => { const g = fc.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(250,252,255,${a})`); g.addColorStop(.6, `rgba(240,246,252,${a * .6})`); g.addColorStop(1, 'rgba(240,246,252,0)'); fc.fillStyle = g; fc.beginPath(); fc.arc(x, y, r, 0, 7); fc.fill(); };
+  for (const [a, b] of PANES) {
+    // the drift: packed white against the frame, piled up in the corners, its top edge wandering like real snow
+    let walk = 0;
+    fc.filter = 'blur(1.2px)';
+    for (let x = a; x <= b; x += 1) {
+      walk = Math.max(-7, Math.min(9, walk + (Math.random() - .5) * 1.6));
+      const u = (x - a) / (b - a), corner = Math.pow(Math.abs(u - .5) * 2, 5);
+      const depth = Math.max(2, 5 + corner * 46 + walk + Math.sin(x * .05) * 3);
+      const GB = glassBottom(x), g = fc.createLinearGradient(0, GB, 0, GB - depth);
+      g.addColorStop(0, 'rgba(246,249,252,.95)'); g.addColorStop(.55, 'rgba(242,247,252,.78)'); g.addColorStop(1, 'rgba(240,246,252,0)');
+      fc.fillStyle = g; fc.fillRect(x, GB - depth, 1.2, depth + 4);
+    }
+    fc.filter = 'none';
+    for (let k = 0; k < (b - a) * .5; k++) { const x = a + Math.random() * (b - a), u = (x - a) / (b - a), d = 5 + Math.pow(Math.abs(u - .5) * 2, 5) * 46; blob(x, glassBottom(x) - d * (.8 + Math.random() * .6), 1.2 + Math.random() * 2, .25); }
+    // small wedges in the top corners
+    for (const cx of [a, b]) for (let k = 0; k < 40; k++) { const r = Math.random() * 26; blob(cx + (cx === a ? 1 : -1) * Math.random() * r, GLASS_TOP + Math.random() * (26 - r), 2 + Math.random() * 3, .18); }
+    // flakes stuck on the glass: crisp little stars of white, thinning out away from the bottom
+    for (let k = 0; k < 90; k++) {
+      const x = a + Math.random() * (b - a), y = glassBottom(x) - 20 - Math.pow(Math.random(), 2.2) * 700, r = .6 + Math.random() * 1.4;
+      fc.fillStyle = `rgba(255,255,255,${.45 + Math.random() * .4})`; fc.beginPath(); fc.arc(x, y, r, 0, 7); fc.fill();
+      blob(x, y, r * 3, .12);
+    }
+  }
+}
+// snow settles on the bare branch and the woods a while after it starts, and melts off after it stops
+let settleT = 0;
+function settle(on) {
+  if (!isWinter) return;
+  clearTimeout(settleT);
+  settleT = setTimeout(() => {
+    const kind = on ? 'snow' : 'winter';
+    const pre = new Image(); pre.onload = () => {
+      twigs.querySelector('image').setAttribute('href', on ? 'assets/scenes/branch-snow.webp?v=1' : 'assets/scenes/branch-bare.webp?v=2');
+      if (cardinal) cardinal.puff(on);
+      document.querySelectorAll('#trees img').forEach(i => i.src = i.src.replace(/trees-([abc])-(winter|snow)\.webp(\?v=\d+)?/, `trees-$1-${kind}.webp?v=1`));
+    };
+    pre.src = on ? 'assets/scenes/branch-snow.webp?v=1' : 'assets/scenes/branch-bare.webp?v=2';
+  }, on ? 20000 : 30000);
+}
+function frostOn() { paintFrost(); frost.classList.remove('melt'); requestAnimationFrame(() => frost.style.opacity = 1); settle(true); }
+function frostOff() { frost.classList.add('melt'); frost.style.opacity = 0; settle(false); }
+// winter swaps between rain and snow, starting with either; the rest of the year it rains
+let nextWinter = Math.random() < .5 ? 'rain' : 'snow';
+function weather(kind = isWinter ? (nextWinter = nextWinter === 'rain' ? 'snow' : 'rain') : 'rain', ms = 70000 + Math.random() * 60000) {
+  if (wxKind) return; wxKind = kind; wxEnd = performance.now() + ms;
+  streaks = Array.from({ length: 70 }, () => ({ x: Math.random() * 500, y: Math.random() * 1130, v: 14 + Math.random() * 8 }));
+  flakes = Array.from({ length: 140 }, () => { const z = Math.random(); return { x: Math.random() * 500, y: Math.random() * -1130, r: .8 + z * z * 3.2, v: .5 + z * 1.6, a: .45 + z * .5, w: .5 + Math.random(), p: Math.random() * 6 }; });
+  wx.classList.add('on'); overcastTo(1);
+  if (kind === 'snow') frostOn();
+  wxRaf = requestAnimationFrame(wxFrame);
+}
+let overcast = 0;
+// grey day: the desk lamp goes on early; by evening the real night lamp in the photo takes over
+function dayLamp() { const dl = document.getElementById('daylamp'); if (dl) dl.style.opacity = (Math.min(1, overcast * 1.4) * Math.max(0, 1 - roomOn * 1.6)).toFixed(2); }
+const overcastTo = v => {
+  overcast = v; document.getElementById('overcast').style.opacity = wxKind === 'snow' ? v * .5 * (1 - nightNow * .6) : v * (1 - nightNow * .2);
+  document.querySelector('.outside').classList.toggle('snowing', wxKind === 'snow' && v > 0);
+  const g = document.querySelector('.gloom'); if (g) g.style.opacity = (v * (1 - nightNow) * .85).toFixed(2);   // after dark the lamp rules, no daylight to lose
+  dayLamp();
+};
+// live weather: the visitor's time zone names a city (America/Chicago -> Chicago); its weather now comes from Open-Meteo
+// (free, no key, no cookies). Nothing personal is sent: just that city's coordinates. If anything fails, the old random showers run.
+const TZ_CITY = {
+  'America/New_York': [40.71, -74.01], 'America/Detroit': [42.33, -83.05], 'America/Toronto': [43.65, -79.38], 'America/Montreal': [45.5, -73.57],
+  'America/Chicago': [41.88, -87.63], 'America/Winnipeg': [49.9, -97.14], 'America/Indiana/Indianapolis': [39.77, -86.16], 'America/Kentucky/Louisville': [38.25, -85.76],
+  'America/Denver': [39.74, -104.99], 'America/Boise': [43.62, -116.2], 'America/Edmonton': [53.55, -113.49], 'America/Phoenix': [33.45, -112.07],
+  'America/Los_Angeles': [34.05, -118.24], 'America/Vancouver': [49.28, -123.12], 'America/Anchorage': [61.22, -149.9], 'Pacific/Honolulu': [21.31, -157.86],
+  'America/Halifax': [44.65, -63.58], 'America/St_Johns': [47.56, -52.71], 'America/Regina': [50.45, -104.62], 'America/Puerto_Rico': [18.47, -66.11],
+  'America/Mexico_City': [19.43, -99.13], 'America/Monterrey': [25.69, -100.32], 'America/Tijuana': [32.51, -117.04], 'America/Guatemala': [14.63, -90.51],
+  'America/Costa_Rica': [9.93, -84.08], 'America/Panama': [8.98, -79.52], 'America/Havana': [23.11, -82.37], 'America/Bogota': [4.71, -74.07],
+  'America/Lima': [-12.05, -77.04], 'America/Caracas': [10.48, -66.9], 'America/Santiago': [-33.45, -70.67], 'America/Argentina/Buenos_Aires': [-34.6, -58.38],
+  'America/Sao_Paulo': [-23.55, -46.63], 'America/Montevideo': [-34.9, -56.16], 'America/La_Paz': [-16.5, -68.15], 'America/Guayaquil': [-2.19, -79.89],
+  'Europe/London': [51.51, -0.13], 'Europe/Dublin': [53.35, -6.26], 'Europe/Lisbon': [38.72, -9.14], 'Europe/Madrid': [40.42, -3.7],
+  'Europe/Paris': [48.86, 2.35], 'Europe/Brussels': [50.85, 4.35], 'Europe/Amsterdam': [52.37, 4.9], 'Europe/Luxembourg': [49.61, 6.13],
+  'Europe/Berlin': [52.52, 13.4], 'Europe/Zurich': [47.38, 8.54], 'Europe/Vienna': [48.21, 16.37], 'Europe/Rome': [41.9, 12.5],
+  'Europe/Copenhagen': [55.68, 12.57], 'Europe/Oslo': [59.91, 10.75], 'Europe/Stockholm': [59.33, 18.07], 'Europe/Helsinki': [60.17, 24.94],
+  'Europe/Warsaw': [52.23, 21.01], 'Europe/Prague': [50.08, 14.44], 'Europe/Budapest': [47.5, 19.04], 'Europe/Bucharest': [44.43, 26.1],
+  'Europe/Athens': [37.98, 23.73], 'Europe/Istanbul': [41.01, 28.98], 'Europe/Kiev': [50.45, 30.52], 'Europe/Kyiv': [50.45, 30.52],
+  'Europe/Moscow': [55.76, 37.62], 'Europe/Belgrade': [44.79, 20.45], 'Europe/Sofia': [42.7, 23.32], 'Europe/Riga': [56.95, 24.11],
+  'Europe/Vilnius': [54.69, 25.28], 'Europe/Tallinn': [59.44, 24.75], 'Atlantic/Reykjavik': [64.15, -21.94], 'Europe/Zagreb': [45.81, 15.98],
+  'Africa/Cairo': [30.04, 31.24], 'Africa/Lagos': [6.52, 3.38], 'Africa/Nairobi': [-1.29, 36.82], 'Africa/Johannesburg': [-26.2, 28.05],
+  'Africa/Casablanca': [33.57, -7.59], 'Africa/Accra': [5.6, -0.19], 'Africa/Addis_Ababa': [9.03, 38.74], 'Africa/Algiers': [36.75, 3.06],
+  'Asia/Dubai': [25.2, 55.27], 'Asia/Riyadh': [24.71, 46.68], 'Asia/Jerusalem': [31.77, 35.21], 'Asia/Tel_Aviv': [32.09, 34.78],
+  'Asia/Tehran': [35.69, 51.39], 'Asia/Karachi': [24.86, 67.01], 'Asia/Kolkata': [19.08, 72.88], 'Asia/Calcutta': [19.08, 72.88],
+  'Asia/Dhaka': [23.81, 90.41], 'Asia/Kathmandu': [27.72, 85.32], 'Asia/Bangkok': [13.76, 100.5], 'Asia/Jakarta': [-6.21, 106.85],
+  'Asia/Ho_Chi_Minh': [10.82, 106.63], 'Asia/Singapore': [1.35, 103.82], 'Asia/Kuala_Lumpur': [3.14, 101.69], 'Asia/Manila': [14.6, 120.98],
+  'Asia/Hong_Kong': [22.32, 114.17], 'Asia/Shanghai': [31.23, 121.47], 'Asia/Taipei': [25.03, 121.57], 'Asia/Seoul': [37.57, 126.98],
+  'Asia/Tokyo': [35.68, 139.69], 'Asia/Almaty': [43.24, 76.89], 'Asia/Tashkent': [41.3, 69.24], 'Asia/Baku': [40.41, 49.87],
+  'Australia/Sydney': [-33.87, 151.21], 'Australia/Melbourne': [-37.81, 144.96], 'Australia/Brisbane': [-27.47, 153.03], 'Australia/Adelaide': [-34.93, 138.6],
+  'Australia/Perth': [-31.95, 115.86], 'Australia/Hobart': [-42.88, 147.33], 'Australia/Darwin': [-12.46, 130.84], 'Pacific/Auckland': [-36.85, 174.76],
+};
+// Open-Meteo weather codes -> what the window shows
+const wxFromCode = c => c >= 71 && c <= 77 || c === 85 || c === 86 ? 'snow' : c >= 51 && c <= 67 || c >= 80 && c <= 82 || c >= 95 ? 'rain' : c === 3 || c === 45 || c === 48 ? 'cloud' : 'clear';
+let liveWx = null;
+async function liveWeather() {
+  const ll = TZ_CITY[Intl.DateTimeFormat().resolvedOptions().timeZone || ''];
+  if (!ll) return null;
+  const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
+  try {
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${ll[0]}&longitude=${ll[1]}&current=weather_code`, { signal: ctl.signal });
+    const j = await r.json(); return Number.isFinite(j?.current?.weather_code) ? wxFromCode(j.current.weather_code) : null;
+  } catch { return null; }
+}
+function applyLive(kind) {
+  liveWx = kind;
+  if (kind === 'snow' || kind === 'rain') {
+    if (wxKind && wxKind !== kind) wxStop();
+    if (wxKind === kind) wxEnd = performance.now() + 25 * 60000;      // still coming down: keep going
+    else weather(kind, 25 * 60000);                                       // until the next check (and a little past it)
+  } else {
+    if (wxKind) wxEnd = performance.now();                                // let it ease off on its own
+    if (kind === 'cloud') setTimeout(() => { if (!wxKind) overcastTo(.65); }, 4000);   // grey sky, no rain
+  }
+}
+(async () => {
+  const forced = new URLSearchParams(location.search).get('wx');   // preview: ?wx=snow / rain / cloud / clear
+  const first = forced || await liveWeather();
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (first) {
+    if (still && (first === 'snow' || first === 'rain')) { liveWx = first; return; }   // no falling motion for reduced-motion visitors
+    await wait(2500); applyLive(first);
+    if (!forced) for (;;) { await wait(20 * 60000); const k = await liveWeather(); if (k) applyLive(k); }
+    return;
+  }
+  if (!still) { await wait(12000 + Math.random() * 10000); for (;;) { if (!document.hidden) weather(); await wait(150000 + Math.random() * 150000); } }   // no live weather: the old random showers
+})();
+window.__visit = { balloonVisit: once(balloonVisit), jetVisit: once(jetVisit), birdVisit: once(birdVisit), flockVisit: once(flockVisit), planeVisit, mothVisit: once(mothVisit), weather, wxStop };   // handy for previewing each one
+
+/* ---------- the light follows the visitor's clock ---------- */
+// sky colors through the day: [hour, top of the sky, horizon]
+const SKY = [
+  [0,    '#070b1c', '#1a2244'], [4.8,  '#0b1027', '#2a2c50'], [5.8,  '#2a3160', '#a8788a'], [6.6,  '#4f6aa3', '#f2b38f'],
+  [7.6,  '#79a3d8', '#f6dcc0'], [9,    '#5e9cdc', '#cde4f4'], [15.5, '#5a98d8', '#d6e9f6'], [17.2, '#6f8cc6', '#f1cf9c'],
+  [18.3, '#4c5594', '#f28d5c'], [19.2, '#272d63', '#a35a6c'], [20.2, '#10173a', '#33355e'], [24,   '#070b1c', '#1a2244'],
+];
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
+function skyAt(h) {
+  let i = 0; while (i < SKY.length - 2 && h >= SKY[i + 1][0]) i++;
+  const [h0, t0, b0] = SKY[i], [h1, t1, b1] = SKY[i + 1], t = (h - h0) / (h1 - h0);
+  return [mix(t0, t1, t), mix(b0, b1, t)];
+}
+function lightAt(h) {
+  const ramp = (a, b) => Math.min(1, Math.max(0, (h - a) / (b - a)));
+  let night;
+  if (h < 5.5 || h >= 19.5) night = 1;
+  else if (h < 8) night = 1 - ramp(5.5, 8);
+  else if (h < 16) night = 0;
+  else night = ramp(16, 19.5);
+  const bell = (c, w) => Math.max(0, 1 - Math.abs(h - c) / w);
+  return { night, dawn: bell(6.8, 1.6), dusk: bell(17.8, 2) };
+}
+
+const STUDIO_TZ = 'America/Detroit';
+function label(h) { if (h < 5) return 'night'; if (h < 8) return 'early morning'; if (h < 12) return 'morning'; if (h < 16) return 'afternoon'; if (h < 19.5) return 'golden hour'; return 'evening'; }
+const fmt = (d, tz) => d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', timeZone: tz }).toLowerCase().replace(' ', '');
+/* ---------- the room dresses for the season ----------
+   decorations live inside the room photos themselves (pasted-on cut-outs read fake), so each season is
+   its own pair of day + night plates, swapped in by date. ?season=december previews one any day */
+const SEASONS = [
+  { name: 'december', from: [12, 1], to: [12, 31], day: 'assets/scenes/wall-day-dec.jpg?v=7', night: 'assets/scenes/wall-night-dec.jpg?v=8', mask: 'assets/scenes/wall-mask-dec.png?v=9',
+    bulbs: [[23, 41, '#4ae3b6'], [118, 90, '#f33817'], [252, 89, '#1196f3'], [346, 62, '#61e4ba'], [453, 54, '#f3821f'], [523, 409, '#f0601c'], [527, 784, '#e7822d'], [546, 208, '#48e7c0'], [552, 72, '#f37a0d'], [555, 127, '#ed7a10'], [559, 518, '#ed8312'], [560, 305, '#21c0e7'], [560, 872, '#f25415'], [564, 698, '#f15117'], [627, 84, '#f03b1b'], [758, 121, '#0880f3'], [853, 117, '#42eaaf'], [963, 108, '#f0550e'], [1068, 53, '#ee710f'], [1305, 84, '#27e5a4'], [1421, 134, '#f14912'], [1578, 132, '#0c82f4'], [1692, 95, '#60e7aa'], [1806, 61, '#f1540b'], [2207, 139, '#f1640b'], [2363, 132, '#0a82f5'], [2490, 93, '#29e6a5'], [2620, 59, '#ef4e0a']] },   // tree on the desk, fairy lights around the window (the mask lets the string cross the glass)
+];
+(() => {
+  const ask = new URLSearchParams(location.search).get('season'), d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
+  const s = SEASONS.find(s => ask ? s.name === ask : md >= s.from[0] * 100 + s.from[1] && md <= s.to[0] * 100 + s.to[1]);
+  if (!s || getComputedStyle(document.getElementById('day')).display === 'none') return;   // the line-art room never shows the photo plates: don't download them
+  const swap = (id, src) => { const pre = new Image(); pre.onload = () => document.getElementById(id).src = src; pre.src = src; };   // only once it has loaded, so the room never blinks
+  swap('day', s.day); swap('night', s.night);
+  if (s.mask) { const pre = new Image(); pre.onload = () => ['day', 'night'].forEach(id => document.getElementById(id).style.setProperty('--m', `url(${s.mask})`)); pre.src = s.mask; }
+  if (s.bulbs) twinkleStart(s.bulbs);
+})();
+// a bulb swells or flickers every couple of seconds; the layer itself only shows after dark (paint sets its opacity)
+function twinkleStart(bulbs) {
+  const layer = document.getElementById('twinkle');
+  layer.dataset.on = '1';
+  const els = bulbs.map(([x, y, c]) => { const i = document.createElement('i'); i.style.left = x + 'px'; i.style.top = y + 'px'; i.style.setProperty('--c', c); layer.appendChild(i); return i; });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const tick = () => {
+    if (nightNow > .3 && !document.hidden) {
+      const el = els[Math.floor(Math.random() * els.length)];
+      if (!el.getAnimations().length) {
+        if (Math.random() < .3) el.animate([{ opacity: 0 }, { opacity: .9 }, { opacity: .1 }, { opacity: .8 }, { opacity: 0 }, { opacity: .6 }, { opacity: 0 }], { duration: 700, easing: 'steps(7, end)' });   // a loose bulb flickering
+        else el.animate([{ opacity: 0 }, { opacity: .75 }, { opacity: 0 }], { duration: 2600 + Math.random() * 2400, easing: 'ease-in-out' });   // a slow swell
+      }
+    }
+    setTimeout(tick, 600 + Math.random() * 1800);
+  };
+  tick();
+}
+
+/* line-art colors: the paper darkens with the night, the line steps from ink to chalk, the lamp warms the desk */
+const LOOK = (new URLSearchParams(location.search).get('look') || '').toLowerCase();
+if (/^[abc]$/.test(LOOK)) document.documentElement.classList.add('look-' + LOOK);
+if (new URLSearchParams(location.search).get('mug') === 'photo') document.documentElement.classList.add('mug-photo');
+function lineTone(night, on) {
+  // light paper warms toward golden hour, then steps to a dark room; the line steps from ink to chalk at the same moment
+  const st = document.getElementById('stage').style, dk = night > .5;
+  const two = (a, b, c, d) => dk ? mix(c, d, (night - .5) * 2) : mix(a, b, night * 2);
+  const paper = two('#fbfcf9', '#f1e2c9', '#3a3a33', '#16181a');
+  st.setProperty('--lpaper', paper);
+  st.setProperty('--link', dk ? '#ebece6' : '#282828');
+  st.setProperty('--lwood', two('#ece4d6', '#e4d2b2', '#33312b', '#2a2824'));
+  st.setProperty('--lframe', two('#e9e6df', '#e2d4bb', '#45453d', '#2c2e29'));
+  st.setProperty('--lblue', two('#9abdd7', '#a9b9c2', '#53697a', '#475a69'));
+  st.setProperty('--lpink2', two('#f799d1', '#f2a0bf', '#a1688a', '#8d5c7a'));
+  st.setProperty('--lime2', two('#b6ee85', '#c3dc84', '#6f8b52', '#617a47'));
+  st.setProperty('--lterra', two('#e7a98c', '#e49a74', '#8c6252', '#775546'));
+  st.setProperty('--lleaf', two('#b9d99a', '#b7cf8a', '#5f7a4e', '#526a44'));
+  st.setProperty('--lcork', two('#f1ebdf', '#ead9bd', '#34322c', '#22231f'));
+  st.setProperty('--lrev', two('#e4e1da', '#dccab0', '#2f2f2a', '#1d1f1c'));
+  st.setProperty('--lpink', two('#f8cfe6', '#f2c2d4', '#b896a6', '#a98a9b'));
+  st.setProperty('--lyel', two('#f8eaa6', '#f3dc92', '#b3a97e', '#a8a07a'));
+  st.setProperty('--lmug', two('#d5f5b9', '#cbe6a6', '#6c8756', '#5f7a4a'));
+  st.setProperty('--lon', on.toFixed(2));
+  st.setProperty('--ldim', (1 - night * .42).toFixed(3)); st.setProperty('--lsat', (1 - night * .25).toFixed(3)); st.setProperty('--lnight', night.toFixed(3));
+  if (LOOK === 'a') {   // white paper; magenta and blue notes, printed flat
+    st.setProperty('--lwood', two('#f1efe9', '#efe3cf', '#34332e', '#22231f')); st.setProperty('--lcork', two('#f6f5f1', '#f2e8d6', '#2e2d28', '#1f201c'));
+    st.setProperty('--lpink', '#f45fb4'); st.setProperty('--lyel', '#7fb0d8'); st.setProperty('--lmug', '#EC008C'); st.setProperty('--lblue', '#03599B'); st.setProperty('--lpink2', '#96E650');
+  }
+  if (LOOK === 'b') {   // the whole room is deep blue; night only deepens it
+    const B = (d, n) => mix(d, n, night);
+    st.setProperty('--lpaper', B('#0d5592', '#082a4a')); st.setProperty('--link', '#f3eee2');
+    st.setProperty('--lwood', B('#0a4677', '#06213b')); st.setProperty('--lframe', B('#1462a3', '#0b3357')); st.setProperty('--lrev', B('#0b4c82', '#072743'));
+    st.setProperty('--lcork', B('#0f5c9c', '#0a3050')); st.setProperty('--lpink', '#EC008C'); st.setProperty('--lyel', '#96E650');
+    st.setProperty('--lmug', '#96E650'); st.setProperty('--lblue', '#f3eee2'); st.setProperty('--lpink2', '#EC008C');
+    document.documentElement.style.setProperty('--lpaper-page', B('#0d5592', '#082a4a'));
+    return;
+  }
+  if (LOOK === 'c') {   // plain paper room in ink; the only colour is the collage. after dark: a blue-hour room lit by the desk lamp, not a blackout
+    const P = two('#f6f3ec', '#f1e4cc', '#434958', '#2a3140');
+    st.setProperty('--lpaper', P); st.setProperty('--lwood', P); st.setProperty('--lpink', P); st.setProperty('--lyel', P);
+    st.setProperty('--lframe', two('#f6f3ec', '#efe2c9', '#4a5060', '#313848')); st.setProperty('--lrev', two('#ece8df', '#e6d6bb', '#3c4250', '#242a37'));
+    st.setProperty('--lcork', two('#cfa874', '#c99c62', '#80694a', '#6a573c'));
+    st.setProperty('--ldim', (1 - night * .08).toFixed(3)); st.setProperty('--lsat', '1');
+    st.setProperty('--lmug', '#96E650'); st.setProperty('--lblue', '#03599B'); st.setProperty('--lpink2', '#EC008C');
+    document.documentElement.style.setProperty('--lpaper-page', P);
+    return;
+  }
+  document.documentElement.style.setProperty('--lpaper-page', paper);
+}
+let preview = null;
+function paint() {
+  const now = new Date(), h = preview ?? (now.getHours() + now.getMinutes() / 60);
+  const L = lightAt(h), [top, low] = skyAt(h), dark = Math.min(1, L.night * 1.15);
+  // outside
+  document.getElementById('sky').style.background = `linear-gradient(180deg, ${top} 8%, ${low} 82%)`;
+  document.getElementById('stars').style.opacity = Math.max(0, L.night - 0.35) * 1.4;
+  const cl = document.getElementById('clouds');
+  cl.style.opacity = ((1 - L.night) * .9).toFixed(2);
+  cl.style.filter = `blur(.7px) brightness(${(1 - L.night * .5).toFixed(2)}) sepia(${(L.dusk * .7 + L.dawn * .4).toFixed(2)}) saturate(${(1 + L.dusk * 1.4).toFixed(2)})`;
+  if (typeof overcastTo === 'function') overcastTo(overcast);
+  document.getElementById('moon').style.opacity = Math.max(0, L.night - 0.5) * 1.8;
+  document.getElementById('skyline').style.opacity = Math.max(0, L.night - 0.15) / 0.85;
+  const viewLight = `brightness(${(1 - dark * 0.86).toFixed(3)}) saturate(${(1 - dark * 0.55).toFixed(2)}) sepia(${(L.dusk * 0.35 + L.dawn * 0.2).toFixed(2)}) blur(.3px)`;
+  document.getElementById('view').style.filter = viewLight;
+  document.getElementById('frost').style.filter = `brightness(${(1 - dark * .72).toFixed(3)})`;   // snow on the glass greys after dark
+  trees.querySelectorAll('img').forEach(i => i.style.filter = viewLight);
+  document.getElementById('balloon').style.filter = `brightness(${(1 - dark * .86).toFixed(3)}) saturate(.82) contrast(.9) sepia(${(L.dusk * .35 + L.dawn * .2).toFixed(2)}) blur(.25px)`;   // haze of distance
+  nightNow = L.night; visit.style.setProperty('--sil', mix('#3b3329', '#07080c', dark));
+  visit.style.setProperty('--birdB', (1 - dark * .75).toFixed(3)); visit.style.setProperty('--birdS', (.9 - dark * .5).toFixed(3));
+  branch.style.filter = `blur(.5px) brightness(${(1 - dark * 0.9).toFixed(3)}) saturate(${(1 - dark * 0.6).toFixed(2)}) sepia(${(L.dusk * 0.3 + L.dawn * 0.15).toFixed(2)})`;
+  branch.style.setProperty('--bark', mix('#3b3a2c', '#05060a', dark));
+  branch.style.setProperty('--leaf', mix('#3f6a2e', '#05070a', dark));
+  branch.style.setProperty('--leaf2', mix('#5b8a3a', '#080a0e', dark));
+  document.getElementById('glass').style.background =
+    `linear-gradient(112deg, transparent 28%, rgba(255,255,255,${(0.07 - dark * 0.04).toFixed(3)}) 40%, transparent 52%),` +
+    `radial-gradient(60% 30% at 92% 78%, rgba(255,196,120,${(dark * 0.16).toFixed(3)}), transparent 70%)`;
+  // the room
+  document.getElementById('steam').style.opacity = (0.6 + L.night * 0.3).toFixed(2);
+  glow.style.opacity = (0.12 + L.night * 0.6).toFixed(2);
+  document.getElementById('night').style.opacity = L.night;
+  { const tw = document.getElementById('twinkle'); if (tw.dataset.on) tw.style.opacity = Math.max(0, L.night - .3) / .7; }
+  // the room light: off in daylight, switches on as the evening gets dark
+  roomOn = Math.min(1, Math.max(0, (L.night - .18) / .37));   // the lamp comes up gradually from early dusk, full by evening
+  document.getElementById('night').style.filter = `brightness(${1 + roomOn * .14}) saturate(${1 - roomOn * .05})`;
+  document.getElementById('roomlight').style.opacity = roomOn;
+  laptop.glow.style.opacity = (L.night * .9).toFixed(2);
+  laptop.fitGlass(L.night);
+  if (cardinal) cardinal.light(L.night);
+  dayLamp();
+  lightPrints(L.night);
+  lineTone(L.night, roomOn);
+  const tint = document.getElementById('tint');
+  tint.style.background = L.dusk > L.dawn ? 'linear-gradient(100deg, rgba(255,170,70,.9), rgba(255,120,60,.55))' : 'linear-gradient(100deg, rgba(255,190,200,.85), rgba(255,220,170,.5))';
+  tint.style.opacity = Math.max(L.dawn, L.dusk) * .6;
+  tint.style.display = Math.max(L.dawn, L.dusk) > 0.01 ? '' : 'none';
+  // the clock card
+  const hh = Math.floor(h) % 24, mm = Math.round((h % 1) * 60) % 60;
+  const shown = preview === null ? fmt(now) : new Date(2026, 0, 1, hh, mm).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase().replace(' ', '');
+  document.getElementById('ct').innerHTML = `${shown}<small>${preview === null ? 'where you are' : 'preview'}</small>`;
+  document.getElementById('cs').textContent = preview === null ? `${label(h)} here. it's ${fmt(now, STUDIO_TZ)} in the studio.` : `this is the studio at ${label(h)}.`;
+  document.getElementById('cr').value = h;
+  document.getElementById('cnow').hidden = preview === null;
+}
+document.getElementById('cr').addEventListener('input', e => { preview = +e.target.value; paint(); });
+document.getElementById('cnow').addEventListener('click', () => { preview = null; paint(); });
+paint(); setInterval(paint, 60000);
+// embedded: the page around it sets the hour, and hears what's showing (the piece on the laptop, the weather)
+if (ONLY) {
+  addEventListener('message', e => { if (e.origin !== location.origin || !e.data || !('hour' in e.data)) return; preview = e.data.hour; paint(); });
+  let last = '';
+  setInterval(() => { const m = JSON.stringify({ only: ONLY, wx: wxKind, piece: C.laptop || null }); if (m !== last) { last = m; parent.postMessage(JSON.parse(m), location.origin); } }, 500);
+}
+
+// New Year's week: small fireworks over the city, only after dark. three inks, a few at a time, never a show
+(() => {
+  if (!document.documentElement.classList.contains('ny') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = document.getElementById('fw'), cx = cv.getContext('2d'), INK = ['#EC008C', '#96E650', '#4F8BB9', '#f6f3ec'];
+  let sparks = [], next = 0;
+  const night = () => parseFloat(getComputedStyle(document.getElementById('stage')).getPropertyValue('--lnight')) || 0;
+  function burst() {
+    const x = 70 + Math.random() * 360, y = 160 + Math.random() * 300, col = INK[Math.random() * INK.length | 0], n = 40 + (Math.random() * 16 | 0);
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, v = 2.4 + Math.random() * .9; sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, col }); }
+  }
+  function frame(t) {
+    const nt = night();
+    cx.globalCompositeOperation = 'destination-out'; cx.globalAlpha = .22; cx.fillRect(0, 0, cv.width, cv.height); cx.globalCompositeOperation = 'source-over';   // fade, so each spark leaves a short trail
+    if (nt > .55 && t > next) { burst(); if (Math.random() < .35) setTimeout(burst, 380); next = t + 2200 + Math.random() * 3800; }
+    for (const p of sparks) {
+      p.x += p.vx; p.y += p.vy; p.vy += .03; p.vx *= .975; p.vy *= .975; p.life -= .012;
+      cx.globalAlpha = Math.max(0, p.life) * nt; cx.fillStyle = p.col;
+      cx.beginPath(); cx.arc(p.x, p.y, 2.6 * Math.max(.4, p.life), 0, 7); cx.fill();
+    }
+    sparks = sparks.filter(p => p.life > 0);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+// The Skill Set note: arrives once the room has settled, goes when peeled off or clicked through, and stays gone
+(() => {
+  const KEY = 'cd_skillset_note_v1', note = document.getElementById('ssnote');
+  const force = new URLSearchParams(location.search).has('card') || new URLSearchParams(parent.location.search).has('card');
+  let gone = false; try { gone = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (gone && !force) return;
+  document.getElementById('stage').appendChild(note);   // up into the clickable layer, with the doors
+  const bye = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
+  setTimeout(() => { note.hidden = false; note.classList.add('in'); }, force ? 600 : 4500);
+  note.querySelector('a').addEventListener('click', bye);
+  note.querySelector('button').addEventListener('click', () => { bye(); note.classList.remove('in'); note.classList.add('out'); setTimeout(() => note.hidden = true, 500); });
+})();
+</script>
+</body>
+</html>
