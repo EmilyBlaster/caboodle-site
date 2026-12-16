@@ -26,6 +26,12 @@ html, body { margin: 0; height: 100%; overflow: hidden; overflow: clip; backgrou
 
 /* the photo is a 2720 x 1530 stage, scaled to cover the window */
 .stage { position: absolute; left: 0; top: 0; width: 2720px; height: 1530px; transform-origin: 0 0; z-index: 0; isolation: isolate; }
+/* the room waits, as blank paper, until its pictures are in, then fades up: no half-drawn room with empty prints and a colourless lamp.
+   if the script never says it's ready, the room shows anyway after 4s */
+html:not(.awake) .stage { opacity: 0; animation: wake 0s 4s forwards; }
+html.awake .stage { animation: wakeup .5s ease-out; }
+@keyframes wake { to { opacity: 1; } }
+@keyframes wakeup { from { opacity: 0; } }
 
 /* ---------- outside the window (sits under the room photos) ---------- */
 .outside { position: absolute; left: 0; top: 0; width: 500px; height: 1130px; overflow: hidden; transform-origin: 0 0; transform: matrix3d(1.156340,0.372040,0,0.00050276,0.000000,1.040969,0,0.00000000,0,0,1,0,30.00,-48.37,0,1); }
@@ -1971,6 +1977,9 @@ if (ONLY) {
   card.addEventListener('pointerenter', () => { show(d); boing(d.k); }); card.addEventListener('pointerleave', () => show(null));
   card.addEventListener('focus', () => show(d)); card.addEventListener('blur', () => show(null));
 })();
+// the room fades up once its pictures are in (window load), or after 2.5s at most so a slow picture never holds it back
+{ let woke = false; const wake = () => { if (woke) return; woke = true; requestAnimationFrame(() => document.documentElement.classList.add('awake')); };
+  if (document.readyState === 'complete') wake(); else addEventListener('load', wake); setTimeout(wake, 2500); }
 </script>
 </body>
 </html>
