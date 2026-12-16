@@ -495,6 +495,7 @@ html.look-c .pola { display: block; }
 /* desk rearrangement, look C: laptop and phone a step to the right, the lamp's beam follows the lamp */
 html.look-c .lines .lap { transform: translate(60px, 0); }
 html.look-c .work.laptop { margin-left: 60px; }
+#sunfall rect { fill: var(--sun, #ffe27a); }
 html.look-c .lampcone { transform-origin: 470px 1272px; transform: translate(40px, 48px) scale(.85); }
 
 /* look C: the name and menu sit on torn scraps (scripts/torn-paper.py): plain paper for the name, a strip of ruled notebook for the menu */
@@ -691,7 +692,12 @@ html.look-c .sscard { display: block; }
     <div class="riso val" id="val-heart" style="left:2000px;top:300px;width:140px;--k:url(assets/scenes/desk/stickers/val-heart-line.png)"><img src="assets/scenes/desk/stickers/val-heart.png" alt="" /><i></i></div>
     <div class="pola" aria-hidden="true"><img src="assets/scenes/desk/photos/dogs-polaroid.webp?v=1" alt="" /></div>
     <!-- printed shadows for the line-drawn desk things, in the same blue halftone as the riso pieces' own: light from the window and lamp on the left, so every shadow falls right -->
+    <!-- daylight, printed: the window's two panes fall across the desk as pale yellow halftone (scripts/riso-window-light.py);
+         it leans with the sun through the day, warms at golden hour and is gone by night, when the lamp's printed beam takes over -->
     <svg class="casts" viewBox="0 0 2720 1530" aria-hidden="true">
+      <!-- (the window's daylight is drawn first in here, so the shadows overprint it, and it costs no drawing layer of its own) -->
+      <g id="sunfall"><mask id="sundots" maskUnits="userSpaceOnUse" x="0" y="1190" width="900" height="300"><image href="assets/scenes/desk/stickers/window-light-mask.png?v=2" x="0" y="1190" width="900" height="300" /></mask>
+      <rect x="0" y="1190" width="900" height="300" mask="url(#sundots)" /></g>
       <defs><pattern id="ht-blue" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(30)"><circle cx="2.5" cy="2.5" r="1.55" fill="#03599B" /></pattern></defs>
       <path d="M1376 1240 L1404 1250 L1412 1364 L774 1364 L760 1352 L1386 1352 Z" />
       <path d="M2040 1250 L2078 1262 L1962 1338 L1930 1322 Z" />
@@ -1108,9 +1114,17 @@ const skyline = document.getElementById('skyline'), lit = [];
 // the far city after dark: the photo's own towers darken, a warm glow rises behind them and their windows light up
 skyline.innerHTML = `<defs><linearGradient id="cityglow" x1="0" y1="0" x2="0" y2="1">
   <stop offset="0" stop-color="#ff9a52" stop-opacity="0"/><stop offset=".7" stop-color="#ffab66" stop-opacity=".34"/><stop offset="1" stop-color="#ffc07a" stop-opacity=".5"/></linearGradient>
-  <filter id="bloom" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-  <rect x="0" y="760" width="500" height="150" fill="url(#cityglow)"/><g id="citylit" filter="url(#bloom)"></g>`;
+  <filter id="bloom" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation=".9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <rect x="0" y="760" width="500" height="150" fill="url(#cityglow)"/><g id="citymass" fill="#171b27"></g><g id="citylit" filter="url(#bloom)"></g>`;
 const CITY_WINDOWS = [[68.2,872.4],[70.6,872.4],[75.4,872.4],[85.0,872.4],[87.4,872.4],[140.2,872.4],[29.8,875.6],[32.2,875.6],[70.6,875.6],[73.0,875.6],[89.8,875.6],[137.8,875.6],[140.2,875.6],[145.0,875.6],[149.8,875.6],[22.6,878.8],[25.0,878.8],[70.6,878.8],[85.0,878.8],[89.8,878.8],[137.8,878.8],[22.6,882.0],[27.4,882.0],[32.2,882.0],[68.2,882.0],[73.0,882.0],[80.2,882.0],[137.8,882.0],[140.2,882.0],[147.4,882.0],[461.8,882.0],[464.2,882.0],[22.6,885.2],[27.4,885.2],[32.2,885.2],[34.6,885.2],[111.4,885.2],[116.2,885.2],[140.2,885.2],[147.4,885.2],[255.4,885.2],[257.8,885.2],[358.6,885.2],[370.6,885.2],[34.6,888.4],[68.2,888.4],[82.6,888.4],[87.4,888.4],[89.8,888.4],[104.2,888.4],[111.4,888.4],[137.8,888.4],[149.8,888.4],[173.8,888.4],[255.4,888.4],[365.8,888.4],[368.2,888.4],[370.6,888.4],[373.0,888.4],[404.2,888.4],[406.6,888.4],[411.4,888.4],[416.2,888.4],[421.0,888.4],[423.4,888.4],[473.8,888.4],[3.4,891.6],[27.4,891.6],[29.8,891.6],[32.2,891.6],[34.6,891.6],[61.0,891.6],[70.6,891.6],[77.8,891.6],[87.4,891.6],[111.4,891.6],[121.0,891.6],[137.8,891.6],[142.6,891.6],[166.6,891.6],[173.8,891.6],[178.6,891.6],[253.0,891.6],[255.4,891.6],[257.8,891.6],[358.6,891.6],[365.8,891.6],[368.2,891.6],[373.0,891.6],[404.2,891.6],[406.6,891.6],[409.0,891.6],[413.8,891.6],[416.2,891.6],[423.4,891.6],[471.4,891.6],[27.4,894.8],[34.6,894.8],[39.4,894.8],[68.2,894.8],[70.6,894.8],[106.6,894.8],[137.8,894.8],[176.2,894.8],[183.4,894.8],[231.4,894.8],[233.8,894.8],[238.6,894.8],[248.2,894.8],[257.8,894.8],[358.6,894.8],[363.4,894.8],[368.2,894.8],[370.6,894.8],[373.0,894.8],[409.0,894.8],[418.6,894.8],[423.4,894.8],[461.8,894.8],[464.2,894.8],[469.0,894.8],[471.4,894.8],[20.2,898.0],[25.0,898.0],[29.8,898.0],[53.8,898.0],[56.2,898.0],[61.0,898.0],[68.2,898.0],[73.0,898.0],[82.6,898.0],[85.0,898.0],[89.8,898.0],[104.2,898.0],[147.4,898.0],[149.8,898.0],[169.0,898.0],[176.2,898.0],[181.0,898.0],[226.6,898.0],[236.2,898.0],[262.6,898.0],[361.0,898.0],[368.2,898.0],[373.0,898.0],[418.6,898.0],[464.2,898.0],[1.0,901.2],[20.2,901.2],[22.6,901.2],[27.4,901.2],[75.4,901.2],[92.2,901.2],[149.8,901.2],[166.6,901.2],[169.0,901.2],[229.0,901.2],[238.6,901.2],[248.2,901.2],[253.0,901.2],[305.8,901.2],[308.2,901.2],[349.0,901.2],[358.6,901.2],[363.4,901.2],[373.0,901.2],[411.4,901.2],[416.2,901.2],[418.6,901.2],[421.0,901.2],[423.4,901.2],[469.0,901.2],[471.4,901.2],[473.8,901.2]];   // x, y of windows on the photo towers (stage px), traced from trees-a.webp
+// each tower as a dark block against the glow, so its windows sit in a building instead of floating in the sky:
+// windows that share a column run belong to one tower; it rises a little above its top window and down into the trees
+{ const cols = [...CITY_WINDOWS].sort((a, b) => a[0] - b[0]), towers = [];
+  for (const [x, y] of cols) { const t = towers[towers.length - 1]; if (t && x - t.x1 < 4) { t.x1 = x; t.y0 = Math.min(t.y0, y); } else towers.push({ x0: x, x1: x, y0: y }); }
+  const mass = skyline.querySelector('#citymass');
+  for (const t of towers) { const r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', (t.x0 - 2.2).toFixed(1)); r.setAttribute('y', (t.y0 - 3.5).toFixed(1)); r.setAttribute('width', (t.x1 - t.x0 + 5.4).toFixed(1)); r.setAttribute('height', (920 - t.y0).toFixed(1));
+    mass.appendChild(r); } }
 for (const [x, y] of CITY_WINDOWS) {
   const r = document.createElementNS(NS, 'rect');
   r.setAttribute('x', x - .3); r.setAttribute('y', y - .3); r.setAttribute('width', 2.1); r.setAttribute('height', 2.5);
@@ -1848,6 +1862,9 @@ function paint() {
   dayLamp();
   lightPrints(L.night);
   lineTone(L.night, roomOn);
+  { const sf = document.getElementById('sunfall'), lean = Math.max(-1, Math.min(1, (h - 12) / 4));   // the sun's patch leans right in the morning, left in the afternoon
+    sf.setAttribute('opacity', ((1 - L.night) * (1 - overcast * .7)).toFixed(2)); sf.setAttribute('transform', `translate(0 1226) skewX(${(-lean * 14).toFixed(1)}) translate(0 -1226)`);
+    sf.style.setProperty('--sun', (L.dusk > .3 || L.dawn > .3) ? '#ffc56e' : '#ffe27a'); }
   const tint = document.getElementById('tint');
   tint.style.background = L.dusk > L.dawn ? 'linear-gradient(100deg, rgba(255,170,70,.9), rgba(255,120,60,.55))' : 'linear-gradient(100deg, rgba(255,190,200,.85), rgba(255,220,170,.5))';
   tint.style.opacity = Math.max(L.dawn, L.dusk) * .6;
