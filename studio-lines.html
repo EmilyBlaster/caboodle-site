@@ -1098,7 +1098,12 @@ function leanTransform(el) {
   const sheetH = Math.min(innerHeight * .4, Math.max(200, sheet.offsetHeight || 240));
   const room = { w: innerWidth, h: innerHeight - sheetH };                 // the space above the case sheet
   const w = el.offsetWidth, h = el.offsetHeight + (el.querySelector('.clipper') ? 58 : 18);
-  const s = Math.min(room.w * (innerWidth < 700 ? .9 : .72) / w, room.h * .8 / h);   // on a phone the print can run nearly edge to edge
+  let s = Math.min(room.w * (innerWidth < 700 ? .9 : .72) / w, room.h * .8 / h);   // on a phone the print can run nearly edge to edge
+  // no closer than the print's own picture can hold on this screen (and 2x at most, past that the cork and stars go soft);
+  // at least 1.4x so a close-up still reads as one
+  const im = el.querySelector('.ph img[data-w]'), full = im && PRINT_W[(im.getAttribute('src') || '').split('/').pop().replace(/-(480|960)\.webp$|\.webp$/, '')];
+  const sharp = full ? Math.max(1.4, Math.min(2, full * 1.1 / ((+im.dataset.w || w) * (devicePixelRatio || 1)))) : 2;
+  if (s > sharp) { s = sharp; }
   const cx = el.offsetLeft + w / 2, cy = el.offsetTop + el.offsetHeight / 2 - (h - el.offsetHeight) / 2;
   return `translate(${room.w / 2 - cx * s}px, ${room.h / 2 + 10 - cy * s}px) scale(${s})`;
 }
