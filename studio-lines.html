@@ -605,7 +605,7 @@ html.look-c.val .riso.val { display: block; z-index: 4; transform: rotate(8deg);
     <!-- the pinboard the work hangs on -->
     <rect class="fr" x="1000" y="80" width="1590" height="740" /><rect class="cork" x="1022" y="102" width="1546" height="696" />
     <!-- look C: real cork, a photograph, the way the window is a real sky; it dims with the room after dark -->
-    <image class="corkphoto" href="assets/scenes/desk/cork.webp?v=1" x="1022" y="102" width="1546" height="696" preserveAspectRatio="none" /><rect class="corkdusk" x="1022" y="102" width="1546" height="696" />
+    <defs><pattern id="corkgrain" patternUnits="userSpaceOnUse" x="1022" y="102" width="720" height="720"><image href="assets/scenes/desk/cork-tile.webp?v=2" width="720" height="720" /></pattern></defs><rect class="corkphoto" x="1022" y="102" width="1546" height="696" fill="url(#corkgrain)" /><rect class="corkdusk" x="1022" y="102" width="1546" height="696" />
     <path class="k" d="M1000 80 H2590 V820 H1000 Z M1022 102 H2568 V798 H1022 Z" />
     <!-- pinned on the board too: a swatch card and a small sketch -->
     <g class="swatch" transform="rotate(-3 2096 724)"><rect class="p" x="1980" y="672" width="232" height="104" /><rect class="k" x="1980" y="672" width="232" height="104" />
