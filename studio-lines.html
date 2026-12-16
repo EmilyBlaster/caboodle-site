@@ -32,6 +32,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; overflow: clip; backgrou
 .outside > * { position: absolute; inset: 0; }
 .sky { transition: background 2s linear; }
 .stars { opacity: 0; transition: opacity 2s; }
+.stars .tw { animation: twinkle 4s ease-in-out infinite alternate; }   /* dims to a third and back, slowly */
+@keyframes twinkle { to { opacity: .1; } }
+html.daylight .stars .tw { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .stars .tw { animation: none; } }
 /* a hot-air balloon far off over the city: small, a little hazy, drifting on the wind */
 .balloon { inset: auto; left: 0; top: 0; width: 22px; height: auto; opacity: 0; will-change: transform; }
 .moon { inset: auto; left: 392px; top: 236px; width: 34px; height: 34px; border-radius: 50%; background: #f4f1e4;
@@ -547,16 +551,15 @@ html.look-c.val .riso.val { display: block; z-index: 4; transform: rotate(8deg);
 #val-heart::after { content: ''; position: absolute; left: 58px; top: 20px; width: 24px; height: 24px; background: url(assets/scenes/desk/canva/tack-brass.webp) center / contain no-repeat;
   filter: drop-shadow(1px 2px 1px rgba(0,0,0,.35)); }
 
-/* The Skill Set: one index card pulled up out of the card box, the course filed with the work. the box's front hides its lower half */
-.sscard { display: none; position: absolute; left: 58px; top: -52px; width: 128px; height: 150px; transform: skewY(-17deg); transform-origin: 0 100%;   /* the same plane as the cards in the box: tops rising to the right */
-  pointer-events: auto; text-decoration: none; background: #fbfaf4; border: 2.5px solid #2a272a; border-radius: 3px; transition: translate .35s cubic-bezier(.2,.8,.2,1);
-  background-image: linear-gradient(#EC008C, #EC008C), repeating-linear-gradient(transparent 0 15px, #9abdd7 15px 16.5px);
-  background-size: 100% 2px, 100% 100%; background-position: 0 34px, 0 36px; background-repeat: no-repeat, no-repeat; }   /* an index card: a red line, then blue rules */
-.sscard span { position: absolute; left: 0; right: 0; top: 9px; text-align: center; white-space: nowrap; font: 400 16px/1 'Permanent Marker', 'Marker Felt', cursive; color: #2a272a; }
-.sscard:hover, .sscard:focus-visible { translate: 0 -14px; }   /* pulled a little further out */
-.sscard:focus-visible { outline: 3px solid var(--mag); outline-offset: 3px; }
+/* The Skill Set: one card in the box's drawing stands taller than the rest (scripts/box-skillset-card.py).
+   this is its writing, laid on the card's own plane: the top edge rises 43.75 over 110.6, the sides lean 18 in 95 */
+.sscard { display: none; position: absolute; left: 62px; top: 58px; width: 119px; height: 60px; transform-origin: 0 0;
+  transform: matrix(.9294, -.3676, .1866, .9833, 0, 0); pointer-events: auto; text-decoration: none; color: var(--link); transition: color 2s; }
+.sscard span { position: absolute; left: 0; right: 0; top: 7px; text-align: center; white-space: nowrap; font: 400 15px/1 'Permanent Marker', 'Marker Felt', cursive; }
+.sscard::after { content: ''; position: absolute; left: 40px; right: 5px; top: 25px; height: 2px; background: #EC008C; }   /* the index card's red line, stopping short of the tab in front */
+.sscard:hover span, .sscard:focus-visible span { color: #EC008C; }
+.sscard:focus-visible { outline: 3px solid var(--mag); outline-offset: 2px; }
 html.look-c .sscard { display: block; }
-@media (prefers-reduced-motion: reduce) { .sscard { transition: none; } }
 </style>
 </head>
 <body>
@@ -672,7 +675,7 @@ html.look-c .sscard { display: block; }
     <div class="prop" id="prop-flower" style="left:150px;top:808px;width:124px;height:265px;--f:url(assets/scenes/desk/props/flower-fill.png);--c:url(assets/scenes/desk/props/flower-col.png);--k:url(assets/scenes/desk/props/flower-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
     <div class="prop" id="prop-spider" style="left:496px;top:944px;width:284px;height:280px;--f:url(assets/scenes/desk/props/spider-fill.png);--c:url(assets/scenes/desk/props/spider-col.png);--k:url(assets/scenes/desk/props/spider-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
     <div class="prop" id="prop-cup" style="left:1500px;top:908px;width:252px;height:310px;--f:url(assets/scenes/desk/props/cup-fill.png);--c:url(assets/scenes/desk/props/cup-col.png);--k:url(assets/scenes/desk/props/cup-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
-    <div class="prop" id="prop-box" style="transform:rotate(-6deg);left:1806px;top:1112px;width:230px;height:214px;--f:url(assets/scenes/desk/props/box-fill.png);--c:url(assets/scenes/desk/props/box-col.png);--k:url(assets/scenes/desk/props/box-ink.png)"><a class="sscard" id="sscard" href="https://community.maestrolearning.com/the-skill-set" target="_blank" rel="noopener" aria-label="the skill set: my course on claude skills for learning designers (opens in a new tab)"><span>the skill set</span></a><i class="f"></i><i class="c"></i><i class="k"></i></div>
+    <div class="prop" id="prop-box" style="transform:rotate(-6deg);left:1806px;top:1087px;width:230px;height:239px;--f:url(assets/scenes/desk/props/box2-fill.png);--c:url(assets/scenes/desk/props/box2-col.png);--k:url(assets/scenes/desk/props/box2-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i><a class="sscard" id="sscard" href="https://community.maestrolearning.com/the-skill-set" target="_blank" rel="noopener" aria-label="the skill set: my course on claude skills for learning designers (opens in a new tab)"><span>the skill set</span></a></div>
     <div class="prop" id="prop-tall" style="left:2596px;top:744px;width:340px;height:543px;--f:url(assets/scenes/desk/props/tall-fill.png);--c:url(assets/scenes/desk/props/tall-col.png);--k:url(assets/scenes/desk/props/tall-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
     <div class="prop" id="prop-cocoa" data-month="12" style="left:2112px;top:1044px;width:224px;height:279px;--f:url(assets/scenes/desk/props/cocoa-fill.png);--c:url(assets/scenes/desk/props/cocoa-col.png);--k:url(assets/scenes/desk/props/cocoa-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
     <div class="prop" id="prop-mugt" data-month="other" style="left:2104px;top:1120px;width:236px;height:201px;--f:url(assets/scenes/desk/props/mugt-fill.png);--c:url(assets/scenes/desk/props/mugt-col.png);--k:url(assets/scenes/desk/props/mugt-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
@@ -708,7 +711,7 @@ html.look-c .sscard { display: block; }
     <div class="riso" id="riso-nb" style="left:1408px;top:1234px;width:392px;transform:rotate(5deg);--k:url(assets/scenes/desk/stickers/notebook-riso-line.png?v=2)"><img src="assets/scenes/desk/stickers/notebook-riso.png?v=2" alt="" /><i></i></div>
     <!-- one magazine clipping taped to the wall above the lamp: the only photo-cutout in the room, and not a link -->
     <div class="clip" id="st-clip"><img src="assets/scenes/desk/stickers/clipping-balloon.webp?v=2" alt="" /></div>
-    <img class="sticker" id="st-stamp" src="assets/scenes/desk/stickers/stamp-cardinal.webp" alt="" style="left:996px;top:34px;width:128px;transform:rotate(-7deg)" />
+    <img class="sticker" id="st-stamp" src="assets/scenes/desk/stickers/stamp-cardinal.webp" alt="" style="left:992px;top:78px;width:128px;transform:rotate(-7deg)" />
   </div>
   <div class="twinkle" id="twinkle" aria-hidden="true"></div>
   <!-- look C: each sticker is named by a dotted oval and a leader line, and the oval is a link too -->
@@ -722,7 +725,7 @@ html.look-c .sscard { display: block; }
   </svg>
   <div class="tags" aria-hidden="true">
     <svg class="strips" viewBox="0 0 2720 1530">
-      <path d="M1024 44 l4 -6 l-3 -6 l84 -12 l3 6 l-2 6 l2 6 l-3 6 l-84 12 l2 -6 z" transform="rotate(-12 1066 36)" />
+      <path d="M1062 100 l4 -6 l-3 -6 l84 -12 l3 6 l-2 6 l2 6 l-3 6 l-84 12 l2 -6 z" transform="rotate(34 1104 92)" />   <!-- the stamp's tape, across its top-right corner, clear of the bird -->
       <path class="mounttape" d="M2570 60 l4 -6 l-3 -6 l96 6 l3 6 l-2 6 l2 6 l-3 6 l-96 -6 l2 -6 z" transform="rotate(38 2618 64)" />
       <path class="mounttape" d="M940 852 l4 -6 l-3 -6 l90 2 l3 6 l-2 6 l2 6 l-3 6 l-90 -2 l2 -6 z" transform="rotate(-38 985 852)" /></svg>
     <svg class="leaders" viewBox="0 0 2720 1530"><path d="M1740 926 C1738 1030 1722 1140 1698 1214 M1698 1214 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0
@@ -1096,6 +1099,7 @@ for (let i = 0; i < 70; i++) {
   const c = document.createElementNS(NS, 'circle');
   c.setAttribute('cx', (rnd() * 500).toFixed(1)); c.setAttribute('cy', (rnd() * 700).toFixed(1));
   c.setAttribute('r', (0.6 + rnd() * 1.3).toFixed(2)); c.setAttribute('fill', '#fff'); c.setAttribute('opacity', (0.25 + rnd() * 0.6).toFixed(2));
+  if (i % 4 === 0) { c.classList.add('tw'); c.style.animationDuration = (2.6 + rnd() * 3.4).toFixed(1) + 's'; c.style.animationDelay = (-rnd() * 6).toFixed(1) + 's'; }   // a quarter of them twinkle, each on its own slow beat
   stars.appendChild(c);
 }
 
