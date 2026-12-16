@@ -1061,7 +1061,8 @@ function fit() {
   }
   stage.style.transform = leaning ? leanTransform(leaning) : `translate(${panX}px, ${-Math.max(-HEAD, 1530 - innerHeight / scale) * scale}px) scale(${scale})`;
   hint.hidden = false;
-  hint.textContent = min > -40 || room <= innerWidth ? 'tap a print to look closer' : 'drag to look around · tap a print to look closer';
+  const act = matchMedia('(hover: hover) and (pointer: fine)').matches ? 'click' : 'tap';   // a mouse clicks, a finger taps
+  hint.textContent = min > -40 || room <= innerWidth ? `${act} a print to look closer` : `drag to look around · ${act} a print to look closer`;
 }
 /* ---------- the lean-in ----------
    tap a print: the whole room moves in until that print fills the top of the screen, then its case file
