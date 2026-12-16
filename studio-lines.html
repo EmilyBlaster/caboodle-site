@@ -703,7 +703,7 @@ html.look-c.val .riso.val { display: block; z-index: 4; transform: rotate(8deg);
       <path d="M1776 1302 L1798 1312 L1794 1442 L1452 1424 L1445 1410 L1775 1428 Z" />
     </svg>
     <div class="riso" id="riso-books" style="left:2270px;top:1080px;width:410px;--k:url(assets/scenes/desk/stickers/books-riso-line.png)"><img src="assets/scenes/desk/stickers/books-riso.png" alt="" /><i></i></div>
-    <div class="spinelabel" id="spinelabel" aria-hidden="true"><span>case nos.<br>01 to 08</span></div>
+    <div class="spinelabel" id="spinelabel" aria-hidden="true"><span>work<br>01 to 08</span></div>
     <div class="riso" id="riso-lamp" style="transform-origin:220px 812px;transform:scale(.85);left:290px;top:508px;width:670px;--k:url(assets/scenes/desk/stickers/lamp-riso-line.png)"><img src="assets/scenes/desk/stickers/lamp-riso.png" alt="" /><i></i></div>
     <div class="riso" id="riso-cup" style="left:1612px;top:1109px;width:150px;--k:url(assets/scenes/desk/stickers/cup-riso-line.png)"><img src="assets/scenes/desk/stickers/cup-riso.png" alt="" /><i></i></div>
     <!-- December only: a string of paper stars across the board, cocoa in the mug -->
@@ -738,10 +738,10 @@ html.look-c.val .riso.val { display: block; z-index: 4; transform: rotate(8deg);
       M2560 926 C2550 990 2520 1060 2500 1124 M2500 1124 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0
       M1490 1230 C1500 1258 1512 1288 1526 1318 M1526 1318 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0" /></svg>
     <a class="tag" href="approach.html" tabindex="-1" style="left:1640px;top:846px">approach</a>
-    <a class="tag" href="labs.html" tabindex="-1" style="left:880px;top:380px">the labs</a>
-    <a class="tag" href="contact.html" tabindex="-1" style="left:2010px;top:836px">say hello</a>
-    <a class="tag" href="work.html" tabindex="-1" style="left:2470px;top:848px">case files</a>
-    <a class="tag" href="about.html" tabindex="-1" style="left:1398px;top:1150px;width:176px">about me</a>
+    <a class="tag" href="labs.html" tabindex="-1" style="left:880px;top:380px">labs</a>
+    <a class="tag" href="contact.html" tabindex="-1" style="left:2010px;top:836px">contact</a>
+    <a class="tag" href="work.html" tabindex="-1" style="left:2470px;top:848px">work</a>
+    <a class="tag" href="about.html" tabindex="-1" style="left:1398px;top:1150px;width:176px">about</a>
   </div>
   <div class="ink" id="ink" aria-hidden="true">
     <p style="left:840px;top:250px;width:110px;height:104px;transform:rotate(-3deg)">the<br>thinking<br>is the job</p>
@@ -914,14 +914,14 @@ const LOOKC = (new URLSearchParams(location.search).get('look') || '').toLowerCa
 }
 if (new URLSearchParams(location.search).get('season') === 'december' || (!new URLSearchParams(location.search).get('season') && new Date().getMonth() === 11)) document.documentElement.classList.add('dec');
 const DOORS = LOOKC ? [
-  { href: 'work.html',     box: [2296, 1110, 330, 205, 0], k: 'the case files', h: 'every project, start to finish.' },
-  { href: 'labs.html',     box: [680, 655, 196, 230, 0],     k: 'the labs',       h: 'ideas i build before anyone asks for them.' },
+  { href: 'work.html',     box: [2296, 1110, 330, 205, 0], k: 'work', h: 'every project, start to finish.' },
+  { href: 'labs.html',     box: [680, 655, 196, 230, 0],     k: 'labs',       h: 'ideas i build before anyone asks for them.' },
   { href: 'approach.html', box: [1612, 1109, 150, 178, 0],    k: 'approach',       h: 'how i design for behavior change.' },
   { href: 'about.html',    box: [1440, 1258, 300, 150, 5],  k: 'about',          h: "who's behind the desk." },
   { href: 'contact.html',  box: [2120, 1180, 190, 170, 0],   k: 'contact',        h: 'pour a coffee and say hello.' },
 ] : [
-  { href: 'work.html',     box: DOORS_WORK_BOX ? [1846, 1050, 230, 214, 0] : [2330, 1108, 300, 190, 0],    k: 'the case files',          h: 'every project, start to finish.' },
-  { href: 'labs.html',     box: [1356, 924, 111, 93, -2],   k: 'the labs',                h: 'ideas i build before anyone asks for them.' },
+  { href: 'work.html',     box: DOORS_WORK_BOX ? [1846, 1050, 230, 214, 0] : [2330, 1108, 300, 190, 0],    k: 'work',          h: 'every project, start to finish.' },
+  { href: 'labs.html',     box: [1356, 924, 111, 93, -2],   k: 'labs',                h: 'ideas i build before anyone asks for them.' },
   { href: 'approach.html', box: [840, 250, 110, 104, -3],     k: 'approach',                h: 'how i design for behavior change.' },
   { href: 'about.html',    box: [2112, 934, 105, 99, 1.5],     k: 'about',                   h: "who's behind the desk." },
   { href: 'contact.html',  box: [2104, 1044, 236, 279, 0],    k: 'contact',                 h: 'pour a coffee and say hello.' },
