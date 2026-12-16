@@ -63,10 +63,14 @@ html.daylight .stars .tw { animation-play-state: paused; }
 @keyframes sway  { from { transform: rotate(-1.6deg); } to { transform: rotate(1.9deg); } }
 /* slow clouds drift across the daytime sky, behind the city */
 .clouds { opacity: 0; transition: opacity 3s, filter 3s; filter: blur(1.4px); }
-.clouds img { position: absolute; left: 0; width: 1100px; height: 440px; will-change: transform; animation: drift linear infinite; }
-.clouds .ca { top: 10px; animation-duration: 260s; animation-delay: -150s; }
-.clouds .cb { top: 250px; width: 880px; height: 352px; opacity: .85; animation-duration: 380s; animation-delay: -60s; }
-@keyframes drift { from { transform: translateX(520px); } to { transform: translateX(-1120px); } }
+.clouds img { position: absolute; left: 0; height: auto; will-change: transform; animation: drift linear infinite; }
+/* each cloud on its own: its own height, size and speed, so they pass at different paces and never move as one */
+.clouds .c1 { top: 300px; width: 362px; --w: 362px; opacity: .85; animation-duration: 430s; animation-delay: -60s; }
+.clouds .c2 { top: 26px; width: 431px; --w: 431px; animation-duration: 290s; animation-delay: -200s; }
+.clouds .c3 { top: 190px; width: 291px; --w: 291px; opacity: .92; animation-duration: 235s; animation-delay: -95s; }
+.clouds .c4 { top: 96px; width: 277px; --w: 277px; animation-duration: 350s; animation-delay: -300s; }
+.clouds .c5 { top: 430px; width: 114px; --w: 114px; opacity: .8; animation-duration: 190s; animation-delay: -30s; }
+@keyframes drift { from { transform: translateX(520px); } to { transform: translateX(calc(-1 * var(--w, 1100px) - 20px)); } }
 /* a grey sky rolls in when it rains or snows */
 /* a snow sky is flat and pale, not blue: the sky drains of colour, the sun-lit clouds go, and a pale haze softens the city */
 .outside .sky, .outside .clouds { transition: filter 8s, opacity 8s; }
@@ -91,7 +95,7 @@ html.daylight .stars .tw { animation-play-state: paused; }
 .moth .wing { transform-box: fill-box; animation: moth 70ms linear infinite alternate; }
 .moth .wl { transform-origin: 100% 50%; } .moth .wr { transform-origin: 0% 50%; }
 @keyframes moth { from { transform: scaleX(1); } to { transform: scaleX(.3); } }
-@media (prefers-reduced-motion: reduce) { .clouds img { animation: none; transform: translateX(-200px); } }
+@media (prefers-reduced-motion: reduce) { .clouds img { animation: none; } .clouds .c1 { transform: translateX(180px); } .clouds .c2 { transform: translateX(-60px); } .clouds .c3 { transform: translateX(260px); } .clouds .c4 { transform: translateX(40px); } .clouds .c5 { transform: translateX(300px); } }
 /* little visitors at the window: a bird on the ledge, birds or a plane crossing the sky */
 .visit { pointer-events: none; overflow: visible; }
 .visit .sil { fill: var(--sil, #3b3329); }
@@ -612,7 +616,7 @@ html.look-c .sscard { display: block; }
   <div class="outside" aria-hidden="true">
     <div class="sky" id="sky"></div>
     <svg class="stars" id="stars" viewBox="0 0 500 1130" preserveAspectRatio="none"></svg>
-    <div class="clouds" id="clouds"><img class="ca" src="assets/scenes/clouds-a2.webp?v=1" alt=""><img class="cb" src="assets/scenes/clouds-b2.webp?v=1" alt="">   <!-- clouds restacked at different heights (scripts/restack-clouds.py) --></div>
+    <div class="clouds" id="clouds"><img class="c1" src="assets/scenes/clouds-1.webp?v=1" alt=""><img class="c2" src="assets/scenes/clouds-2.webp?v=1" alt=""><img class="c3" src="assets/scenes/clouds-3.webp?v=1" alt=""><img class="c4" src="assets/scenes/clouds-4.webp?v=1" alt=""><img class="c5" src="assets/scenes/clouds-5.webp?v=1" alt="">   <!-- single clouds, each drifting on its own (scripts/restack-clouds.py) --></div>
     <div class="moon" id="moon"></div>
     <canvas class="fw" id="fw" width="500" height="1130"></canvas>
     <img class="view" id="view" src="assets/scenes/outside-day.webp?v=2" alt="">

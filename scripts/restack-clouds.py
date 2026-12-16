@@ -26,3 +26,7 @@ big = lambda L: sorted(L, key=lambda p: -p.width * p.height)
 A, B = big(A), big(B)
 lay([(A[0], (60, 30, 1.0)), (A[1], (640, 210, .78)), (B[-1].transpose(Image.FLIP_LEFT_RIGHT), (420, 300, .9))], 'assets/scenes/clouds-a2.webp')
 lay([(B[0], (20, 230, .85)), (B[1], (600, 20, 1.1)), (B[2], (380, 120, .7))], 'assets/scenes/clouds-b2.webp')
+
+# and each cloud on its own (clouds-1..5.webp), so every one can drift at its own height and speed
+for i, im in enumerate(sorted(A + B, key=lambda p: -p.width), 1):
+    im.save(f'assets/scenes/clouds-{i}.webp', 'WEBP', quality=82, method=6); print(f'clouds-{i}', im.size)
