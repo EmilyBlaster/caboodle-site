@@ -8397,3 +8397,45 @@ h1, h2, h3,
   .dossier--link:hover, .dossier--link:focus-visible, .lab:hover, .lab:focus-visible, .resource:hover, .resource:focus-within,
   .demolink:hover, .demolink:focus-visible, .post:hover, .post:focus-visible, .guide-btn:hover, .guide-btn:focus-visible { transform: none; }
 }
+
+/* ==========================================================================
+   PAPER HEADER (Dec 2026): the homepage room's header carried onto the
+   sub-pages. Her name on a torn paper card with the role strip tucked under
+   it, the menu on a strip of paper tape. Same paper pictures as the room.
+   Opt in with class="nav nav--paper".
+   ========================================================================== */
+.nav--paper,
+.nav--paper.is-scrolled { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: transparent; pointer-events: none; }
+.nav--paper > * { pointer-events: auto; }   /* the bar itself lets clicks through to the page */
+.nav--paper .nav__mark { isolation: isolate; padding: 10px 18px 9px; transform: rotate(-1.8deg); }
+/* the shadows sit on the paper, never on a box holding words: Chrome can leave filtered text blank when the font arrives late */
+.nav--paper .nav__mark::before { content: ''; position: absolute; inset: -5px -8px; z-index: -1; background: url(assets/scenes/desk/stickers/paper-name.webp?v=2) center / 100% 100% no-repeat; filter: drop-shadow(0 3px 4px rgba(0,0,0,.28)); }
+.nav--paper .cd-name,
+body:has(.labero) .nav--paper:not(.is-scrolled):not(.is-open) .cd-name { font-size: 21px; color: var(--ink); }
+/* who she is, on a thin strip of paper tucked under the name card */
+.nav__role { position: absolute; left: 14px; top: calc(100% + 1px); z-index: -2; white-space: nowrap; padding: 5px 10px 4px; transform: rotate(2.6deg); transform-origin: 0 0;
+  font: 500 12px/1 var(--body); letter-spacing: .01em; color: #3b3b3b; }
+.nav__role::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #f4f1e7; box-shadow: 0 2px 3px rgba(0,0,0,.22);
+  clip-path: polygon(0 18%, 3% 0, 97% 6%, 100% 0, 99% 82%, 100% 100%, 4% 94%, 1% 100%); }
+/* the menu words hop a little when pointed at, like the paper things on the desk */
+@keyframes paperhop { 30% { translate: 0 -3px; scale: 1.06 .94; } 60% { translate: 0 0; scale: .97 1.03; } }
+@media (min-width: 761px) {
+  .nav--paper .nav__links { position: relative; isolation: isolate; gap: 2px; padding: 7px 10px 6px; transform: rotate(1.2deg); font-size: 15px; }
+  .nav--paper .nav__links::before { content: ''; position: absolute; inset: -6px -10px; z-index: -1; background: url(assets/scenes/desk/stickers/paper-menu.webp?v=2) center / 100% 100% no-repeat; filter: drop-shadow(0 3px 4px rgba(0,0,0,.28)); }
+  .nav--paper .nav__links a,
+  body:has(.labero) .nav--paper:not(.is-scrolled):not(.is-open) .nav__links a:not(.nav__cta) { display: inline-block; padding: 5px 9px; color: var(--ink); text-underline-offset: 4px; }
+  .nav--paper .nav__links a::after { display: none; }
+  .nav--paper .nav__links a:hover { text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; animation: paperhop .45s cubic-bezier(.25,1,.5,1); }
+  .nav--paper .nav__links a:focus-visible { outline: 2px solid var(--magenta); outline-offset: 1px; }
+  .nav--paper .nav__links .nav__cta,
+  .nav--paper .nav__links .nav__cta:hover { background: none; padding: 5px 9px; border-radius: 0; color: #C4007A; line-height: inherit; }   /* contact: room magenta, 5.3:1 on the paper */
+}
+@media (max-width: 760px) {
+  .nav--paper .nav__toggle { isolation: isolate; }
+  .nav--paper .nav__toggle::before { content: ''; position: absolute; inset: 2px -2px; z-index: -1; background: url(assets/scenes/desk/stickers/paper-name.webp?v=2) center / 100% 100% no-repeat; transform: rotate(2deg); filter: drop-shadow(0 3px 4px rgba(0,0,0,.28)); }
+  body:has(.labero) .nav--paper:not(.is-scrolled):not(.is-open) .nav__toggle span,
+  body:has(.labero) .nav--paper:not(.is-scrolled):not(.is-open) .nav__toggle span::before,
+  body:has(.labero) .nav--paper:not(.is-scrolled):not(.is-open) .nav__toggle span::after { background: var(--ink); }
+  .nav--paper.is-open .nav__role { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .nav--paper .nav__links a:hover { animation: none; } }

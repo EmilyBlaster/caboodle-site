@@ -273,7 +273,9 @@ body.phone-up .stage, body.phone-up .bar, body.phone-up .clock { filter: blur(9p
 .bar { position: fixed; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(20px, 3vw, 40px); z-index: 20; pointer-events: none; }
 .bar > * { pointer-events: auto; }   /* the bar itself lets clicks through to the wall behind it */
 .mark { position: relative; isolation: isolate; display: inline-block; font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: -0.02em;
-  color: var(--ink); text-decoration: none; padding: 10px 18px 9px; transform: rotate(-1.8deg); filter: drop-shadow(0 3px 4px rgba(0,0,0,.28)); }
+  color: var(--ink); text-decoration: none; padding: 10px 18px 9px; transform: rotate(-1.8deg); }
+/* the shadow sits on the paper, not on the words: Chrome left text inside a filtered box blank when the font arrived after the first paint */
+.mark::before, .menu::before { filter: drop-shadow(0 3px 4px rgba(0,0,0,.28)); }
 /* a strip of paper tape with torn ends, the same tape that holds the prints up */
 .mark::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #efe6cf;
   clip-path: polygon(0 10%, 2% 0, 6% 8%, 10% 1%, 90% 3%, 95% 0, 98% 9%, 100% 2%, 99% 90%, 100% 100%, 96% 93%, 92% 100%, 8% 97%, 4% 100%, 1% 92%); }
@@ -284,7 +286,7 @@ body.phone-up .stage, body.phone-up .bar, body.phone-up .clock { filter: blur(9p
 .mark .role::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #f4f1e7; box-shadow: 0 2px 3px rgba(0,0,0,.22);
   clip-path: polygon(0 18%, 3% 0, 97% 6%, 100% 0, 99% 82%, 100% 100%, 4% 94%, 1% 100%); }
 /* the menu: the same torn paper tape as the name, for visitors who'd rather not explore the room */
-.menu { position: relative; isolation: isolate; display: flex; gap: 2px; padding: 7px 10px 6px; transform: rotate(1.2deg); filter: drop-shadow(0 3px 4px rgba(0,0,0,.28)); }
+.menu { position: relative; isolation: isolate; display: flex; gap: 2px; padding: 7px 10px 6px; transform: rotate(1.2deg); }
 .menu::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #efe6cf;
   clip-path: polygon(0 8%, 2% 0, 5% 7%, 9% 1%, 91% 2%, 95% 0, 98% 8%, 100% 3%, 99% 92%, 100% 100%, 96% 94%, 92% 100%, 8% 97%, 4% 100%, 1% 93%); }
 .menu a { font: 500 15px var(--body); color: var(--ink); text-decoration: none; padding: 5px 9px; text-underline-offset: 4px; }
@@ -855,6 +857,15 @@ const CLIP = `<svg class="clipper" viewBox="0 0 84 80" aria-hidden="true">
   <circle cx="42" cy="9" r="7" fill="#1a1a1a"/><circle cx="40" cy="7" r="2.2" fill="#777"/>
   <path d="M10 50 L74 50 L70 74 L14 74 Z" fill="#141414"/><path d="M12 52 L72 52 L71 57 L13 57 Z" fill="#3a3a3a"/></svg>`;
 
+// the prints come in room sizes (scripts/print-sizes.py): Chrome softens a cover it must shrink 3x or more,
+// so the browser picks a 480 or 960px copy to fit the screen, and the full cover when a print is looked at closely
+const PRINT_W = { 'airbnb-3': 1600, 'affirm-library': 1400, tmobile: 1400, gitlab: 1400, 'intuit-2': 953, trust20: 846, apple: 1400 };
+function printSet(img) { const n = img.split('/').pop().replace('.webp', ''), full = PRINT_W[n];
+  if (!full) return { src: img, set: '' };
+  const copies = [480, 960].filter(w => w < full).map(w => [`assets/scenes/desk/prints/${n}-${w}.webp`, w]);
+  return { src: copies[copies.length - 1][0], set: [...copies.map(([u, w]) => `${u} ${w}w`), `${img} ${full}w`].join(', ') }; }
+function sizePrints(s) { document.querySelectorAll('.ph img[data-w]').forEach(i => { if (!i.closest('.focus')) i.sizes = Math.round(i.dataset.w * s) + 'px'; }); }
+
 function warp(el, w, h, q) {
   // lay a w x h element onto four corners. a flat (affine) fit, not a perspective one:
   // the phone barely tapers, and Safari can draw a perspective matrix in the wrong place
@@ -883,7 +894,8 @@ const prints = ITEMS.map(it => {
   // the client's name, written in marker: on the white strip of a polaroid, on a scrap of masking tape for everything else
   const who = c.k.split(' · ')[0];
   const label = it.hold === 'polaroid' ? `<i class="namepola" aria-hidden="true">${who}</i>` : `<i class="namelabel" aria-hidden="true" style="left:${it.lx ?? 6}%;--lr:${it.lr ?? -2}deg">${who}</i>`;
-  el.innerHTML = `<div class="ph"><img src="${c.img}" alt=""><i class="shade"></i><i class="glow"></i></div>${holder}${label}`;
+  const ps = printSet(c.img);
+  el.innerHTML = `<div class="ph"><img src="${ps.src}" srcset="${ps.set}" sizes="${Math.round(it.w * .6)}px" data-w="${it.w}" alt=""><i class="shade"></i><i class="glow"></i></div>${holder}${label}`;
   el.addEventListener('pointerenter', () => show(c)); el.addEventListener('pointerleave', () => show(null));
   el.addEventListener('focus', () => show(c)); el.addEventListener('blur', () => show(null));
   stage.appendChild(el);
@@ -1072,6 +1084,7 @@ function fit() {
     panX = Math.min(0, Math.max(min, panX));
   }
   stage.style.transform = leaning ? leanTransform(leaning) : `translate(${panX}px, ${-Math.max(-HEAD, 1530 - innerHeight / scale) * scale}px) scale(${scale})`;
+  sizePrints(scale);
   hint.hidden = false;
   const act = matchMedia('(hover: hover) and (pointer: fine)').matches ? 'click' : 'tap';   // a mouse clicks, a finger taps
   hint.textContent = min > -40 || room <= innerWidth ? `${act} a print to look closer` : `drag to look around · ${act} a print to look closer`;
@@ -1099,7 +1112,7 @@ function leanIn(p, byKey) {
   if (c.ext) { go.target = '_blank'; go.rel = 'noopener'; } else { go.removeAttribute('target'); go.removeAttribute('rel'); }
   sheet.hidden = false;
   hint.classList.add('gone');
-  leaning = p.el; p.el.classList.add('focus'); document.body.classList.add('leaning'); show(null);
+  leaning = p.el; p.el.classList.add('focus'); { const im = p.el.querySelector('.ph img[data-w]'); if (im) im.sizes = Math.round(Math.min(innerWidth * .9, 1400)) + 'px'; } document.body.classList.add('leaning'); show(null);
   stage.classList.add('moving'); fit();
   leanTimer = setTimeout(() => { sheet.classList.add('open'); document.getElementById(byKey ? 'case-go' : 'case').focus({ preventScroll: true }); }, reduce ? 0 : 1500);
 }
@@ -1997,12 +2010,13 @@ if (ONLY) {
   const shown = e => { for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.display === 'none' || cs.visibility === 'hidden') return false; } return true; };
   const ready = src => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = src; });
   const gather = () => { const st = document.getElementById('stage'), urls = new Set();
-    for (const e of st.querySelectorAll('img[src], image')) if (shown(e)) urls.add(e.getAttribute('src') || e.getAttribute('href'));
+    for (const e of st.querySelectorAll('img[src]:not([srcset]), image')) if (shown(e)) urls.add(e.getAttribute('src') || e.getAttribute('href'));
     for (const e of st.querySelectorAll('[style*="url("]')) if (shown(e)) for (const m of e.getAttribute('style').matchAll(/--[fk]\s*:\s*url\(([^)]+)\)/g)) urls.add(m[1]);
     urls.delete(null); urls.delete(''); return [...urls]; };
   const woods = new Promise(r => { const t = setInterval(() => { if (treesSet) { clearInterval(t); r(); } }, 30); setTimeout(() => { clearInterval(t); r(); }, 700); });
   // everything on screen starts loading now; the woods join as soon as the weather has picked them
-  Promise.all([...gather().map(ready), woods.then(() => Promise.all([...document.querySelectorAll('#trees img[src]')].map(i => ready(i.getAttribute('src')))))]).then(wake); }
+  const prints = [...document.querySelectorAll('#stage img[srcset]')].map(i => i.complete ? 0 : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }));   /* the prints load whichever size the screen picked */
+  Promise.all([...prints, ...gather().map(ready), woods.then(() => Promise.all([...document.querySelectorAll('#trees img[src]')].map(i => ready(i.getAttribute('src')))))]).then(wake); }
 </script>
 </body>
 </html>
