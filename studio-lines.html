@@ -22,7 +22,7 @@
 :root { --paper: #fbfcf9; --ink: #282828; --mid: #686868; --lime: #96E650; --blue: #03599B; --mag: #EC008C;
   --display: 'Bauhaus Bool', 'Futura', 'Century Gothic', sans-serif; --body: 'DM Sans', system-ui, sans-serif; --ease: cubic-bezier(.2,.9,.1,1); }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: #111; font-family: var(--body); }
+html, body { margin: 0; height: 100%; overflow: hidden; overflow: clip; background: #111; font-family: var(--body); }   /* clip, not just hidden: the room pans by transform, never by scrolling, so the browser keeps no surface for the overflow */
 
 /* the photo is a 2720 x 1530 stage, scaled to cover the window */
 .stage { position: absolute; left: 0; top: 0; width: 2720px; height: 1530px; transform-origin: 0 0; z-index: 0; isolation: isolate; }
@@ -342,6 +342,12 @@ html[class*="only-"] body { background: transparent; }
 .stage { --lpaper: #fbfcf9; --link: #282828; --lwood: #ece4d6; --lframe: #e9e6df; --lrev: #e4e1da; --lcork: #f1ebdf; --lblue: #9abdd7; --lpink2: #f799d1; --lime2: #b6ee85; --lterra: #e7a98c; --lleaf: #b9d99a; --lpink: #f8cfe6; --lyel: #f8eaa6; --lmug: #d5f5b9; --lon: 0; }
 html, body { background: var(--lpaper-page, #fbfcf9); transition: background 2s; }
 .lines { position: absolute; inset: 0; width: 2720px; height: 1530px; overflow: visible; pointer-events: none; }
+/* phones and anything narrower than the room never see past its edges, so nothing is drawn there: the overscan for wide screens
+   (grain, the evening shade, the long desk lines) was building layers twice the room's size, too much memory for a phone */
+@media (max-aspect-ratio: 16/9) {
+  .lines { overflow: hidden; }
+  html .lampfall { left: 0; top: 0; width: 2720px; height: 1530px; background: radial-gradient(2400px 1400px at 870px 1250px, rgba(255,255,255,0) 45%, rgba(16,20,32,.3) 100%); }
+}
 .lines .k { fill: none; stroke: var(--link); stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; transition: stroke 2s; }
 .lines .k.t { stroke-width: 3; }
 .lines .p { fill: var(--lpaper); transition: fill 2s; } .lines .w { fill: var(--lwood); transition: fill 2s; } .lines .fr { fill: var(--lframe); transition: fill 2s; }
@@ -460,6 +466,9 @@ html.look-c .spinelabel { display: grid; place-items: center; }
 .lampcone { display: none; position: absolute; left: 0; top: 0; width: 2720px; height: 1530px; overflow: visible; pointer-events: none;
   mix-blend-mode: screen; opacity: var(--lnight, 0); transition: opacity 2s; }
 html.look-c .lampfall, html.look-c .lampcone { display: block; }
+html.look-c.daylight .lampfall, html.look-c.daylight .lampcone { display: none; }
+/* phones: the paper grain and the evening edge-shade are too fine to see at this size but each costs a full-room layer, so they go */
+@media (max-width: 760px) { html.look-c .grainp, html.look-c .lampfall { display: none; } }
 html.look-c .lines .warm, html.look-c .lines .lampdraw, html.look-c .lines .grain, html.look-c #prop-cup { display: none; }   /* the old wall glow: the beam replaces it */
 
 .clip { display: none; position: absolute; left: 646px; top: 190px; width: 214px; transform: rotate(-4deg); pointer-events: none;
@@ -538,24 +547,16 @@ html.look-c.val .riso.val { display: block; z-index: 4; transform: rotate(8deg);
 #val-heart::after { content: ''; position: absolute; left: 58px; top: 20px; width: 24px; height: 24px; background: url(assets/scenes/desk/canva/tack-brass.webp) center / contain no-repeat;
   filter: drop-shadow(1px 2px 1px rgba(0,0,0,.35)); }
 
-/* The Skill Set sticky note, stuck to the corner of the laptop screen */
-.ssnote { pointer-events: auto; position: absolute; left: 1222px; top: 872px; width: 136px; height: 124px; z-index: 6; transform: rotate(7deg); transform-origin: 0 0; scale: min(var(--u, 1), 2);   /* real-size text, but never so big on a small screen that it covers the about me tag */
-  background: radial-gradient(circle, rgba(120, 200, 60, .55) 38%, transparent 42%) 0 0 / 3px 3px, #c9f09c;
-  box-shadow: 0 6px 6px -5px rgba(40,40,30,.35), inset 0 -9px 10px -9px rgba(60,80,30,.35);
-  font-family: var(--body); color: #282828; }   /* not dimmed at night, like the riso prints, so the text keeps its contrast */
-.ssnote[hidden] { display: none; }
-.ssnote::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 16px; background: rgba(255,255,255,.18); }   /* the glue strip */
-.ssnote a { display: block; height: 100%; padding: 20px 10px 8px; text-decoration: none; color: inherit; }
-.ssnote .q { display: block; font: italic 500 14px/1.2 var(--body); }
-.ssnote .go { display: inline-block; margin-top: 7px; font: 600 14px var(--body); color: #B8006D; border-bottom: 1.5px solid #B8006D; }   /* 5:1 on the lime */
-.ssnote a:hover .go, .ssnote a:focus-visible .go { color: #03599B; border-color: #03599B; }
-.ssnote button { position: absolute; right: 0; top: 0; width: 24px; height: 24px; border: 0; background: none; font: 400 17px/1 var(--body); color: #4a5a3a; cursor: pointer; opacity: .6; }
-.ssnote button:hover, .ssnote button:focus-visible { opacity: 1; }
-.ssnote.in { animation: ssSlap .55s cubic-bezier(.2,.9,.1,1) both; }
-@keyframes ssSlap { 0% { opacity: 0; transform: translate(40px, -60px) rotate(-14deg) scale(1.25); } 70% { opacity: 1; transform: rotate(9deg) scale(.98); } 100% { transform: rotate(7deg); } }
-.ssnote.out { animation: ssPeel .5s ease-in both; }
-@keyframes ssPeel { to { opacity: 0; transform: translate(30px, 40px) rotate(24deg) scale(.9); } }
-@media (prefers-reduced-motion: reduce) { .ssnote.in, .ssnote.out { animation: none; } }
+/* The Skill Set: one index card pulled up out of the card box, the course filed with the work. the box's front hides its lower half */
+.sscard { display: none; position: absolute; left: 58px; top: -52px; width: 128px; height: 150px; transform: skewY(-17deg); transform-origin: 0 100%;   /* the same plane as the cards in the box: tops rising to the right */
+  pointer-events: auto; text-decoration: none; background: #fbfaf4; border: 2.5px solid #2a272a; border-radius: 3px; transition: translate .35s cubic-bezier(.2,.8,.2,1);
+  background-image: linear-gradient(#EC008C, #EC008C), repeating-linear-gradient(transparent 0 15px, #9abdd7 15px 16.5px);
+  background-size: 100% 2px, 100% 100%; background-position: 0 34px, 0 36px; background-repeat: no-repeat, no-repeat; }   /* an index card: a red line, then blue rules */
+.sscard span { position: absolute; left: 0; right: 0; top: 9px; text-align: center; white-space: nowrap; font: 400 16px/1 'Permanent Marker', 'Marker Felt', cursive; color: #2a272a; }
+.sscard:hover, .sscard:focus-visible { translate: 0 -14px; }   /* pulled a little further out */
+.sscard:focus-visible { outline: 3px solid var(--mag); outline-offset: 3px; }
+html.look-c .sscard { display: block; }
+@media (prefers-reduced-motion: reduce) { .sscard { transition: none; } }
 </style>
 </head>
 <body>
@@ -660,7 +661,7 @@ html.look-c.val .riso.val { display: block; z-index: 4; transform: rotate(8deg);
     <g transform="rotate(1.5 2164.5 983.5)"><rect class="yl" x="2112" y="934" width="105" height="99" /><rect class="k" x="2112" y="934" width="105" height="99" /><rect class="p" x="2150.5" y="926" width="28" height="15" /><rect class="k t" x="2150.5" y="926" width="28" height="15" /></g>
     </g>
     <filter id="papergrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" /><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .26  0 0 0 0 .2  0 0 0 .55 0" /></filter>
-    <rect class="grainp" x="-1400" y="-400" width="5800" height="1940" filter="url(#papergrain)" />
+    <rect class="grainp" id="grainp" x="-1400" y="-400" width="5800" height="1940" filter="url(#papergrain)" />
   </svg>
   <!-- line-art props from the Canva set (Desk line art, pages 3 to 6), coloured by hand region by region -->
   <div class="lampfall" aria-hidden="true"></div>
@@ -671,7 +672,7 @@ html.look-c.val .riso.val { display: block; z-index: 4; transform: rotate(8deg);
     <div class="prop" id="prop-flower" style="left:150px;top:808px;width:124px;height:265px;--f:url(assets/scenes/desk/props/flower-fill.png);--c:url(assets/scenes/desk/props/flower-col.png);--k:url(assets/scenes/desk/props/flower-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
     <div class="prop" id="prop-spider" style="left:496px;top:944px;width:284px;height:280px;--f:url(assets/scenes/desk/props/spider-fill.png);--c:url(assets/scenes/desk/props/spider-col.png);--k:url(assets/scenes/desk/props/spider-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
     <div class="prop" id="prop-cup" style="left:1500px;top:908px;width:252px;height:310px;--f:url(assets/scenes/desk/props/cup-fill.png);--c:url(assets/scenes/desk/props/cup-col.png);--k:url(assets/scenes/desk/props/cup-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
-    <div class="prop" id="prop-box" style="transform:rotate(-6deg);left:1806px;top:1112px;width:230px;height:214px;--f:url(assets/scenes/desk/props/box-fill.png);--c:url(assets/scenes/desk/props/box-col.png);--k:url(assets/scenes/desk/props/box-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
+    <div class="prop" id="prop-box" style="transform:rotate(-6deg);left:1806px;top:1112px;width:230px;height:214px;--f:url(assets/scenes/desk/props/box-fill.png);--c:url(assets/scenes/desk/props/box-col.png);--k:url(assets/scenes/desk/props/box-ink.png)"><a class="sscard" id="sscard" href="https://community.maestrolearning.com/the-skill-set" target="_blank" rel="noopener" aria-label="the skill set: my course on claude skills for learning designers (opens in a new tab)"><span>the skill set</span></a><i class="f"></i><i class="c"></i><i class="k"></i></div>
     <div class="prop" id="prop-tall" style="left:2596px;top:744px;width:340px;height:543px;--f:url(assets/scenes/desk/props/tall-fill.png);--c:url(assets/scenes/desk/props/tall-col.png);--k:url(assets/scenes/desk/props/tall-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
     <div class="prop" id="prop-cocoa" data-month="12" style="left:2112px;top:1044px;width:224px;height:279px;--f:url(assets/scenes/desk/props/cocoa-fill.png);--c:url(assets/scenes/desk/props/cocoa-col.png);--k:url(assets/scenes/desk/props/cocoa-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
     <div class="prop" id="prop-mugt" data-month="other" style="left:2104px;top:1120px;width:236px;height:201px;--f:url(assets/scenes/desk/props/mugt-fill.png);--c:url(assets/scenes/desk/props/mugt-col.png);--k:url(assets/scenes/desk/props/mugt-ink.png)"><i class="f"></i><i class="c"></i><i class="k"></i></div>
@@ -685,14 +686,6 @@ html.look-c.val .riso.val { display: block; z-index: 4; transform: rotate(8deg);
     <div class="nycal" aria-hidden="true"><b>january</b><strong>1</strong><span class="nyyear"></span></div>
     <!-- Valentine's week only: one paper heart pinned to the board -->
     <div class="riso val" id="val-heart" style="left:2000px;top:300px;width:140px;--k:url(assets/scenes/desk/stickers/val-heart-line.png)"><img src="assets/scenes/desk/stickers/val-heart.png" alt="" /><i></i></div>
-    <!-- The Skill Set: a sticky note that slaps onto the laptop a few seconds in. Peel it off and it stays off. -->
-    <div class="ssnote" id="ssnote" hidden>
-      <a href="https://community.maestrolearning.com/the-skill-set" target="_blank" rel="noopener">
-        <span class="q">only scratching the surface with&nbsp;AI?</span>
-        <span class="go">the skill set <span aria-hidden="true">&rarr;</span></span>
-      </a>
-      <button type="button" aria-label="Peel off the course note">&times;</button>
-    </div>
     <div class="pola" aria-hidden="true"><img src="assets/scenes/desk/photos/dogs-polaroid.webp?v=1" alt="" /></div>
     <!-- printed shadows for the line-drawn desk things, in the same blue halftone as the riso pieces' own: light from the window and lamp on the left, so every shadow falls right -->
     <svg class="casts" viewBox="0 0 2720 1530" aria-hidden="true">
@@ -927,7 +920,11 @@ const DOORS = LOOKC ? [
   { href: 'contact.html',  box: [2104, 1044, 236, 279, 0],    k: 'contact',                 h: 'pour a coffee and say hello.' },
 ];
 const placeMenu = () => { const m = { bottom: Math.max(document.querySelector('.mark').getBoundingClientRect().bottom, document.querySelector('.mark .role').getBoundingClientRect().bottom) };   /* below the name card and its role strip */ document.documentElement.style.setProperty('--menu-top', Math.round(m.bottom + 8) + 'px'); };
-placeMenu(); addEventListener('resize', placeMenu); document.fonts && document.fonts.ready.then(placeMenu);
+placeMenu(); addEventListener('resize', placeMenu);
+// the paper grain only covers what the screen can show: the room itself, unless the screen is wider than the room
+const fitGrain = () => { const g = document.getElementById('grainp'); if (!g) return; const wide = innerWidth / innerHeight > 16 / 9;
+  [['x', wide ? -1400 : 0], ['y', wide ? -400 : 0], ['width', wide ? 5800 : 2720], ['height', wide ? 1940 : 1530]].forEach(([k, v]) => g.setAttribute(k, v)); };
+fitGrain(); addEventListener('resize', fitGrain); document.fonts && document.fonts.ready.then(placeMenu);
 DOORS.forEach(d => {
   const [x, y, w, h, r] = d.box, el = document.createElement('a');
   el.className = 'door'; el.href = d.href; el.setAttribute('aria-label', d.k + ': ' + d.h);
@@ -1778,6 +1775,7 @@ function lineTone(night, on) {
   st.setProperty('--lmug', two('#d5f5b9', '#cbe6a6', '#6c8756', '#5f7a4a'));
   st.setProperty('--lon', on.toFixed(2));
   st.setProperty('--ldim', (1 - night * .42).toFixed(3)); st.setProperty('--lsat', (1 - night * .25).toFixed(3)); st.setProperty('--lnight', night.toFixed(3));
+  document.documentElement.classList.toggle('daylight', night < .01);   // night-only layers switch fully off in daylight, so phones don't hold them in memory
   if (LOOK === 'a') {   // white paper; magenta and blue notes, printed flat
     st.setProperty('--lwood', two('#f1efe9', '#efe3cf', '#34332e', '#22231f')); st.setProperty('--lcork', two('#f6f5f1', '#f2e8d6', '#2e2d28', '#1f201c'));
     st.setProperty('--lpink', '#f45fb4'); st.setProperty('--lyel', '#7fb0d8'); st.setProperty('--lmug', '#EC008C'); st.setProperty('--lblue', '#03599B'); st.setProperty('--lpink2', '#96E650');
@@ -1893,17 +1891,11 @@ if (ONLY) {
   requestAnimationFrame(frame);
 })();
 
-// The Skill Set note: arrives once the room has settled, goes when peeled off or clicked through, and stays gone
+// The Skill Set card: the same caption as the doors when it's pointed at or focused
 (() => {
-  const KEY = 'cd_skillset_note_v1', note = document.getElementById('ssnote');
-  const force = new URLSearchParams(location.search).has('card') || new URLSearchParams(parent.location.search).has('card');
-  let gone = false; try { gone = localStorage.getItem(KEY) === '1'; } catch (e) {}
-  if (gone && !force) return;
-  document.getElementById('stage').appendChild(note);   // up into the clickable layer, with the doors
-  const bye = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
-  setTimeout(() => { note.hidden = false; note.classList.add('in'); }, force ? 600 : 4500);
-  note.querySelector('a').addEventListener('click', bye);
-  note.querySelector('button').addEventListener('click', () => { bye(); note.classList.remove('in'); note.classList.add('out'); setTimeout(() => note.hidden = true, 500); });
+  const card = document.getElementById('sscard'), d = { k: 'the skill set', h: 'my course on claude skills for learning designers.' };
+  card.addEventListener('pointerenter', () => show(d)); card.addEventListener('pointerleave', () => show(null));
+  card.addEventListener('focus', () => show(d)); card.addEventListener('blur', () => show(null));
 })();
 </script>
 </body>
