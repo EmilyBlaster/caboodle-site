@@ -701,8 +701,9 @@ html.look-c .sscard { display: block; }
     <g transform="rotate(-2 1411.5 970.5)"><rect class="pk" x="1356" y="924" width="111" height="93" /><rect class="k" x="1356" y="924" width="111" height="93" /><rect class="p" x="1397.5" y="916" width="28" height="15" /><rect class="k t" x="1397.5" y="916" width="28" height="15" /></g>
     <g transform="rotate(1.5 2164.5 983.5)"><rect class="yl" x="2112" y="934" width="105" height="99" /><rect class="k" x="2112" y="934" width="105" height="99" /><rect class="p" x="2150.5" y="926" width="28" height="15" /><rect class="k t" x="2150.5" y="926" width="28" height="15" /></g>
     </g>
-    <filter id="papergrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" /><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .26  0 0 0 0 .2  0 0 0 .55 0" /></filter>
-    <rect class="grainp" id="grainp" x="-1400" y="-400" width="5800" height="1940" filter="url(#papergrain)" />
+    <!-- the paper grain: the same noise the room used to draw live (Safari spent ~1.5s on it at load), printed once as a seamless 256px tile (scripts/paper-grain-tile.mjs) -->
+    <pattern id="papergrain" patternUnits="userSpaceOnUse" width="256" height="256"><image href="assets/scenes/desk/paper-grain.webp?v=1" width="256" height="256" /></pattern>
+    <rect class="grainp" id="grainp" x="-1400" y="-400" width="5800" height="1940" fill="url(#papergrain)" />
   </svg>
   <!-- line-art props from the Canva set (Desk line art, pages 3 to 6), coloured by hand region by region -->
   <div class="lampfall" aria-hidden="true"></div>
