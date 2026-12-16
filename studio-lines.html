@@ -448,6 +448,12 @@ html.look-c .sticker.flat { filter: brightness(var(--ldim, 1)); }
 
 /* riso test: ?mug=riso swaps the photo sticker for the room's own mug, printed in two inks */
 .riso { position: absolute; display: none; }
+/* a cartoon boing when you point at a thing on the desk: squash, stretch up off the desk, settle. it uses scale and translate,
+   not transform, so each piece keeps its own tilt; the translate keeps its foot on the desk (--foot 0 for pieces already pivoting on their base) */
+@keyframes boing { 0% { scale: 1 1; translate: 0 0; } 20% { scale: 1.07 .9; translate: 0 calc(5% * var(--foot, 1)); }
+  48% { scale: .95 1.07; translate: 0 calc(-3.5% * var(--foot, 1) - 10px); } 72% { scale: 1.02 .98; translate: 0 calc(1% * var(--foot, 1)); } 100% { scale: 1 1; translate: 0 0; } }
+.boing { animation: boing .55s cubic-bezier(.25, 1, .5, 1); }
+@media (prefers-reduced-motion: reduce) { .boing { animation: none; } }
 .casts { display: none; position: absolute; inset: 0; width: 2720px; height: 1530px; pointer-events: none; mix-blend-mode: var(--castblend, multiply); }
 .casts path { fill: url(#ht-blue); }
 html.look-c .casts { display: block; }
@@ -491,6 +497,12 @@ html.look-c .clip { display: block; }
   background: radial-gradient(circle at 35% 35%, #7fb4e8, #2f7fd0 45%, #1d5a9c); box-shadow: 2px 3px 3px rgba(0,0,0,.3); }
 html.look-c .lines .swatch, html.look-c .lines .swatchpin { display: none; }
 html.look-c .pola { display: block; }
+/* when a gust comes through the window the polaroid swings on its tack, in stop-motion: held poses at 8 a second, like a photo nudged frame by frame */
+.pola { transform-origin: 61px 13px; }
+@keyframes polasway { 0% { rotate: 0deg; } 7% { rotate: 4deg; } 14% { rotate: 8deg; } 21% { rotate: 9deg; } 29% { rotate: 6deg; } 36% { rotate: 1deg; } 43% { rotate: -4deg; }
+  50% { rotate: -6deg; } 57% { rotate: -4deg; } 64% { rotate: 0deg; } 71% { rotate: 3deg; } 79% { rotate: 3deg; } 86% { rotate: 1deg; } 93% { rotate: -1deg; } 100% { rotate: 0deg; } }
+.pola.sway { animation: polasway 1.75s step-end; }
+@media (prefers-reduced-motion: reduce) { .pola.sway { animation: none; } }
 
 /* desk rearrangement, look C: laptop and phone a step to the right, the lamp's beam follows the lamp */
 html.look-c .lines .lap { transform: translate(60px, 0); }
@@ -706,7 +718,7 @@ html.look-c .sscard { display: block; }
     </svg>
     <div class="riso" id="riso-books" style="left:2270px;top:1080px;width:410px;--k:url(assets/scenes/desk/stickers/books-riso-line.png)"><img src="assets/scenes/desk/stickers/books-riso.png" alt="" /><i></i></div>
     <div class="spinelabel" id="spinelabel" aria-hidden="true"><span>work<br>01 to 08</span></div>
-    <div class="riso" id="riso-lamp" style="transform-origin:220px 812px;transform:scale(.85);left:290px;top:508px;width:670px;--k:url(assets/scenes/desk/stickers/lamp-riso-line.png)"><img src="assets/scenes/desk/stickers/lamp-riso.png" alt="" /><i></i></div>
+    <div class="riso" id="riso-lamp" style="--foot:0;transform-origin:220px 812px;transform:scale(.85);left:290px;top:508px;width:670px;--k:url(assets/scenes/desk/stickers/lamp-riso-line.png)"><img src="assets/scenes/desk/stickers/lamp-riso.png" alt="" /><i></i></div>
     <div class="riso" id="riso-cup" style="left:1612px;top:1109px;width:150px;--k:url(assets/scenes/desk/stickers/cup-riso-line.png)"><img src="assets/scenes/desk/stickers/cup-riso.png" alt="" /><i></i></div>
     <!-- December only: a string of paper stars across the board, cocoa in the mug -->
     <div class="riso dec" id="dec-garland" style="left:1000px;top:30px;width:1600px;--k:url(assets/scenes/desk/stickers/dec-garland-line.png?v=2)"><img src="assets/scenes/desk/stickers/dec-garland.png?v=3" alt="" /><i></i></div>
@@ -934,11 +946,15 @@ placeMenu(); addEventListener('resize', placeMenu);
 const fitGrain = () => { const g = document.getElementById('grainp'); if (!g) return; const wide = innerWidth / innerHeight > 16 / 9;
   [['x', wide ? -1400 : 0], ['y', wide ? -400 : 0], ['width', wide ? 5800 : 2720], ['height', wide ? 1940 : 1530]].forEach(([k, v]) => g.setAttribute(k, v)); };
 fitGrain(); addEventListener('resize', fitGrain); document.fonts && document.fonts.ready.then(placeMenu);
+// which drawn things answer each door
+const BOING = { work: ['riso-books'], labs: ['riso-lamp'], approach: ['riso-cup'], about: ['riso-nb'], contact: ['riso-mug', 'dec-cocoa'], 'the skill set': ['prop-box'] };
+function boing(k) { for (const id of BOING[k] || []) { const e = document.getElementById(id); if (!e || e.classList.contains('boing')) continue;
+  e.classList.add('boing'); e.addEventListener('animationend', () => e.classList.remove('boing'), { once: true }); } }
 DOORS.forEach(d => {
   const [x, y, w, h, r] = d.box, el = document.createElement('a');
   el.className = 'door'; el.href = d.href; el.setAttribute('aria-label', d.k + ': ' + d.h);
   Object.assign(el.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', transform: `rotate(${r}deg)` });
-  el.addEventListener('pointerenter', () => show(d)); el.addEventListener('pointerleave', () => show(null));
+  el.addEventListener('pointerenter', () => { show(d); boing(d.k); }); el.addEventListener('pointerleave', () => show(null));
   el.addEventListener('focus', () => show(d)); el.addEventListener('blur', () => show(null));
   stage.appendChild(el);
 });
@@ -1145,7 +1161,17 @@ const branch = document.getElementById('branch');
 const trees = document.getElementById('trees');
 let windT = 6, windNow = 6;   // the breeze: 6 is calm, 14 a gust. the rain and snow lean with it
 const windTo = to => { windT = to; trees.classList.toggle('gust', to > 6); };
-(function gust() { setTimeout(() => { branch.classList.add('gust'); windTo(14); setTimeout(() => { branch.classList.remove('gust'); windTo(6); gust(); }, 4000 + Math.random() * 3000); }, 9000 + Math.random() * 14000); })();
+// SAMPLE (?boil=1): line boil, the hand-drawn wobble, on the plants' ink only. three slightly different redraws, swapped 8 times a second
+if (new URLSearchParams(location.search).get('boil') === '1') {
+  const d = document.createElement('div'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+  d.innerHTML = '<svg><defs>' + [3, 17, 41].map((sd, i) => `<filter id="boil${i}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="${sd}"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>`).join('') + '</defs></svg>';
+  document.body.appendChild(d);
+  const inks = ['#prop-spider .k', '#prop-flower .k', '#prop-monstera .k'].map(q => document.querySelector(q)).filter(Boolean);
+  let f = 0; setInterval(() => { f = (f + 1) % 3; for (const k of inks) k.style.filter = `url(#boil${f})`; }, 125);
+}
+const polaEl = document.querySelector('.pola');
+if (polaEl) polaEl.addEventListener('animationend', () => polaEl.classList.remove('sway'));
+(function gust() { setTimeout(() => { branch.classList.add('gust'); windTo(14); if (polaEl && !document.hidden) setTimeout(() => polaEl.classList.add('sway'), 600); /* the breeze reaches the board a moment after the branch */ setTimeout(() => { branch.classList.remove('gust'); windTo(6); gust(); }, 4000 + Math.random() * 3000); }, 9000 + Math.random() * 14000); })();
 
 /* ---------- the phone on the desk ---------- */
 // its screen, seen lying flat (measured on the 2720 plate). picking it up tells the story of the people's professors
@@ -1915,7 +1941,7 @@ if (ONLY) {
 // The Skill Set card: the same caption as the doors when it's pointed at or focused
 (() => {
   const card = document.getElementById('sscard'), d = { k: 'the skill set', h: 'my course on claude skills for learning designers.' };
-  card.addEventListener('pointerenter', () => show(d)); card.addEventListener('pointerleave', () => show(null));
+  card.addEventListener('pointerenter', () => { show(d); boing(d.k); }); card.addEventListener('pointerleave', () => show(null));
   card.addEventListener('focus', () => show(d)); card.addEventListener('blur', () => show(null));
 })();
 </script>
