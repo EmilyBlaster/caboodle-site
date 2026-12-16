@@ -864,7 +864,18 @@ function printSet(img) { const n = img.split('/').pop().replace('.webp', ''), fu
   if (!full) return { src: img, set: '' };
   const copies = [480, 960].filter(w => w < full).map(w => [`assets/scenes/desk/prints/${n}-${w}.webp`, w]);
   return { src: copies[copies.length - 1][0], set: [...copies.map(([u, w]) => `${u} ${w}w`), `${img} ${full}w`].join(', ') }; }
-function sizePrints(s) { document.querySelectorAll('.ph img[data-w]').forEach(i => { if (!i.closest('.focus')) i.sizes = Math.round(i.dataset.w * s) + 'px'; }); }
+/* a print swaps to a bigger or smaller copy only once that copy is loaded and decoded, so it never blinks;
+   going smaller waits until the room has stopped moving */
+function setSizes(i, px) {
+  if (i.sizes === px || i._want === px) return;
+  i._want = px;
+  if (!document.documentElement.classList.contains('awake')) { i.sizes = px; return; }
+  const t = new Image(); t.sizes = px; t.srcset = i.srcset; t.src = i.getAttribute('src');
+  (t.decode ? t.decode() : Promise.resolve()).catch(() => {}).then(() => { if (i._want === px) i.sizes = px; });
+}
+function sizePrints(s) { document.querySelectorAll('.ph img[data-w]').forEach(i => { if (i.closest('.focus')) return; const px = Math.round(i.dataset.w * s);
+  if (!leaning && stage.classList.contains('moving') && parseFloat(i.sizes) > px) return;
+  setSizes(i, px + 'px'); }); }
 
 function warp(el, w, h, q) {
   // lay a w x h element onto four corners. a flat (affine) fit, not a perspective one:
@@ -1107,6 +1118,9 @@ function leanTransform(el) {
   const cx = el.offsetLeft + w / 2, cy = el.offsetTop + el.offsetHeight / 2 - (h - el.offsetHeight) / 2;
   return `translate(${room.w / 2 - cx * s}px, ${room.h / 2 + 10 - cy * s}px) scale(${s})`;
 }
+/* while the room glides in or out it stays one ready-drawn layer, so Safari doesn't show blank patches
+   as new parts come into view; let go after, so the close-up redraws sharp */
+function glide() { stage.style.willChange = 'transform'; clearTimeout(glide.t); glide.t = setTimeout(() => { stage.style.willChange = ''; }, reduce ? 0 : 2000); }
 function leanIn(p, byKey) {
   clearTimeout(leanTimer);
   const c = C[p.it.c];
@@ -1117,8 +1131,8 @@ function leanIn(p, byKey) {
   if (c.ext) { go.target = '_blank'; go.rel = 'noopener'; } else { go.removeAttribute('target'); go.removeAttribute('rel'); }
   sheet.hidden = false;
   hint.classList.add('gone');
-  leaning = p.el; p.el.classList.add('focus'); { const im = p.el.querySelector('.ph img[data-w]'); if (im) im.sizes = Math.round(Math.min(innerWidth * .9, 1400)) + 'px'; } document.body.classList.add('leaning'); show(null);
-  stage.classList.add('moving'); fit();
+  leaning = p.el; p.el.classList.add('focus'); { const im = p.el.querySelector('.ph img[data-w]'); if (im) setSizes(im, Math.round(Math.min(innerWidth * .9, 1400)) + 'px'); } document.body.classList.add('leaning'); show(null);
+  stage.classList.add('moving'); glide(); fit();
   leanTimer = setTimeout(() => { sheet.classList.add('open'); document.getElementById(byKey ? 'case-go' : 'case').focus({ preventScroll: true }); }, reduce ? 0 : 1500);
 }
 function leanBack() {
@@ -1126,9 +1140,9 @@ function leanBack() {
   clearTimeout(leanTimer);
   const el = leaning; sheet.classList.remove('open');
   leanTimer = setTimeout(() => {
-    leaning = null; el.classList.remove('focus'); document.body.classList.remove('leaning'); fit();
+    leaning = null; el.classList.remove('focus'); document.body.classList.remove('leaning'); glide(); fit();
     el.focus({ preventScroll: true });
-    leanTimer = setTimeout(() => { stage.classList.remove('moving'); sheet.hidden = true; }, reduce ? 0 : 1950);
+    leanTimer = setTimeout(() => { stage.classList.remove('moving'); sheet.hidden = true; if (!leaning) sizePrints(scale); }, reduce ? 0 : 1950);
   }, reduce ? 0 : 350);
 }
 [...prints, laptop].forEach(p => p.el.addEventListener('click', e => {
