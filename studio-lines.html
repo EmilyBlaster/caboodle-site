@@ -294,7 +294,7 @@ body.phone-up .stage, body.phone-up .bar, body.phone-up .clock { filter: blur(9p
 .menu a:focus-visible { outline: 2px solid var(--mag); outline-offset: 1px; }
 .menu a:last-child { color: #C4007A; }   /* a deeper magenta for small text: brand #EC008C is 3.9:1 on the paper, this is 5.3:1 (WCAG AA) */
 @media (max-width: 640px) { .mark { max-width: 140px; } .mark .role { left: 6px; } .menu { position: fixed; left: clamp(20px, 3vw, 40px); top: var(--menu-top, 100px); padding: 5px 6px 4px; transform: rotate(-.8deg); } .menu a { font-size: 13px; padding: 4px 6px; } }   /* the clock owns the top right on a phone, so the menu tucks under the name */
-body.leaning .menu { opacity: 0; pointer-events: none; transition: opacity .4s; }
+body.leaning .menu, body.leaning .mark { opacity: 0; pointer-events: none; transition: opacity .4s; }   /* the name card goes with the menu: on its own it floated over the cork, and the case sheet carries the way back */
 /* doors: things already in the photo that lead somewhere. no new objects, just a hand-sized target and a caption */
 .door { position: absolute; display: block; z-index: 4; cursor: pointer; border-radius: 6px; outline: none; }
 .door::after { content: ''; position: absolute; inset: -6%; border-radius: 10px; opacity: 0; transition: opacity .3s;
@@ -1084,7 +1084,7 @@ function fit() {
     panX = Math.min(0, Math.max(min, panX));
   }
   stage.style.transform = leaning ? leanTransform(leaning) : `translate(${panX}px, ${-Math.max(-HEAD, 1530 - innerHeight / scale) * scale}px) scale(${scale})`;
-  sizePrints(scale);
+  sizePrints(leaning ? +(leanTransform(leaning).match(/scale\(([\d.]+)\)/) || [, scale])[1] : scale);   /* in a close-up the prints beside it are blown up too, so they load bigger copies */
   hint.hidden = false;
   const act = matchMedia('(hover: hover) and (pointer: fine)').matches ? 'click' : 'tap';   // a mouse clicks, a finger taps
   hint.textContent = min > -40 || room <= innerWidth ? `${act} a print to look closer` : `drag to look around · ${act} a print to look closer`;
