@@ -45,6 +45,7 @@
   --display: 'Bauhaus Bool', 'Futura', 'Century Gothic', sans-serif; --body: 'DM Sans', system-ui, sans-serif; --gut: clamp(20px, 4vw, 56px); }
 html.dark { --ink: #ebece6; --mid: #a3a59c; --line: rgba(235,236,230,.16); }
 * { box-sizing: border-box; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* the page's heading, for search and screen readers; the room shows it on the paper */
 html { background: var(--bg); color: var(--ink); }   /* no fade: the text colors change with the paper, so they must land together */
 body { margin: 0; font: 400 17px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
@@ -71,6 +72,7 @@ footer a:hover { color: var(--ink, #282828); }
 </style>
 </head>
 <body>
+<h1 class="sr">Emily Green, senior instructional designer at Maestro. Design for how humans change.</h1>
 <iframe class="room" id="room" src="about:blank" title="emily green's desk: the work hangs on the wall"></iframe>
 <main>
   <section class="files" aria-labelledby="fh">

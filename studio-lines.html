@@ -257,6 +257,11 @@ body.phone-up .stage, body.phone-up .bar, body.phone-up .clock { filter: blur(9p
 .mark::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #efe6cf;
   clip-path: polygon(0 10%, 2% 0, 6% 8%, 10% 1%, 90% 3%, 95% 0, 98% 9%, 100% 2%, 99% 90%, 100% 100%, 96% 93%, 92% 100%, 8% 97%, 4% 100%, 1% 92%); }
 .mark b { color: var(--mag); }
+/* who she is, in one line on the same torn paper as her name */
+.mark .role { position: absolute; left: 14px; top: calc(100% + 1px); z-index: -2; white-space: nowrap; padding: 5px 10px 4px; transform: rotate(2.6deg); transform-origin: 0 0;
+  font: 500 12px/1 var(--body); letter-spacing: .01em; color: #3b3b3b; }   /* who she is, on a thin strip of paper tucked under the name card */
+.mark .role::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #f4f1e7; box-shadow: 0 2px 3px rgba(0,0,0,.22);
+  clip-path: polygon(0 18%, 3% 0, 97% 6%, 100% 0, 99% 82%, 100% 100%, 4% 94%, 1% 100%); }
 /* the menu: the same torn paper tape as the name, for visitors who'd rather not explore the room */
 .menu { position: relative; isolation: isolate; display: flex; gap: 2px; padding: 7px 10px 6px; transform: rotate(1.2deg); filter: drop-shadow(0 3px 4px rgba(0,0,0,.28)); }
 .menu::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #efe6cf;
@@ -265,7 +270,7 @@ body.phone-up .stage, body.phone-up .bar, body.phone-up .clock { filter: blur(9p
 .menu a:hover { text-decoration: underline; text-decoration-color: var(--mag); text-decoration-thickness: 2px; }
 .menu a:focus-visible { outline: 2px solid var(--mag); outline-offset: 1px; }
 .menu a:last-child { color: #C4007A; }   /* a deeper magenta for small text: brand #EC008C is 3.9:1 on the paper, this is 5.3:1 (WCAG AA) */
-@media (max-width: 640px) { .mark { max-width: 140px; } .menu { position: fixed; left: clamp(20px, 3vw, 40px); top: var(--menu-top, 100px); padding: 5px 6px 4px; transform: rotate(-.8deg); } .menu a { font-size: 13px; padding: 4px 6px; } }   /* the clock owns the top right on a phone, so the menu tucks under the name */
+@media (max-width: 640px) { .mark { max-width: 140px; } .mark .role { left: 6px; } .menu { position: fixed; left: clamp(20px, 3vw, 40px); top: var(--menu-top, 100px); padding: 5px 6px 4px; transform: rotate(-.8deg); } .menu a { font-size: 13px; padding: 4px 6px; } }   /* the clock owns the top right on a phone, so the menu tucks under the name */
 body.leaning .menu { opacity: 0; pointer-events: none; transition: opacity .4s; }
 /* doors: things already in the photo that lead somewhere. no new objects, just a hand-sized target and a caption */
 .door { position: absolute; display: block; z-index: 4; cursor: pointer; border-radius: 6px; outline: none; }
@@ -288,8 +293,8 @@ body.leaning .door { pointer-events: none; }
 .clock button[hidden] { display: none; }
 /* on a small screen the clock card shrinks and moves up top, out of the way of the desk */
 @media (max-width: 900px) {
-  .clock { top: 14px; bottom: auto; width: 200px; padding: 8px 12px; }
-  .clock .t { font-size: 19px; } .clock .s, .clock .row span { display: none; } .clock input { margin: 6px 0 0; }
+  .clock { top: 14px; bottom: auto; width: 150px; padding: 6px 10px; }   /* small, so the name and menu lead */
+  .clock .t { font-size: 14px; white-space: nowrap; } .clock .t small, .clock .s, .clock .row span { display: none; } .clock input { margin: 6px 0 0; }
   .cap { right: clamp(20px, 3vw, 40px); max-width: none; }
 }
 /* ---------- the lean-in: tap a print and the room moves in on it, then its case file rises ---------- */
@@ -360,8 +365,8 @@ html, body { background: var(--lpaper-page, #fbfcf9); transition: background 2s;
 .screen { mix-blend-mode: normal; opacity: 1; border-radius: 14px; }
 .screen > img { filter: none; }
 @media (min-width: 641px) { .bar { justify-content: flex-end; gap: 12px; } }
-@media (min-width: 641px) { .clock { width: 300px; padding: 8px 14px; bottom: 14px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 14px; box-shadow: 0 4px 14px rgba(0,0,0,.16); }
-  .clock .t { font-size: 20px; } .clock .t small, .clock .s, .clock .row span { display: none; } .clock input { margin: 0; } .clock .row { grid-column: 1 / -1; justify-content: flex-end; } .clock .row:has(button[hidden]) { display: none; } }
+@media (min-width: 641px) { .clock { width: 200px; padding: 5px 10px; bottom: 14px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 14px; box-shadow: 0 4px 14px rgba(0,0,0,.16); }
+  .clock .t { font-size: 14px; } .clock .t small, .clock .s, .clock .row span { display: none; } .clock input { margin: 0; } .clock .row { grid-column: 1 / -1; justify-content: flex-end; } .clock .row:has(button[hidden]) { display: none; } }
 
 /* line-art props: paper fill, then colour, then the line; colours dim at night, the line turns to chalk */
 .props { position: absolute; inset: 0; pointer-events: none; }
@@ -544,7 +549,7 @@ html.look-c.val .riso.val { display: block; z-index: 4; transform: rotate(8deg);
 <body>
 <script>const ONLY = new URLSearchParams(location.search).get('only'); if (ONLY) document.documentElement.classList.add('only-' + ONLY);</script>
 
-<header class="bar"><a class="mark" href="index.html">emily green<b>.</b></a>
+<header class="bar"><a class="mark" href="index.html">emily green<b>.</b><span class="role">senior instructional designer at maestro</span></a>
   <nav class="menu" aria-label="site"><a href="approach.html">approach</a><a href="work.html">work</a><a href="labs.html">labs</a><a href="about.html">about</a><a href="contact.html">contact</a></nav></header>
 
 
@@ -897,7 +902,7 @@ const DOORS = LOOKC ? [
   { href: 'about.html',    box: [2112, 934, 105, 99, 1.5],     k: 'about',                   h: "who's behind the desk." },
   { href: 'contact.html',  box: [2104, 1044, 236, 279, 0],    k: 'contact',                 h: 'pour a coffee and say hello.' },
 ];
-const placeMenu = () => { const m = document.querySelector('.mark').getBoundingClientRect(); document.documentElement.style.setProperty('--menu-top', Math.round(m.bottom + 8) + 'px'); };
+const placeMenu = () => { const m = { bottom: Math.max(document.querySelector('.mark').getBoundingClientRect().bottom, document.querySelector('.mark .role').getBoundingClientRect().bottom) };   /* below the name card and its role strip */ document.documentElement.style.setProperty('--menu-top', Math.round(m.bottom + 8) + 'px'); };
 placeMenu(); addEventListener('resize', placeMenu); document.fonts && document.fonts.ready.then(placeMenu);
 DOORS.forEach(d => {
   const [x, y, w, h, r] = d.box, el = document.createElement('a');
