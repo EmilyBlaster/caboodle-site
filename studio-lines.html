@@ -547,7 +547,7 @@ html.look-c .pola { cursor: pointer; }
 /* desk rearrangement, look C: laptop and phone a step to the right, the lamp's beam follows the lamp */
 html.look-c .lines .lap { transform: translate(60px, 0); }
 html.look-c .work.laptop { margin-left: 60px; }
-#sunfall rect { fill: var(--sun, #ffe27a); }
+#sunfall rect { fill: var(--sun, #ffe27a); } #sunfall { transition: opacity 6s; }
 html.look-c .lampcone { transform-origin: 470px 1272px; transform: translate(40px, 48px) scale(.85); }
 
 /* look C: the name and menu sit on torn scraps (scripts/torn-paper.py): plain paper for the name, a strip of ruled notebook for the menu */
@@ -1785,6 +1785,7 @@ const overcastTo = v => {
   overcast = v; document.getElementById('overcast').style.opacity = wxKind === 'snow' ? v * .5 * (1 - nightNow * .6) : v * (1 - nightNow * .2);
   document.querySelector('.outside').classList.toggle('snowing', wxKind === 'snow' && v > 0);
   const g = document.querySelector('.gloom'); if (g) g.style.opacity = (v * (1 - nightNow) * .85).toFixed(2);   // after dark the lamp rules, no daylight to lose
+  const sf = document.getElementById('sunfall'); if (sf) sf.style.opacity = ((1 - nightNow) * (1 - v)).toFixed(2);   // clouds or snow roll in: the sun's patches on the desk fade with them
   dayLamp();
 };
 // live weather: the visitor's nearest city (or, failing that, the one their time zone names: America/Chicago -> Chicago); its weather
@@ -2028,7 +2029,7 @@ function paint() {
   lightPrints(L.night);
   lineTone(L.night, roomOn);
   { const sf = document.getElementById('sunfall'), lean = Math.max(-1, Math.min(1, (h - 12) / 4));   // the sun's patch leans right in the morning, left in the afternoon
-    sf.setAttribute('opacity', ((1 - L.night) * (1 - overcast * .7)).toFixed(2)); sf.setAttribute('transform', `translate(0 1226) skewX(${(-lean * 14).toFixed(1)}) translate(0 -1226)`);
+    sf.style.opacity = ((1 - L.night) * (1 - overcast)).toFixed(2);   /* under a grey sky there's no sun on the desk */ sf.setAttribute('transform', `translate(0 1226) skewX(${(-lean * 14).toFixed(1)}) translate(0 -1226)`);
     sf.style.setProperty('--sun', (L.dusk > .3 || L.dawn > .3) ? '#ffc56e' : '#ffe27a'); }
   const tint = document.getElementById('tint');
   tint.style.background = L.dusk > L.dawn ? 'linear-gradient(100deg, rgba(255,170,70,.9), rgba(255,120,60,.55))' : 'linear-gradient(100deg, rgba(255,190,200,.85), rgba(255,220,170,.5))';
