@@ -1787,8 +1787,8 @@ const overcastTo = v => {
   const g = document.querySelector('.gloom'); if (g) g.style.opacity = (v * (1 - nightNow) * .85).toFixed(2);   // after dark the lamp rules, no daylight to lose
   dayLamp();
 };
-// live weather: the visitor's time zone names a city (America/Chicago -> Chicago); its weather now comes from Open-Meteo
-// (free, no key, no cookies). Nothing personal is sent: just that city's coordinates. If anything fails, the old random showers run.
+// live weather: the visitor's nearest city (or, failing that, the one their time zone names: America/Chicago -> Chicago); its weather
+// now comes from Open-Meteo (free, no key, no cookies). Nothing personal is sent: just that city's coordinates. If anything fails, the old random showers run.
 const TZ_CITY = {
   'America/New_York': [40.71, -74.01], 'America/Detroit': [42.33, -83.05], 'America/Toronto': [43.65, -79.38], 'America/Montreal': [45.5, -73.57],
   'America/Chicago': [41.88, -87.63], 'America/Winnipeg': [49.9, -97.14], 'America/Indiana/Indianapolis': [39.77, -86.16], 'America/Kentucky/Louisville': [38.25, -85.76],
@@ -1821,8 +1821,18 @@ const TZ_CITY = {
 // Open-Meteo weather codes -> what the window shows
 const wxFromCode = c => c >= 71 && c <= 77 || c === 85 || c === 86 ? 'snow' : c >= 51 && c <= 67 || c >= 80 && c <= 82 || c >= 95 ? 'rain' : c === 3 || c === 45 || c === 48 ? 'cloud' : 'clear';
 let liveWx = null;
+// where the visitor is, roughly: Netlify's own lookup (netlify/edge-functions/where.js) gives the nearest city, so the window
+// shows the snow outside their real window. asked once a visit; if it can't answer, the time zone's city stands in
+let here = null;
+async function whereNow() {
+  if (here) return here;
+  try { const ctl = new AbortController(); setTimeout(() => ctl.abort(), 1500);
+    const j = await (await fetch('/api/where', { signal: ctl.signal, cache: 'no-store' })).json();
+    if (Number.isFinite(j.lat) && Number.isFinite(j.lon)) return (here = [j.lat, j.lon]); } catch {}
+  return (here = TZ_CITY[Intl.DateTimeFormat().resolvedOptions().timeZone || ''] || null);
+}
 async function liveWeather() {
-  const ll = TZ_CITY[Intl.DateTimeFormat().resolvedOptions().timeZone || ''];
+  const ll = await whereNow();
   if (!ll) return null;
   const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
   try {
