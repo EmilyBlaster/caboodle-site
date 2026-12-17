@@ -8439,3 +8439,21 @@ body:has(.labero) .nav--paper:not(.is-scrolled):not(.is-open) .cd-name { font-si
   .nav--paper.is-open .nav__role { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .nav--paper .nav__links a:hover { animation: none; } }
+
+/* ==========================================================================
+   The way back to the desk
+   ========================================================================== */
+/* pointing at the name card on any inner page: a strip of paper slides out beside it saying where it goes */
+@media (hover: hover) and (pointer: fine) {
+  .nav--paper .nav__mark::after { content: '\2190  back to the desk' / 'back to the desk'; position: absolute; left: calc(100% + 14px); top: 50%;
+    white-space: nowrap; padding: 5px 10px 4px; font: 500 13px/1 var(--body); color: #3b3b3b; background: #f4f1e7; box-shadow: 0 2px 3px rgba(0,0,0,.22);
+    clip-path: polygon(0 10%, 4% 0, 96% 6%, 100% 0, 99% 88%, 100% 100%, 3% 94%, 1% 100%);
+    transform: translateY(-50%) rotate(2.4deg); opacity: 0; translate: -6px 0; pointer-events: none; transition: opacity .25s var(--ease), translate .25s var(--ease); }
+  .nav--paper .nav__mark:hover::after, .nav--paper .nav__mark:focus-visible::after { opacity: 1; translate: 0 0; }
+}
+/* the end of a case file: back to the desk, beside the list of case files */
+.closing__desk { display: inline-flex; align-items: center; gap: 0.55rem; margin: 0.6rem 0 0 1.4rem; padding: 2px 0;
+  font: 600 0.95rem var(--body); color: var(--paper); border-bottom: 2px solid var(--lime); transition: color 0.3s var(--ease), gap 0.3s var(--ease); }
+.closing__desk:hover, .closing__desk:focus-visible { color: var(--lime); gap: 0.8rem; }
+.closing__desk:focus-visible { outline: 3px solid var(--mag); outline-offset: 4px; }
+@media (max-width: 560px) { .closing__desk { display: flex; width: fit-content; margin: 1.1rem 0 0; } }   /* on a phone it sits under the button, lined up with it */
