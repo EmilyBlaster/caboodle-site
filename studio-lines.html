@@ -36,8 +36,6 @@ html.awake .stage { animation: wakeup .5s ease-out; }
 /* ---------- outside the window (sits under the room photos) ---------- */
 .outside { position: absolute; left: 0; top: 0; width: 500px; height: 1130px; overflow: hidden; transform-origin: 0 0; transform: matrix3d(1.156340,0.372040,0,0.00050276,0.000000,1.040969,0,0.00000000,0,0,1,0,30.00,-48.37,0,1); }
 .outside > * { position: absolute; inset: 0; }
-/* the window is bent into perspective, so its top-left corner reaches above the ceiling line: cut the view off there (local coords where the stage's top edge falls) */
-.outside { clip-path: polygon(0 46.5px, 130px 0, 100% 0, 100% 100%, 0 100%); }
 .sky { transition: background 2s linear; }
 .stars { opacity: 0; transition: opacity 2s; }
 .stars .tw { animation: twinkle 4s ease-in-out infinite alternate; }   /* dims to a third and back, slowly */
@@ -360,12 +358,10 @@ html[class*="only-"] body { background: transparent; }
 .stage { --lpaper: #fbfcf9; --link: #282828; --lwood: #ece4d6; --lframe: #e9e6df; --lrev: #e4e1da; --lcork: #f1ebdf; --lblue: #9abdd7; --lpink2: #f799d1; --lime2: #b6ee85; --lterra: #e7a98c; --lleaf: #b9d99a; --lpink: #f8cfe6; --lyel: #f8eaa6; --lmug: #d5f5b9; --lon: 0; }
 html, body { background: var(--lpaper-page, #fbfcf9); transition: background 2s; }
 .lines { position: absolute; inset: 0; width: 2720px; height: 1530px; overflow: visible; pointer-events: none; }
-/* phones and anything narrower than the room never see past its edges, so nothing is drawn there: the overscan for wide screens
+/* phones and anything narrower than the room never see past its edges, so nothing is drawn there (fitGrain sets .roomwide when the screen is wider than the room): the overscan for wide screens
    (grain, the evening shade, the long desk lines) was building layers twice the room's size, too much memory for a phone */
-@media (max-aspect-ratio: 16/9) {
-  .lines { overflow: hidden; }
-  html .lampfall { left: 0; top: 0; width: 2720px; height: 1530px; background: radial-gradient(2400px 1400px at 870px 1250px, rgba(255,255,255,0) 45%, rgba(16,20,32,.3) 100%); }
-}
+html:not(.roomwide) .lines { clip-path: inset(-400px 0 0 0); }   /* the sides stop at the room's edge, but the top runs on up behind the name card, where the wall and the window's frame continue */
+html:not(.roomwide) .lampfall { left: 0; top: -400px; width: 2720px; height: 1930px; background: radial-gradient(2400px 1400px at 870px 1650px, rgba(255,255,255,0) 45%, rgba(16,20,32,.3) 100%); }
 .lines .k { fill: none; stroke: var(--link); stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; transition: stroke 2s; }
 .lines .k.t { stroke-width: 3; }
 .lines .p { fill: var(--lpaper); transition: fill 2s; } .lines .w { fill: var(--lwood); transition: fill 2s; } .lines .fr { fill: var(--lframe); transition: fill 2s; }
@@ -1033,8 +1029,9 @@ const DOORS = LOOKC ? [
 const placeMenu = () => { const m = { bottom: Math.max(document.querySelector('.mark').getBoundingClientRect().bottom, document.querySelector('.mark .role').getBoundingClientRect().bottom) };   /* below the name card and its role strip */ document.documentElement.style.setProperty('--menu-top', Math.round(m.bottom + 8) + 'px'); };
 placeMenu(); addEventListener('resize', placeMenu);
 // the paper grain only covers what the screen can show: the room itself, unless the screen is wider than the room
-const fitGrain = () => { const g = document.getElementById('grainp'); if (!g) return; const wide = innerWidth / innerHeight > 16 / 9;
-  [['x', wide ? -1400 : 0], ['y', wide ? -400 : 0], ['width', wide ? 5800 : 2720], ['height', wide ? 1940 : 1530]].forEach(([k, v]) => g.setAttribute(k, v)); };
+const fitGrain = () => { const g = document.getElementById('grainp'); if (!g) return; const wide = innerWidth / innerHeight > 2720 / 1720;   /* the room plus the wall above it (HEAD 190): any wider and the screen shows past its sides */
+  document.documentElement.classList.toggle('roomwide', wide);
+  [['x', wide ? -1400 : 0], ['y', -400], ['width', wide ? 5800 : 2720], ['height', 1940]]   /* the grain always runs up behind the name card, so the room has no top edge */.forEach(([k, v]) => g.setAttribute(k, v)); };
 fitGrain(); addEventListener('resize', fitGrain); document.fonts && document.fonts.ready.then(placeMenu);
 // which drawn things answer each door
 const BOING = { work: ['riso-books'], labs: ['riso-lamp', 'lampcone'], approach: ['riso-cup'], about: ['riso-nb'], contact: ['riso-mug'], 'the skill set': ['prop-box'] };
