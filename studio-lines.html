@@ -478,8 +478,8 @@ html.look-c .casts { display: block; }
 html.look-c .riso { display: block; } html.look-c #st-mug { display: none; }
 html.look-c.mug-photo #riso-mug { display: none; } html.look-c.mug-photo #st-mug { display: block; }
 
-/* the spine label: a typed paper label taped onto the bottom book, the way you'd label a box of files */
-.spinelabel { display: none; position: absolute; left: 2480px; top: 1248px; width: 118px; height: 54px; transform: rotate(-2.5deg);
+/* the spine label: a typed paper label taped onto the bottom book, the way you'd label a box of files. it sits inside #riso-books (2270, 1080), so it moves with the books */
+.spinelabel { display: none; position: absolute; left: 210px; top: 168px; width: 118px; height: 54px; transform: rotate(-2.5deg);
   background: #f6f1e4; box-shadow: 1px 2px 0 rgba(40,30,20,.18); filter: brightness(var(--ldim, 1)); }
 html.look-c .spinelabel { display: grid; place-items: center; }
 .spinelabel span { font: 500 min(calc(11px * var(--u, 1)), 24px)/1.05 'DM Sans', sans-serif; color: #282828; text-align: center; letter-spacing: .01em; }
@@ -550,7 +550,7 @@ html.look-c .pola { cursor: pointer; }
 html.look-c .lines .lap { transform: translate(60px, 0); }
 html.look-c .work.laptop { margin-left: 60px; }
 #sunfall rect { fill: var(--sun, #ffe27a); } #sunfall { transition: opacity 6s; }
-html.look-c .lampcone { transform-origin: 470px 1272px; transform: translate(40px, 48px) scale(.85); }
+html.look-c .lampcone { transform-origin: 510px 1320px; transform: scale(.85) translate(40px, 48px); --foot: 0; }   /* same place as before, but pivoting on the lamp's foot, so its squish matches the lamp's */
 
 /* look C: the name and menu sit on torn scraps (scripts/torn-paper.py): plain paper for the name, a strip of ruled notebook for the menu */
 html.look-c .mark::before { inset: -5px -8px; clip-path: none; background: url(assets/scenes/desk/stickers/paper-name.webp?v=2) center / 100% 100% no-repeat; }
@@ -782,8 +782,8 @@ html.look-c .sscard { display: block; }
       <path d="M2090 1393 L2102 1400 L1952 1441 L1940 1432 Z" />
       <path d="M1776 1302 L1798 1312 L1794 1442 L1452 1424 L1445 1410 L1775 1428 Z" />
     </svg>
-    <div class="riso" id="riso-books" style="left:2270px;top:1080px;width:410px;--k:url(assets/scenes/desk/stickers/books-riso-line.png)"><img src="assets/scenes/desk/stickers/books-riso.webp" alt="" /><i></i></div>
-    <div class="spinelabel" id="spinelabel" aria-hidden="true"><span>work<br>01 to 08</span></div>
+    <div class="riso" id="riso-books" style="left:2270px;top:1080px;width:410px;--k:url(assets/scenes/desk/stickers/books-riso-line.png)"><img src="assets/scenes/desk/stickers/books-riso.webp" alt="" /><i></i>
+      <div class="spinelabel" id="spinelabel" aria-hidden="true"><span>work<br>01 to 08</span></div></div>   <!-- the label lives inside the books, so it bounces with them -->
     <div class="riso" id="riso-lamp" style="--foot:0;transform-origin:220px 812px;transform:scale(.85);left:290px;top:508px;width:670px;--k:url(assets/scenes/desk/stickers/lamp-riso-line.webp)"><img src="assets/scenes/desk/stickers/lamp-riso.webp" alt="" /><i></i></div>
     <div class="riso" id="riso-cup" style="left:1612px;top:1109px;width:150px;--k:url(assets/scenes/desk/stickers/cup-riso-line.webp)"><img src="assets/scenes/desk/stickers/cup-riso.webp" alt="" /><i></i></div>
     <!-- December only: a string of paper stars across the board, cocoa in the mug -->
@@ -800,7 +800,7 @@ html.look-c .sscard { display: block; }
   <div class="twinkle" id="twinkle" aria-hidden="true"></div>
   <!-- look C: each sticker is named by a dotted oval and a leader line, and the oval is a link too -->
   <!-- after dark in look C: the desk lamp lights a pool around the desk, the corners fall away -->
-  <svg class="lampcone" viewBox="0 0 2720 1530" aria-hidden="true">
+  <svg class="lampcone" id="lampcone" viewBox="0 0 2720 1530" aria-hidden="true">
     <defs><linearGradient id="conewarm" x1="783" y1="712" x2="860" y2="1310" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd59a" stop-opacity=".36"/><stop offset="1" stop-color="#ffd59a" stop-opacity=".12"/></linearGradient>
       <radialGradient id="poolwarm"><stop offset="0" stop-color="#ffd59a" stop-opacity=".45"/><stop offset=".6" stop-color="#ffcf8f" stop-opacity=".16"/><stop offset="1" stop-color="#ffcf8f" stop-opacity="0"/></radialGradient></defs>
     <!-- the beam, printed: warm yellow halftone, dense at the shade and thinning toward the desk, like the other riso pieces -->
@@ -1037,7 +1037,7 @@ const fitGrain = () => { const g = document.getElementById('grainp'); if (!g) re
   [['x', wide ? -1400 : 0], ['y', wide ? -400 : 0], ['width', wide ? 5800 : 2720], ['height', wide ? 1940 : 1530]].forEach(([k, v]) => g.setAttribute(k, v)); };
 fitGrain(); addEventListener('resize', fitGrain); document.fonts && document.fonts.ready.then(placeMenu);
 // which drawn things answer each door
-const BOING = { work: ['riso-books'], labs: ['riso-lamp'], approach: ['riso-cup'], about: ['riso-nb'], contact: ['riso-mug', 'dec-cocoa'], 'the skill set': ['prop-box'] };
+const BOING = { work: ['riso-books'], labs: ['riso-lamp', 'lampcone'], approach: ['riso-cup'], about: ['riso-nb'], contact: ['riso-mug', 'dec-cocoa'], 'the skill set': ['prop-box'] };
 function starpop() { const s = document.querySelector('#prop-box .pstars'); if (!s || s.classList.contains('pop')) return;
   s.classList.add('pop'); setTimeout(() => s.classList.remove('pop'), 1850); }
 function boing(k) { if (k === 'the skill set') starpop(); for (const id of BOING[k] || []) { const e = document.getElementById(id); if (!e || e.classList.contains('boing')) continue;
