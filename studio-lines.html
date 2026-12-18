@@ -788,8 +788,8 @@ html.look-c .sscard { display: block; }
     <div class="riso" id="riso-cup" style="left:1612px;top:1109px;width:150px;--k:url(assets/scenes/desk/stickers/cup-riso-line.webp)"><img src="assets/scenes/desk/stickers/cup-riso.webp" alt="" /><i></i></div>
     <!-- December only: a string of paper stars across the board, cocoa in the mug -->
     <div class="riso dec" id="dec-garland" style="left:1000px;top:30px;width:1600px;--k:url(assets/scenes/desk/stickers/dec-garland-line.webp?v=2)"><img src="assets/scenes/desk/stickers/dec-garland.webp?v=3" alt="" /><i></i></div>
-    <div class="riso" id="riso-mug" style="left:2112px;top:1178px;width:206px;--k:url(assets/scenes/desk/stickers/mug-riso-line.png)"><img src="assets/scenes/desk/stickers/mug-riso.webp" alt="" /><i></i></div>
-    <div class="riso dec" id="dec-cocoa" style="left:2120px;top:1182px;width:152px;--k:url(assets/scenes/desk/stickers/dec-cocoa-line.png)"><img src="assets/scenes/desk/stickers/dec-cocoa.png?v=3" alt="" /><i></i></div>
+    <div class="riso" id="riso-mug" style="left:2112px;top:1178px;width:206px;--k:url(assets/scenes/desk/stickers/mug-riso-line.png)"><img src="assets/scenes/desk/stickers/mug-riso.webp" alt="" /><i></i>
+      <div class="riso dec" id="dec-cocoa" style="left:8px;top:4px;width:152px;--k:url(assets/scenes/desk/stickers/dec-cocoa-line.png)"><img src="assets/scenes/desk/stickers/dec-cocoa.png?v=3" alt="" /><i></i></div></div>   <!-- December cocoa lives inside the mug, so it bounces with it -->
     <svg class="decsteam" viewBox="0 0 2720 1530" aria-hidden="true"><path d="M2172 1190 c-14 -22 12 -40 -2 -64 s10 -38 -4 -58" /><path d="M2222 1192 c12 -24 -12 -42 2 -66 s-10 -36 4 -56" /></svg>
     <img class="sticker" id="st-mug" src="assets/scenes/desk/stickers/mug-ht.webp" alt="" style="left:2180px;top:1046px;width:226px;transform:rotate(-2deg)" />
     <div class="riso" id="riso-nb" style="left:1408px;top:1234px;width:392px;transform:rotate(5deg);--k:url(assets/scenes/desk/stickers/notebook-riso-line.png?v=2)"><img src="assets/scenes/desk/stickers/notebook-riso.webp?v=2" alt="" /><i></i></div>
@@ -1037,7 +1037,7 @@ const fitGrain = () => { const g = document.getElementById('grainp'); if (!g) re
   [['x', wide ? -1400 : 0], ['y', wide ? -400 : 0], ['width', wide ? 5800 : 2720], ['height', wide ? 1940 : 1530]].forEach(([k, v]) => g.setAttribute(k, v)); };
 fitGrain(); addEventListener('resize', fitGrain); document.fonts && document.fonts.ready.then(placeMenu);
 // which drawn things answer each door
-const BOING = { work: ['riso-books'], labs: ['riso-lamp', 'lampcone'], approach: ['riso-cup'], about: ['riso-nb'], contact: ['riso-mug', 'dec-cocoa'], 'the skill set': ['prop-box'] };
+const BOING = { work: ['riso-books'], labs: ['riso-lamp', 'lampcone'], approach: ['riso-cup'], about: ['riso-nb'], contact: ['riso-mug'], 'the skill set': ['prop-box'] };
 function starpop() { const s = document.querySelector('#prop-box .pstars'); if (!s || s.classList.contains('pop')) return;
   s.classList.add('pop'); setTimeout(() => s.classList.remove('pop'), 1850); }
 function boing(k) { if (k === 'the skill set') starpop(); for (const id of BOING[k] || []) { const e = document.getElementById(id); if (!e || e.classList.contains('boing')) continue;
