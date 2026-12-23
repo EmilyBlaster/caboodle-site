@@ -109,7 +109,7 @@ const lum = a => { const c = a.map(v => { v /= 255; return v <= .04045 ? v / 12.
 const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 let lastBg = '';
-setInterval(() => {
+function paperTone() {   // the room calls this on every step of dusk and dawn; the timer catches anything else
   try {
     const c = room.contentDocument && room.contentDocument.documentElement.style.getPropertyValue('--lpaper-page');
     if (!c) return;
@@ -126,7 +126,8 @@ setInterval(() => {
     st.setProperty('--line', `rgba(${ink.join(',')},.28)`);
     document.documentElement.classList.toggle('dark', dark);
   } catch (e) {}
-}, 500);
+}
+setInterval(paperTone, 500);
 </script>
 </body>
 </html>

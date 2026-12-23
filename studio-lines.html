@@ -203,7 +203,7 @@ html.daylight .stars .tw { animation-play-state: paused; }
   font: 400 34px/1 'Permanent Marker', 'Marker Felt', cursive; color: #2a272a; background: rgba(236,226,199,.96); box-shadow: 0 2px 3px rgba(0,0,0,.18);
   clip-path: polygon(0 12%, 4% 0, 9% 10%, 14% 2%, 86% 4%, 92% 0, 97% 11%, 100% 3%, 98% 88%, 100% 100%, 95% 91%, 89% 100%, 11% 96%, 6% 100%, 2% 90%); }
 .namepola { position: absolute; z-index: 3; left: 0; right: 0; bottom: 5%; text-align: center; pointer-events: none;
-  font: 400 34px/1 'Permanent Marker', 'Marker Felt', cursive; color: var(--link, #2a272a); transition: color 2s; transform: rotate(-1.5deg); }   /* follows the polaroid frame: dark ink by day, cream after dark */
+  font: 400 34px/1 'Permanent Marker', 'Marker Felt', cursive; color: var(--link, #2a272a); transform: rotate(-1.5deg); }   /* follows the polaroid frame: dark ink by day, cream after dark */
 .work.laptop .namelabel { display: none; }
 /* a push pin */
 .pin { position: absolute; z-index: 2; top: -9px; left: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%;
@@ -370,27 +370,27 @@ html[class*="only-"] body { background: transparent; }
    ============================================================ */
 .plate, .twinkle, .roomlight, .tint, .daylamp, .gloom, .screenglow, .phoneglow, .steam { display: none !important; }
 .stage { --lpaper: #fbfcf9; --link: #282828; --lwood: #ece4d6; --lframe: #e9e6df; --lrev: #e4e1da; --lcork: #f1ebdf; --lblue: #9abdd7; --lpink2: #f799d1; --lime2: #b6ee85; --lterra: #e7a98c; --lleaf: #b9d99a; --lpink: #f8cfe6; --lyel: #f8eaa6; --lmug: #d5f5b9; --lon: 0; }
-html, body { background: var(--lpaper-page, #fbfcf9); transition: background 2s; }
+html, body { background: var(--lpaper-page, #fbfcf9); }
 .lines { position: absolute; left: 0; top: -400px; width: 2720px; height: 1930px; overflow: visible; pointer-events: none; }   /* 400px taller at the top (viewBox starts at -400), so the wall and window frame run up behind the name card even where the sides are clipped */
 /* phones and anything narrower than the room never see past its edges, so nothing is drawn there (fitGrain sets .roomwide when the screen is wider than the room): the overscan for wide screens
    (grain, the evening shade, the long desk lines) was building layers twice the room's size, too much memory for a phone */
 html:not(.roomwide) .lines { overflow: hidden; }   /* a hard clip, not clip-path: Safari draws everything under a clip-path, and the wide-screen overscan cost phones ~200MB (Dec 18 2026) */
 html:not(.roomwide) .lampfall { left: 0; top: -400px; width: 2720px; height: 1930px; background: radial-gradient(2400px 1400px at 870px 1650px, rgba(255,255,255,0) 45%, rgba(16,20,32,.3) 100%); }
-.lines .k { fill: none; stroke: var(--link); stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; transition: stroke 2s; }
+.lines .k { fill: none; stroke: var(--link); stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; }
 .lines .k.t { stroke-width: 3; }
-.lines .p { fill: var(--lpaper); transition: fill 2s; } .lines .w { fill: var(--lwood); transition: fill 2s; } .lines .fr { fill: var(--lframe); transition: fill 2s; }
-.lines .pk { fill: var(--lpink); transition: fill 2s; } .lines .yl { fill: var(--lyel); transition: fill 2s; } .lines .mg { fill: var(--lmug); transition: fill 2s; }
-.lines .rv, .lines .sd { fill: var(--lrev); transition: fill 2s; } .lines .sd2 { fill: var(--lrev); }
+.lines .p { fill: var(--lpaper); } .lines .w { fill: var(--lwood); } .lines .fr { fill: var(--lframe); }
+.lines .pk { fill: var(--lpink); } .lines .yl { fill: var(--lyel); } .lines .mg { fill: var(--lmug); }
+.lines .rv, .lines .sd { fill: var(--lrev); } .lines .sd2 { fill: var(--lrev); }
 .lines .hatch { fill: none; stroke: var(--link); stroke-width: 2; opacity: .22; }
-.lines .bl { fill: var(--lblue); transition: fill 2s; } .lines .pk2 { fill: var(--lpink2); transition: fill 2s; }
-.lines .mg2 { fill: var(--lime2); transition: fill 2s; } .lines .tc { fill: var(--lterra); transition: fill 2s; } .lines .lf { fill: var(--lleaf); transition: fill 2s; }
+.lines .bl { fill: var(--lblue); } .lines .pk2 { fill: var(--lpink2); }
+.lines .mg2 { fill: var(--lime2); } .lines .tc { fill: var(--lterra); } .lines .lf { fill: var(--lleaf); }
 .lines .glass { fill: var(--lblue); fill-opacity: .28; } .lines .pinh { fill: var(--pc); stroke: var(--link); stroke-width: 4; }
-.lines .cork { fill: var(--lcork); transition: fill 2s; }
+.lines .cork { fill: var(--lcork); }
 .lines .corkphoto, .lines .corkdusk { display: none; }
 html.look-c .lines .corkphoto { display: inline; }
-html.look-c .lines .corkdusk { display: inline; fill: #1d2230; opacity: calc(var(--lnight, 0) * .55); transition: opacity 2s; }
+html.look-c .lines .corkdusk { display: inline; fill: #1d2230; opacity: calc(var(--lnight, 0) * .55); }
 .lines .grain { fill: none; stroke: var(--link); stroke-width: 2; opacity: .18; }
-.lines .warm { opacity: var(--lon); transition: opacity 2s; }
+.lines .warm { opacity: var(--lon); }
 .lines text { font: 600 17px var(--body); fill: var(--link); letter-spacing: .02em; }
 .ink { mix-blend-mode: normal; }
 /* the prints: a drawn edge instead of a photographed shadow, no lighting laid over them */
@@ -417,8 +417,8 @@ html.look-c .lines .corkdusk { display: inline; fill: #1d2230; opacity: calc(var
 .props .cord { position: absolute; left: 0; top: 0; width: 2720px; height: 1530px; overflow: visible; }
 .prop { position: absolute; }
 .prop i { position: absolute; inset: 0; }
-.prop .f { background: var(--lpaper); -webkit-mask: var(--f) 0 0 / 100% 100% no-repeat; mask: var(--f) 0 0 / 100% 100% no-repeat; transition: background-color 2s; }
-.prop .c { background: var(--c) 0 0 / 100% 100% no-repeat; filter: brightness(var(--ldim, 1)) saturate(var(--lsat, 1)); transition: filter 2s; }
+.prop .f { background: var(--lpaper); -webkit-mask: var(--f) 0 0 / 100% 100% no-repeat; mask: var(--f) 0 0 / 100% 100% no-repeat; }
+.prop .c { background: var(--c) 0 0 / 100% 100% no-repeat; filter: brightness(var(--ldim, 1)) saturate(var(--lsat, 1)); }
 .prop .k { background: var(--link); -webkit-mask: var(--k) 0 0 / 100% 100% no-repeat; mask: var(--k) 0 0 / 100% 100% no-repeat; }
 #prop-lights .c { filter: saturate(calc(1 + var(--lnight, 0) * .4)) drop-shadow(0 0 calc(var(--lnight, 0) * 16px) rgba(255, 210, 150, calc(var(--lnight, 0) * .85))); }
 html:not(.dec) #prop-cocoa, html.dec #prop-mugt { display: none; }
@@ -427,7 +427,7 @@ html:not(.dec) #prop-cocoa, html.dec #prop-mugt { display: none; }
    all three: no string lights, no flower on the sill, no books; the index-card box holds the case files */
 html[class*="look-"] #prop-lights, html[class*="look-"] #prop-flower, html[class*="look-"] .lines .books { display: none; }
 .cutp, .grainp, .sticker { display: none; }
-.sticker { position: absolute; height: auto; filter: brightness(var(--ldim, 1)) drop-shadow(5px 8px 7px rgba(0,0,0,.2)); transition: filter 2s; }
+.sticker { position: absolute; height: auto; filter: brightness(var(--ldim, 1)) drop-shadow(5px 8px 7px rgba(0,0,0,.2)); }
 /* the spot colour: one flat ink per object, set by --spot, using the object's colour shapes as the stencil */
 html[class*="look-"] .prop .c { background: var(--spot, transparent); -webkit-mask: var(--c) 0 0 / 100% 100% no-repeat; mask: var(--c) 0 0 / 100% 100% no-repeat; filter: none; }
 /* A · ink and spot colour: white paper, black line, magenta and deep blue printed slightly off the line */
@@ -440,7 +440,7 @@ html.look-b #prop-cup { --spot: #EC008C; } html.look-b #prop-cocoa, html.look-b 
 html.look-b .lines .hatch { opacity: .35; }
 /* C · collage: ink room on warm paper, cut-paper colour, halftone photo stickers */
 html.look-c .cutp, html.look-c .grainp { display: block; } html.look-c .sticker { display: block; }
-html.look-c .cutp { filter: brightness(var(--ldim, 1)) drop-shadow(4px 6px 0 rgba(40,30,20,.16)); transition: filter 2s; }
+html.look-c .cutp { filter: brightness(var(--ldim, 1)) drop-shadow(4px 6px 0 rgba(40,30,20,.16)); }
 html.look-c .cutp.blue { fill: #03599B; } html.look-c .cutp.mag { fill: #EC008C; }
 html.look-c .grainp { mix-blend-mode: multiply; opacity: .35; pointer-events: none; }
 html.look-c #prop-cocoa, html.look-c #prop-mugt, html.look-c .lines .nb { display: none !important; }
@@ -454,12 +454,12 @@ html.look-a .prop .c, html.look-b .prop .c { filter: brightness(var(--ldim, 1));
 html.look-c .tags { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 5; }
 html.look-c .ink, html.look-c .lines .notes { display: none; }
 .tags .leaders { position: absolute; left: 0; top: 0; width: 2720px; height: 1530px; overflow: visible; }
-.tags .leaders path { fill: none; stroke: var(--link); stroke-width: 2.5; stroke-linecap: round; transition: stroke 2s; }
+.tags .leaders path { fill: none; stroke: var(--link); stroke-width: 2.5; stroke-linecap: round; }
 .tag { position: absolute; display: grid; place-items: center; width: 200px; height: 80px; border-radius: 50%; pointer-events: auto;
   border: 3px dotted var(--link); background: var(--lpaper); color: var(--link); text-decoration: none;
-  font: italic 500 31px/1 'DM Sans', sans-serif; letter-spacing: -.01em; transition: transform .35s cubic-bezier(.22,1,.36,1), color 2s, background 2s, border-color 2s; }
+  font: italic 500 31px/1 'DM Sans', sans-serif; letter-spacing: -.01em; transition: transform .35s cubic-bezier(.22,1,.36,1); }
 .tag:hover { transform: rotate(-4deg) scale(1.06); color: #EC008C; }
-html.look-c .sticker { transition: transform .35s cubic-bezier(.22,1,.36,1), filter 2s; }
+html.look-c .sticker { transition: transform .35s cubic-bezier(.22,1,.36,1); }
 
 /* the notebook lies on the desk: same sticker, seen from above at an angle, on a torn scrap of graph paper */
 .sticker.flat { transform-origin: 50% 100%; transform: rotate(-5deg) skewX(-16deg) scaleY(.6); }
@@ -483,7 +483,7 @@ html.look-c .sticker.flat { filter: brightness(var(--ldim, 1)); }
 html.look-c .casts { display: block; }
 .riso img { display: block; width: 100%; height: auto; }
 /* the outline is printed in the room's own line colour: dark by day, cream after dark */
-.riso i { position: absolute; inset: 0; background: var(--link); transition: background 2s;
+.riso i { position: absolute; inset: 0; background: var(--link);
   -webkit-mask: var(--k) 0 0 / 100% 100% no-repeat; mask: var(--k) 0 0 / 100% 100% no-repeat; }
 html.look-c .riso { display: block; } html.look-c #st-mug { display: none; }
 html.look-c.mug-photo #riso-mug { display: none; } html.look-c.mug-photo #st-mug { display: block; }
@@ -495,10 +495,10 @@ html.look-c .spinelabel { display: grid; place-items: center; }
 .spinelabel span { font: 500 min(calc(11px * var(--u, 1)), 24px)/1.05 'DM Sans', sans-serif; color: #282828; text-align: center; letter-spacing: .01em; }
 .spinelabel::before { content: ''; position: absolute; left: -10px; top: -9px; width: 46px; height: 17px; transform: rotate(-24deg); background: rgba(236,224,196,.86); }
 
-.lampfall { display: none; position: absolute; left: -1400px; top: -400px; width: 5520px; height: 2330px; pointer-events: none; opacity: var(--lnight, 0); transition: opacity 2s;
+.lampfall { display: none; position: absolute; left: -1400px; top: -400px; width: 5520px; height: 2330px; pointer-events: none; opacity: var(--lnight, 0);
   mix-blend-mode: multiply; background: radial-gradient(2400px 1400px at 2270px 1650px, rgba(255,255,255,0) 45%, rgba(16,20,32,.3) 100%); }
 .lampcone { display: none; position: absolute; left: 0; top: 0; width: 2720px; height: 1530px; overflow: visible; pointer-events: none;
-  mix-blend-mode: screen; opacity: var(--lnight, 0); transition: opacity 2s; }
+  mix-blend-mode: screen; opacity: var(--lnight, 0); }
 html.look-c .lampfall, html.look-c .lampcone { display: block; }
 html.look-c.daylight .lampfall, html.look-c.daylight .lampcone { display: none; }
 /* phones: the paper grain and the evening edge-shade are too fine to see at this size but each costs a full-room layer, so they go */
@@ -619,7 +619,7 @@ html.look-c.val .riso.val { display: block; z-index: 4; transform: rotate(8deg);
 /* The Skill Set: one card in the box's drawing stands taller than the rest (scripts/box-skillset-card.py).
    this is its writing, laid on the card's own plane: the top edge rises 43.75 over 110.6, the sides lean 18 in 95 */
 .sscard { display: none; position: absolute; left: 62px; top: 58px; width: 119px; height: 60px; transform-origin: 0 0;
-  transform: matrix(.9294, -.3676, .1866, .9833, 0, 0); pointer-events: auto; text-decoration: none; color: var(--link); transition: color 2s; }
+  transform: matrix(.9294, -.3676, .1866, .9833, 0, 0); pointer-events: auto; text-decoration: none; color: var(--link); }
 .sscard span { position: absolute; left: 0; right: 0; top: 7px; text-align: center; white-space: nowrap; font: 400 15px/1 'Permanent Marker', 'Marker Felt', cursive; }
 .sscard::after { content: ''; position: absolute; left: 40px; right: 5px; top: 25px; height: 2px; background: #EC008C; }   /* the index card's red line, stopping short of the tab in front */
 .sscard:hover span, .sscard:focus-visible span { color: #EC008C; }
@@ -895,7 +895,7 @@ const ITEMS = [
   { c: 'affirm', crop: [1.36, .237, .1],  x: 1834, top: 168, w: 464, r:  1.2, hold: 'pin', pc: '#96E650', lx: 8, lr: 2 },
   { c: 'tmobile', crop: [1.25, .06, .03], x: 2314, top: 160, w: 440, r: -1.4, hold: 'pin', pc: '#f2c230', lx: 6, lr: -1.5 },
   { c: 'gitlab', crop: [1.8, .224, .135],  x: 1224, top: 514, w: 372, r:  1.6, hold: 'tape', tr: -4, lx: 7, lr: 2.5 },
-  { c: 'intuit', crop: [1.5, 0, .04],  x: 1722, top: 508, w: 464, r: -1.2, hold: 'pin', pc: '#ff6b4a', lx: 5, lr: -2 },
+  { c: 'intuit', crop: [1.03, .015, .02],  x: 1722, top: 508, w: 464, r: -1.2, hold: 'pin', pc: '#ff6b4a', lx: 5, lr: -2 },
   { c: 'trust20', crop: [1.5, .2, .04], x: 2098, top: 476, w: 236, r:  2.8, hold: 'polaroid' },
   { c: 'apple',   x: 2394, top: 494, w: 296, r: -1.6, hold: 'clip', lx: 9, lr: 1.5 },
 ];
@@ -1858,6 +1858,9 @@ const TZ_CITY = {
 // Open-Meteo weather codes -> what the window shows
 const wxFromCode = c => c >= 71 && c <= 77 || c === 85 || c === 86 ? 'snow' : c >= 51 && c <= 67 || c >= 80 && c <= 82 || c >= 95 ? 'rain' : c === 3 || c === 45 || c === 48 ? 'cloud' : 'clear';
 let liveWx = null;
+// is it cold outside the visitor's window? a warm room only fogs the glass when it is: 7C (about 45F) or below, or snowing. with no reading, winter months stand in
+let outTemp = (t => t === null || t === '' || !Number.isFinite(+t) ? null : +t)(new URLSearchParams(location.search).get('temp'));   // preview: ?temp=20 (Celsius)
+const coldOut = () => wxKind === 'snow' || liveWx === 'snow' || (outTemp === null ? isWinter : outTemp <= 7);
 // where the visitor is, roughly: Netlify's own lookup (netlify/edge-functions/where.js) gives the nearest city, so the window
 // shows the snow outside their real window. asked once a visit; if it can't answer, the time zone's city stands in
 let here = null;
@@ -1873,8 +1876,9 @@ async function liveWeather() {
   if (!ll) return null;
   const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
   try {
-    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${ll[0]}&longitude=${ll[1]}&current=weather_code,snow_depth`, { signal: ctl.signal });
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${ll[0]}&longitude=${ll[1]}&current=weather_code,snow_depth,temperature_2m`, { signal: ctl.signal });
     const j = await r.json();
+    if (Number.isFinite(j?.current?.temperature_2m)) outTemp = j.current.temperature_2m;
     const lying = isWinter && (j?.current?.snow_depth ?? 0) >= .01;   // a centimetre or more on the ground
     try { localStorage.setItem('cdSnow', JSON.stringify({ l: lying, t: Date.now() })); } catch {}
     if (isWinter && (lying !== snowLying || treesKind !== (lying ? 'snow' : 'winter'))) { snowLying = lying; settle(lying, 0); }
@@ -1916,6 +1920,7 @@ function applyLive(kind) {
   if (!still) { await wait(12000 + Math.random() * 10000); for (;;) { if (!document.hidden) weather(); await wait(150000 + Math.random() * 150000); } }   // no live weather: the old random showers
 })();
 /* ---------- breath on the window ----------
+   only when it's cold out (see coldOut): a warm room, a cold night.
    a mouse resting on the glass mists it over, spreading from where it is, and moving it draws a clear line, like a fingertip.
    on a phone a tap mists it, then a finger draws. leave it alone and it clears in a few seconds */
 function fogHolds() { return false; }   // is this press a drawing one? (then the room doesn't slide). filled in below
@@ -1989,7 +1994,7 @@ function fogHolds() { return false; }   // is this press a drawing one? (then th
     const bird = cardinal ? cardinal.gap(p) : Infinity;
     stage.classList.toggle('onbird', bird < 62);
     if (cardinal) cardinal.notice(p);
-    if (!on && bird < 185) { dwell = 0; return; }   // visiting the bird doesn't fog the glass in front of it
+    if (!on && (bird < 185 || !coldOut())) { dwell = 0; return; }   // visiting the bird doesn't fog the glass in front of it, and a mild day doesn't fog it at all
     if (!on) { dwell = dwell || performance.now(); if (performance.now() - dwell > 220) { breathe(p); last = p; } return; }
     draw(p);
   });
@@ -2005,7 +2010,7 @@ function fogHolds() { return false; }   // is this press a drawing one? (then th
     if (e.pointerType !== 'touch' || !press) return;
     const tap = Math.hypot(e.clientX - press.x, e.clientY - press.y) < 9 && performance.now() - press.t < 600;
     if (tap && cardinal && cardinal.gap(press.p) < 80) cardinal.startle();   // a tap on the bird is for the bird, not the glass
-    else if (tap && (!on || !pad.classList.contains('on'))) { touchy = true; holdFor = 4500; breathe(press.p); if (cardinal) cardinal.notice(press.p); }
+    else if (tap && (!on || !pad.classList.contains('on'))) { if (coldOut()) { touchy = true; holdFor = 4500; breathe(press.p); } if (cardinal) cardinal.notice(press.p); }
     press = null; last = null;
   });
   addEventListener('pointercancel', () => { press = null; last = null; });
@@ -2079,13 +2084,38 @@ function twinkleStart(bulbs) {
 const LOOK = (new URLSearchParams(location.search).get('look') || '').toLowerCase();
 if (/^[abc]$/.test(LOOK)) document.documentElement.classList.add('look-' + LOOK);
 if (new URLSearchParams(location.search).get('mug') === 'photo') document.documentElement.classList.add('mug-photo');
+/* dusk, on one clock: the wall, the lines and everything drawn move together, instead of each fading on its own.
+   shown.n eases after the hour; shown.w runs 0 (day room) to 1 (night room) over WALL seconds when the hour crosses dusk.
+   the lines swap ink for chalk in the short middle of that, as the wall passes mid-grey, so they never sink into it */
+let shown = null, toneTo = null, toneRaf = 0, toneAt = 0;
+const WALL = 1.1, TONE_GAP = matchMedia('(pointer: coarse)').matches ? 45 : 0;   // a phone redraws the fade about 20 times a second, plenty for a color change and much less work
 function lineTone(night, on) {
-  // light paper warms toward golden hour, then steps to a dark room; the line steps from ink to chalk at the same moment
-  const st = document.getElementById('stage').style, dk = night > .5;
-  const two = (a, b, c, d) => dk ? mix(c, d, (night - .5) * 2) : mix(a, b, night * 2);
+  toneTo = { n: night, on, w: night > .5 ? 1 : 0 };
+  if (!shown || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) { cancelAnimationFrame(toneRaf); toneRaf = 0; shown = { ...toneTo }; drawTone(night, on, toneTo.w); return; }
+  if (!toneRaf) { toneAt = 0; toneRaf = requestAnimationFrame(toneStep); }
+}
+function toneStep(t) {
+  if (toneAt && t - toneAt < TONE_GAP) { toneRaf = requestAnimationFrame(toneStep); return; }
+  const dt = toneAt ? Math.min(.12, (t - toneAt) / 1000) : .016, k = 1 - Math.exp(-dt / .3); toneAt = t;
+  shown.n += (toneTo.n - shown.n) * k; shown.on += (toneTo.on - shown.on) * k;
+  shown.w = shown.w < toneTo.w ? Math.min(toneTo.w, shown.w + dt / WALL) : Math.max(toneTo.w, shown.w - dt / WALL);
+  const done = shown.w === toneTo.w && Math.abs(toneTo.n - shown.n) < .012 && Math.abs(toneTo.on - shown.on) < .012;
+  if (done) shown = { ...toneTo };
+  drawTone(shown.n, shown.on, shown.w);
+  toneRaf = done ? 0 : requestAnimationFrame(toneStep);
+}
+function drawTone(night, on, w) {
+  drawColors(night, on, w);
+  try { if (parent !== window && parent.paperTone) parent.paperTone(); } catch {}   // the page under the room changes in the same frame
+}
+function drawColors(night, on, w) {
+  // light paper warms toward golden hour, then turns to a dark room
+  const st = document.getElementById('stage').style, dk = w > .5, wall = w * w * (3 - 2 * w), line = Math.min(1, Math.max(0, (w - .42) / .16));
+  const lerp3 = (a, b, t) => 'rgb(' + a.match(/[\d.]+/g).map((v, i) => Math.round(+v + (b.match(/[\d.]+/g)[i] - v) * t)).join(',') + ')';
+  const two = (a, b, c, d) => { const D = mix(a, b, Math.min(1, night * 2)), N = mix(c, d, Math.max(0, night - .5) * 2); return wall <= 0 ? D : wall >= 1 ? N : lerp3(D, N, wall); };
   const paper = two('#fbfcf9', '#f1e2c9', '#3a3a33', '#16181a');
   st.setProperty('--lpaper', paper);
-  st.setProperty('--link', dk ? '#ebece6' : '#282828');
+  st.setProperty('--link', mix('#282828', '#ebece6', line));
   st.setProperty('--lwood', two('#ece4d6', '#e4d2b2', '#33312b', '#2a2824'));
   st.setProperty('--lframe', two('#e9e6df', '#e2d4bb', '#45453d', '#2c2e29'));
   st.setProperty('--lblue', two('#9abdd7', '#a9b9c2', '#53697a', '#475a69'));
@@ -2120,7 +2150,7 @@ function lineTone(night, on) {
     st.setProperty('--lframe', two('#f6f3ec', '#efe2c9', '#4a5060', '#313848')); st.setProperty('--lrev', two('#ece8df', '#e6d6bb', '#3c4250', '#242a37'));
     st.setProperty('--lcork', two('#cfa874', '#c99c62', '#80694a', '#6a573c'));
     st.setProperty('--ldim', (1 - night * .08).toFixed(3)); st.setProperty('--lsat', '1');
-    st.setProperty('--castblend', night > .5 ? 'normal' : 'multiply');   // printed shadows: overprint by day, plain ink on the dark desk after dark (like the riso pieces')
+    st.setProperty('--castblend', dk ? 'normal' : 'multiply');   // printed shadows: overprint by day, plain ink on the dark desk after dark (like the riso pieces')
     st.setProperty('--lmug', '#96E650'); st.setProperty('--lblue', '#03599B'); st.setProperty('--lpink2', '#EC008C');
     document.documentElement.style.setProperty('--lpaper-page', P);
     return;
