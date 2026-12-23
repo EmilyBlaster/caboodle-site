@@ -96,6 +96,7 @@ html.daylight .stars .tw { animation-play-state: paused; }
 /* fingers only: while the glass is misted this sits over it, so drawing doesn't scroll the page or slide the room */
 .fogpad { position: absolute; left: 0; top: 0; width: 465px; height: 1100px; z-index: 3; display: none; touch-action: none; transform-origin: 0 0; }
 .fogpad.on { display: block; }
+.stage.onbird { cursor: pointer; }
 /* a far-off airliner by day: a few pixels of sunlit fuselage and a contrail */
 .jet path.trail { fill: none; stroke: #fff; stroke-linecap: round; filter: blur(.6px); }
 .wx.on { opacity: 1; }
@@ -180,6 +181,10 @@ html.daylight .stars .tw { animation-play-state: paused; }
 .work .glow { mix-blend-mode: screen; opacity: 0; }
 .work.focus .shade { opacity: .35; } .work.focus .glow { opacity: 0 !important; }
 .work img { display: block; width: 100%; height: auto; }
+.work .detail { display: block; overflow: hidden; }
+.work .detail img { transform: var(--crop); transform-origin: 0 0; transition: transform 1.6s cubic-bezier(.45,0,.2,1); }
+.work.focus .detail img { transform: none; }
+@media (prefers-reduced-motion: reduce) { .work .detail img { transition: none; } }
 /* a faint gloss across the photo paper */
 .work .ph::after { content: ''; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(125deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.12) 46%, rgba(255,255,255,0) 60%); }
@@ -886,14 +891,16 @@ const C = {
 /* the prints on the bare wall, in stage pixels: x is the print's center, top its top edge, w its width, r its tilt.
    sized up and hung over the blank sticky notes, so only the notes with writing show. the people's professors lives on the phone */
 const ITEMS = [
-  { c: 'airbnb',  x: 1308, top: 150, w: 540, r: -1.0, hold: 'pins2', pc: '#EC008C', pc2: '#2f7fd0', lx: 5, lr: -2.5 },
-  { c: 'affirm',  x: 1834, top: 168, w: 464, r:  1.2, hold: 'pin', pc: '#96E650', lx: 8, lr: 2 },
-  { c: 'tmobile', x: 2314, top: 160, w: 440, r: -1.4, hold: 'pin', pc: '#f2c230', lx: 6, lr: -1.5 },
-  { c: 'gitlab',  x: 1224, top: 514, w: 372, r:  1.6, hold: 'tape', tr: -4, lx: 7, lr: 2.5 },
-  { c: 'intuit',  x: 1722, top: 508, w: 464, r: -1.2, hold: 'pin', pc: '#ff6b4a', lx: 5, lr: -2 },
-  { c: 'trust20', x: 2098, top: 476, w: 236, r:  2.8, hold: 'polaroid' },
+  { c: 'airbnb', crop: [1.72, .005, .1],  x: 1308, top: 150, w: 540, r: -1.0, hold: 'pins2', pc: '#EC008C', pc2: '#2f7fd0', lx: 5, lr: -2.5 },
+  { c: 'affirm', crop: [1.36, .237, .1],  x: 1834, top: 168, w: 464, r:  1.2, hold: 'pin', pc: '#96E650', lx: 8, lr: 2 },
+  { c: 'tmobile', crop: [1.25, .06, .03], x: 2314, top: 160, w: 440, r: -1.4, hold: 'pin', pc: '#f2c230', lx: 6, lr: -1.5 },
+  { c: 'gitlab', crop: [1.8, .224, .135],  x: 1224, top: 514, w: 372, r:  1.6, hold: 'tape', tr: -4, lx: 7, lr: 2.5 },
+  { c: 'intuit', crop: [1.5, 0, .04],  x: 1722, top: 508, w: 464, r: -1.2, hold: 'pin', pc: '#ff6b4a', lx: 5, lr: -2 },
+  { c: 'trust20', crop: [1.5, .2, .04], x: 2098, top: 476, w: 236, r:  2.8, hold: 'polaroid' },
   { c: 'apple',   x: 2394, top: 494, w: 296, r: -1.6, hold: 'clip', lx: 9, lr: 1.5 },
 ];
+/* crop: [zoom, left, top]. on the board a print shows a close detail of its picture, because a whole screen squeezed into
+   200-odd pixels goes soft on an ordinary monitor; looked at closely, it opens out to the whole picture */
 const CLIP = `<svg class="clipper" viewBox="0 0 84 80" aria-hidden="true">
   <path d="M24 52 L38 12 M60 52 L46 12" stroke="#b9b9b6" stroke-width="3" fill="none" stroke-linecap="round"/>
   <circle cx="42" cy="9" r="7" fill="#1a1a1a"/><circle cx="40" cy="7" r="2.2" fill="#777"/>
@@ -918,7 +925,7 @@ function setSizes(i, px) {
   const t = new Image(); t.sizes = px; t.srcset = i.srcset; t.src = i.getAttribute('src');
   (t.decode ? t.decode() : Promise.resolve()).catch(() => {}).then(() => { if (i._want === px) i.sizes = px; });
 }
-function sizePrints(s) { document.querySelectorAll('.ph img[data-w]').forEach(i => { if (i.closest('.focus')) return; const px = Math.round(i.dataset.w * s);
+function sizePrints(s) { document.querySelectorAll('.ph img[data-w]').forEach(i => { if (i.closest('.focus')) return; const px = Math.round(i.dataset.w * i.dataset.z * s);
   if (!leaning && stage.classList.contains('moving') && parseFloat(i.sizes) > px) return;
   setSizes(i, px + 'px'); }); }
 
@@ -950,8 +957,8 @@ const prints = ITEMS.map(it => {
   // the client's name, written in marker: on the white strip of a polaroid, on a scrap of masking tape for everything else
   const who = c.k.split(' · ')[0];
   const label = it.hold === 'polaroid' ? `<i class="namepola" aria-hidden="true">${who}</i>` : `<i class="namelabel" aria-hidden="true" style="left:${it.lx ?? 6}%;--lr:${it.lr ?? -2}deg">${who}</i>`;
-  const ps = printSet(c.img);
-  el.innerHTML = `<div class="ph"><img src="${ps.src}" srcset="${ps.set}" sizes="${Math.round(it.w * .6)}px" data-w="${it.w}" alt=""><i class="shade"></i><i class="glow"></i></div>${holder}${label}`;
+  const ps = printSet(c.img), [z, cx, cy] = it.crop || [1, 0, 0];
+  el.innerHTML = `<div class="ph"><span class="detail"><img src="${ps.src}" srcset="${ps.set}" sizes="${Math.round(it.w * .6 * z)}px" data-w="${it.w}" data-z="${z}" style="--crop:translate(${-cx * z * 100}%, ${-cy * z * 100}%) scale(${z})" alt=""></span><i class="shade"></i><i class="glow"></i></div>${holder}${label}`;
   el.addEventListener('pointerenter', () => show(c)); el.addEventListener('pointerleave', () => show(null));
   el.addEventListener('focus', () => show(c)); el.addEventListener('blur', () => show(null));
   stage.appendChild(el);
@@ -1569,7 +1576,8 @@ const snowSeen = (() => { try { const c = JSON.parse(localStorage.getItem('cdSno
 if (!cardinalSeason) setTrees(null); else if (!isWinter) setTrees('winter'); else if (snowSeen !== null) setTrees(snowSeen ? 'snow' : 'winter'); else setTimeout(() => { if (!treesSet) setTrees('winter'); }, 600);
 
 // a cardinal on the bare branch, winter only (a real photo, cut out). it lives inside the branch, so it sways with it.
-// every so often it turns around, shuffles along the twig, or flies off and comes back a while later. gone at night
+// every so often it shuffles along the twig, or flies off and comes back a while later. gone at night.
+// it notices a visitor: a mouse coming near makes it stretch up and lean away, closer still and it hops aside, and a click or tap sends it off
 const cardinal = (() => {
   if (!cardinalSeason && !new URLSearchParams(location.search).get('cardinal')) return null;
   const NS = 'http://www.w3.org/2000/svg', still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1587,7 +1595,7 @@ const cardinal = (() => {
   body.appendChild(img); g.appendChild(body); twigs.appendChild(g);
   g.style.transition = 'opacity 2.5s';
   const SLOPE = 53;   // degrees the twig falls, left to right
-  let along = 0, facing = 1, puffed = 0, away = false, nightNow = 0;
+  let along = 0, facing = 1, puffed = 0, away = false, nightNow = 0, alert = false, relaxT = 0, lastHop = 0, backIn = 0;
   pose();
   const place = () => {
     const r = SLOPE * Math.PI / 180, x = P.x + along * Math.cos(r), y = P.y + along * Math.sin(r);
@@ -1629,11 +1637,25 @@ const cardinal = (() => {
     for (const n in fl) fl[n].style.display = n === k ? '' : 'none';
     wings.setAttribute('transform', `rotate(${-POSE[facing].tilt}) scale(${facing}, 1)`);   // level, and pointing the way it flies
   };
+  // where the middle of the bird is on the glass, and whether it's there to be seen
+  const middle = () => { const q = POSE[facing], a = SLOPE * Math.PI / 180; return [P.x + along * Math.cos(a) + (.5 - q.ax) * q.W, P.y + along * Math.sin(a) + (.5 - q.ay) * q.H]; };
+  const gap = p => { if (away || nightNow > .55) return Infinity; const m = middle(); return Math.hypot(p[0] - m[0], p[1] - m[1]); };
+  // wary: it draws itself up tall and thin and tips away from whoever it is, feet still on the twig. it never turns in view: a turning photo looks flat
+  img.style.transition = 'scale .22s cubic-bezier(.2,.8,.3,1), rotate .28s cubic-bezier(.2,.8,.3,1)';
+  const calm = () => { clearTimeout(relaxT); alert = false; img.style.scale = ''; img.style.rotate = ''; };
+  const notice = p => {
+    const d = gap(p); if (still || d > 185) return;
+    const side = p[0] < middle()[0] ? 1 : -1;
+    alert = true; img.style.scale = '.93 1.11'; img.style.rotate = `${side * (d < 85 ? 13 : 7)}deg`;
+    clearTimeout(relaxT); relaxT = setTimeout(() => { if (away) return; calm(); settle(); }, 1500);
+    if (d < 85 && performance.now() - lastHop > 750) { const to = Math.max(-24, Math.min(24, along + side * 13)); if (Math.abs(to - along) > 3) { lastHop = performance.now(); hop(to); } }
+  };
+  const startle = () => { if (still || away || nightNow > .55) return; backIn = 9000 + Math.random() * 6000; flyOff(); };   // shooed off, it's soon back
   let flapT = 0;
   const flap = () => { clearInterval(flapT); let up = true; frame('up'); flapT = setInterval(() => frame((up = !up) ? 'up' : 'down'), 58); };
   const stopFlap = () => clearInterval(flapT);
   const flyOff = () => {
-    away = true;
+    away = true; calm();
     const dir = facing;   // it leaves the way it faces, up and out of the glass
     // a quick crouch on the perch, then it springs and its wings go
     body.animate([{ translate: '0 0', scale: '1 1' }, { translate: '0 3px', scale: '1.04 .93' }], { duration: 110, easing: 'ease-in', fill: 'forwards' }).onfinish = function () {
@@ -1645,7 +1667,7 @@ const cardinal = (() => {
       ], { duration: 950, easing: 'cubic-bezier(.4,0,.75,.75)', fill: 'forwards' });
       a.onfinish = () => {
         stopFlap(); g.style.transition = 'none'; g.style.opacity = 0;
-        setTimeout(() => land(a), 60000 + Math.random() * 120000);
+        setTimeout(() => land(a), backIn || 20000 + Math.random() * 25000); backIn = 0;
       };
     };
   };
@@ -1668,16 +1690,16 @@ const cardinal = (() => {
   };
   if (!still) (function next() {
     setTimeout(() => {
-      if (!away && nightNow < .55 && !document.hidden) {
+      if (!away && !alert && nightNow < .55 && !document.hidden) {
         const r = Math.random();
         if (r < .45) settle();                                                        // a little dip as it shifts its weight
-        else if (r < .85) hop(Math.max(-22, Math.min(22, along + (Math.random() - .5) * 26)));   // shuffles along
+        else if (r < .93) hop(Math.max(-22, Math.min(22, along + (Math.random() - .5) * 26)));   // shuffles along
         else flyOff();
       }
       next();
     }, 3500 + Math.random() * 7000);
   })();
-  return { flyOff, light(night) { nightNow = night; show(); }, puff(on) { puffed = on ? 1 : 0; place(); } };
+  return { flyOff, notice, startle, gap, light(night) { nightNow = night; show(); }, puff(on) { puffed = on ? 1 : 0; place(); } };
 })();
 let wxKind = null, wxRaf = 0, wxEnd = 0, drops = [], flakes = [], streaks = [], wxSky = 0, wxLight = false;   // wxSky: how grey the sky stays once a fall eases off (a cloudy day stays grey)
 // one bead of water: dark rim, bright catchlight, drawn once and reused (a warm one catches the lamp after dark)
@@ -1962,12 +1984,17 @@ function fogHolds() { return false; }   // is this press a drawing one? (then th
     if (e.pointerType === 'touch') { if (on && press) { const p = at(e); if (p) draw(p); else last = null; } return; }
     if (drag) return;
     const p = free(e) ? at(e) : null;
-    if (!p) { last = null; dwell = 0; return; }
+    if (!p) { last = null; dwell = 0; stage.classList.remove('onbird'); return; }
     touchy = false; holdFor = 4000;
+    const bird = cardinal ? cardinal.gap(p) : Infinity;
+    stage.classList.toggle('onbird', bird < 62);
+    if (cardinal) cardinal.notice(p);
+    if (!on && bird < 185) { dwell = 0; return; }   // visiting the bird doesn't fog the glass in front of it
     if (!on) { dwell = dwell || performance.now(); if (performance.now() - dwell > 220) { breathe(p); last = p; } return; }
     draw(p);
   });
-  stage.addEventListener('pointerleave', () => { last = null; dwell = 0; });
+  stage.addEventListener('pointerleave', () => { last = null; dwell = 0; stage.classList.remove('onbird'); });
+  stage.addEventListener('click', e => { const p = cardinal && free(e) ? at(e) : null; if (p && cardinal.gap(p) < 62) { cardinal.startle(); stage.classList.remove('onbird'); } });
   fogHolds = e => {
     const p = free(e) ? at(e) : null; if (!p) return false;
     if (e.pointerType === 'touch') { press = { x: e.clientX, y: e.clientY, t: performance.now(), p }; if (e.target !== pad) return false; pad.setPointerCapture(e.pointerId); }
@@ -1977,7 +2004,8 @@ function fogHolds() { return false; }   // is this press a drawing one? (then th
   addEventListener('pointerup', e => {
     if (e.pointerType !== 'touch' || !press) return;
     const tap = Math.hypot(e.clientX - press.x, e.clientY - press.y) < 9 && performance.now() - press.t < 600;
-    if (tap && (!on || !pad.classList.contains('on'))) { touchy = true; holdFor = 4500; breathe(press.p); }
+    if (tap && cardinal && cardinal.gap(press.p) < 80) cardinal.startle();   // a tap on the bird is for the bird, not the glass
+    else if (tap && (!on || !pad.classList.contains('on'))) { touchy = true; holdFor = 4500; breathe(press.p); if (cardinal) cardinal.notice(press.p); }
     press = null; last = null;
   });
   addEventListener('pointercancel', () => { press = null; last = null; });
