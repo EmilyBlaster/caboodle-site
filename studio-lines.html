@@ -75,6 +75,9 @@ html.daylight .stars .tw { animation-play-state: paused; }
 /* a snow sky is flat and pale, not blue: the sky drains of colour, the sun-lit clouds go, and a pale haze softens the city */
 .outside .sky, .outside .clouds { transition: filter 8s, opacity 8s; }
 .outside.snowing .sky { filter: saturate(.12) brightness(1.04); }
+/* cloud and rain: the blue drains out and the whole view greys, so 11am reads as an overcast morning, not as dusk. after dark it goes back to a night sky */
+.outside.grey .sky { filter: saturate(calc(.16 + .84 * var(--wxn, 0))) brightness(calc(1.22 - .22 * var(--wxn, 0))); }
+.outside.grey .overcast { background: linear-gradient(180deg, #b4b9bf 0%, #bfc3c8 70%, #c6cacd 100%); filter: brightness(calc(1 - .44 * var(--wxn, 0))); }
 .outside.snowing .clouds { opacity: 0 !important; }
 .outside.snowing .overcast { background: linear-gradient(180deg, #c3c7cc 0%, #cfd2d6 60%, #d8dadc 100%); mix-blend-mode: normal; filter: brightness(calc(1 - .72 * var(--wxn, 0))); transition: opacity 6s, filter 2s; }   /* a snow sky is pale by day and dark slate after dark, never fog */
 /* no sun in the room under a grey sky: the whole room (prints too) goes a little dimmer and cooler */
@@ -87,6 +90,12 @@ html.daylight .stars .tw { animation-play-state: paused; }
 /* snow that sticks to the glass: builds slowly through a snow spell, melts slowly after */
 .frost { width: 500px; height: 1130px; pointer-events: none; opacity: 0; transition: opacity 45s linear; }
 .frost.melt { transition: opacity 25s linear; }
+/* breath on the glass: move over the window (or tap it) and it mists up, then a finger or the mouse draws in it. switched on only while it's showing */
+.fog { width: 500px; height: 1130px; pointer-events: none; display: none; }
+.fog.on { display: block; }
+/* fingers only: while the glass is misted this sits over it, so drawing doesn't scroll the page or slide the room */
+.fogpad { position: absolute; left: 0; top: 0; width: 465px; height: 1100px; z-index: 3; display: none; touch-action: none; transform-origin: 0 0; }
+.fogpad.on { display: block; }
 /* a far-off airliner by day: a few pixels of sunlit fuselage and a contrail */
 .jet path.trail { fill: none; stroke: #fff; stroke-linecap: round; filter: blur(.6px); }
 .wx.on { opacity: 1; }
@@ -185,11 +194,11 @@ html.daylight .stars .tw { animation-play-state: paused; }
 .tape.tl { top: -8px; left: -30px; transform: rotate(-38deg); width: 84px; }
 .tape.tr { top: -8px; right: -30px; transform: rotate(36deg); width: 84px; }
 /* the client's name on each print: marker on a scrap of tape, the size of the room's captions on a laptop */
-.namelabel { position: absolute; z-index: 3; bottom: -15px; padding: 5px 13px 3px; transform: rotate(var(--lr, -2deg)); white-space: nowrap; pointer-events: none;
-  font: 400 23px/1 'Permanent Marker', 'Marker Felt', cursive; color: #2a272a; background: rgba(236,226,199,.96); box-shadow: 0 2px 3px rgba(0,0,0,.18);
+.namelabel { position: absolute; z-index: 3; bottom: -22px; padding: 6px 17px 4px; transform: rotate(var(--lr, -2deg)); white-space: nowrap; pointer-events: none;
+  font: 400 34px/1 'Permanent Marker', 'Marker Felt', cursive; color: #2a272a; background: rgba(236,226,199,.96); box-shadow: 0 2px 3px rgba(0,0,0,.18);
   clip-path: polygon(0 12%, 4% 0, 9% 10%, 14% 2%, 86% 4%, 92% 0, 97% 11%, 100% 3%, 98% 88%, 100% 100%, 95% 91%, 89% 100%, 11% 96%, 6% 100%, 2% 90%); }
 .namepola { position: absolute; z-index: 3; left: 0; right: 0; bottom: 5%; text-align: center; pointer-events: none;
-  font: 400 23px/1 'Permanent Marker', 'Marker Felt', cursive; color: var(--link, #2a272a); transition: color 2s; transform: rotate(-1.5deg); }   /* follows the polaroid frame: dark ink by day, cream after dark */
+  font: 400 34px/1 'Permanent Marker', 'Marker Felt', cursive; color: var(--link, #2a272a); transition: color 2s; transform: rotate(-1.5deg); }   /* follows the polaroid frame: dark ink by day, cream after dark */
 .work.laptop .namelabel { display: none; }
 /* a push pin */
 .pin { position: absolute; z-index: 2; top: -9px; left: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%;
@@ -499,7 +508,7 @@ html.look-c .lines .warm, html.look-c .lines .lampdraw, html.look-c .lines .grai
   background: rgba(236,224,196,.86); box-shadow: 0 0 0 1px rgba(160,140,100,.2); z-index: 1; }
 html.look-c .clip { display: block; }
 
-.pola { display: none; position: absolute; left: 2282px; top: 706px; width: 120px; transform: rotate(4deg);
+.pola { display: none; position: absolute; left: 2276px; top: 706px; width: 156px; transform: rotate(4deg);
   filter: drop-shadow(3px 4px 3px rgba(40,30,20,.28)); pointer-events: none; }
 .pola img { display: block; width: 100%; filter: brightness(var(--ldim, 1)); }
 /* a blue push pin through the top border */
@@ -508,24 +517,24 @@ html.look-c .clip { display: block; }
 html.look-c .lines .swatch, html.look-c .lines .swatchpin { display: none; }
 html.look-c .pola { display: block; }
 /* when a gust comes through the window the polaroid swings on its tack, in stop-motion: held poses at 8 a second, like a photo nudged frame by frame */
-.pola { transform-origin: 61px 13px; }
+.pola { transform-origin: 79px 17px; }
 @keyframes polasway { 0% { rotate: 0deg; } 7% { rotate: 4deg; } 14% { rotate: 8deg; } 21% { rotate: 9deg; } 29% { rotate: 6deg; } 36% { rotate: 1deg; } 43% { rotate: -4deg; }
   50% { rotate: -6deg; } 57% { rotate: -4deg; } 64% { rotate: 0deg; } 71% { rotate: 3deg; } 79% { rotate: 3deg; } 86% { rotate: 1deg; } 93% { rotate: -1deg; } 100% { rotate: 0deg; } }
 .pola.sway { animation: polasway 1.75s step-end; }
 @media (prefers-reduced-motion: reduce) { .pola.sway { animation: none; } }
 /* the dogs' names, written in marker straight on the polaroid's white edge; the photo's own strip, so dark ink day and night */
 .polaname { position: absolute; left: 0; right: 0; bottom: 4.5%; text-align: center; white-space: nowrap; font-style: normal;
-  font: 400 15px/1 'Permanent Marker', 'Marker Felt', cursive; color: #2a272a; opacity: .88; transform: rotate(-2.5deg); filter: brightness(var(--ldim, 1)); }
+  font: 400 20px/1 'Permanent Marker', 'Marker Felt', cursive; color: #2a272a; opacity: .88; transform: rotate(-2.5deg); filter: brightness(var(--ldim, 1)); }
 html.look-c .pola { pointer-events: auto; }
 /* the bubble: ink line and paper, no shadow (it is drawn, not cut out); pops in held frames like the polaroid's swing */
 .polabub { position: absolute; overflow: visible; pointer-events: none; opacity: 0; z-index: 6; }
 .polabub path { fill: var(--lpaper, #fbfcf9); stroke: var(--link, #282828); stroke-width: 3.5; stroke-linejoin: round; }
 .polabub text { font-family: 'Permanent Marker', 'Marker Felt', cursive; fill: var(--link, #282828); }
 /* the husky's: big, above the photo, its tail down to her head */
-.polabub.big { left: 2160px; top: 600px; width: 180px; height: 110px; transform-origin: 78% 98%; }
+.polabub.big { left: 2166px; top: 600px; width: 180px; height: 110px; transform-origin: 78% 98%; }
 .polabub.big text { font-size: 42px; }
 /* the little one's: small, off the photo's right edge at his height, a beat late */
-.polabub.small { left: 2392px; top: 798px; width: 96px; height: 56px; transform-origin: 6% 4%; }
+.polabub.small { left: 2424px; top: 822px; width: 96px; height: 56px; transform-origin: 6% 4%; }
 .polabub.small path { stroke-width: 3; }
 .polabub.small text { font-size: 21px; }
 .polabub.on { opacity: 1; animation: barkpop .5s step-end; }
@@ -560,15 +569,15 @@ html.look-c #prop-tall { margin-left: 110px; }
 html.look-c .pin { width: 24px; height: 24px; margin-left: -12px; top: -10px; border: 0; border-radius: 0; box-shadow: none;
   background: url(assets/scenes/desk/canva/tack-brass.webp) center / contain no-repeat; filter: drop-shadow(2px 4px 2px rgba(40,30,20,.35)) brightness(var(--ldim, 1)); }
 html.look-c .work:nth-of-type(3n) .pin, html.look-c .pin.r { background-image: url(assets/scenes/desk/canva/tack-pearl.webp); }
-html.look-c .pola::after { background: url(assets/scenes/desk/canva/tack-pearl.webp) center / contain no-repeat; box-shadow: none; width: 22px; height: 22px; left: 49px; top: 2px;
+html.look-c .pola::after { background: url(assets/scenes/desk/canva/tack-pearl.webp) center / contain no-repeat; box-shadow: none; width: 22px; height: 22px; left: 68px; top: 4px;
   filter: drop-shadow(1px 2px 1px rgba(0,0,0,.35)); }
 .dried { display: none; position: absolute; pointer-events: none; filter: drop-shadow(3px 4px 3px rgba(40,30,20,.22)); }
 .dried img { display: block; width: 100%; filter: brightness(var(--ldim, 1)); }
 html.look-c .dried { display: block; }
-.dried.daisy { left: 1400px; top: 664px; width: 118px; transform: rotate(-12deg); }
+.dried.daisy { left: 1394px; top: 672px; width: 118px; transform: rotate(-12deg); }
 .dried.daisy::after { content: ''; position: absolute; left: 47px; top: 46px; width: 24px; height: 24px; background: url(assets/scenes/desk/canva/tack-brass.webp) center / contain no-repeat;
   filter: drop-shadow(1px 2px 1px rgba(0,0,0,.35)); }
-.dried.stem { left: 2196px; top: 600px; width: 96px; transform: rotate(-28deg); }
+.dried.stem { left: 2186px; top: 664px; width: 96px; transform: rotate(-28deg); }
 .dried.stem::after { display: none; content: ''; position: absolute; left: 22px; top: 118px; width: 64px; height: 20px; transform: rotate(-24deg);
   background: rgba(236,224,196,.86); box-shadow: 0 0 0 1px rgba(160,140,100,.2); }
 
@@ -656,8 +665,10 @@ html.look-c .sscard { display: block; }
     <svg class="visit" id="visit" viewBox="0 0 500 1130" preserveAspectRatio="none" aria-hidden="true"></svg>
     <canvas class="wx" id="wx" width="500" height="1130"></canvas>
     <canvas class="frost" id="frost" width="1000" height="2260"></canvas>
+    <canvas class="fog" id="fog" width="500" height="1130"></canvas>
     <div class="glass" id="glass"></div>
   </div>
+  <div class="fogpad" id="fogpad" aria-hidden="true"></div>
   <img class="plate" id="day" alt="" style="--m: url(assets/scenes/wall-mask.webp?v=4)">
   <img class="plate night" id="night" alt="" style="--m: url(assets/scenes/wall-mask.webp?v=4)">
   <svg class="lines" id="lines" viewBox="0 -400 2720 1930" aria-hidden="true">
@@ -875,13 +886,13 @@ const C = {
 /* the prints on the bare wall, in stage pixels: x is the print's center, top its top edge, w its width, r its tilt.
    sized up and hung over the blank sticky notes, so only the notes with writing show. the people's professors lives on the phone */
 const ITEMS = [
-  { c: 'airbnb',  x: 1336, top: 150, w: 540, r: -1.0, hold: 'pins2', pc: '#EC008C', pc2: '#2f7fd0', lx: 5, lr: -2.5 },
-  { c: 'affirm',  x: 1858, top: 170, w: 420, r:  1.2, hold: 'pin', pc: '#96E650', lx: 8, lr: 2 },
-  { c: 'tmobile', x: 2330, top: 158, w: 390, r: -1.4, hold: 'pin', pc: '#f2c230', lx: 6, lr: -1.5 },
-  { c: 'gitlab',  x: 1246, top: 520, w: 340, r:  1.6, hold: 'tape', tr: -4, lx: 7, lr: 2.5 },
-  { c: 'intuit',  x: 1704, top: 512, w: 440, r: -1.2, hold: 'pin', pc: '#ff6b4a', lx: 5, lr: -2 },
-  { c: 'trust20', x: 2066, top: 452, w: 226, r:  2.8, hold: 'polaroid' },
-  { c: 'apple',   x: 2396, top: 486, w: 270, r: -1.6, hold: 'clip', lx: 9, lr: 1.5 },
+  { c: 'airbnb',  x: 1308, top: 150, w: 540, r: -1.0, hold: 'pins2', pc: '#EC008C', pc2: '#2f7fd0', lx: 5, lr: -2.5 },
+  { c: 'affirm',  x: 1834, top: 168, w: 464, r:  1.2, hold: 'pin', pc: '#96E650', lx: 8, lr: 2 },
+  { c: 'tmobile', x: 2314, top: 160, w: 440, r: -1.4, hold: 'pin', pc: '#f2c230', lx: 6, lr: -1.5 },
+  { c: 'gitlab',  x: 1224, top: 514, w: 372, r:  1.6, hold: 'tape', tr: -4, lx: 7, lr: 2.5 },
+  { c: 'intuit',  x: 1722, top: 508, w: 464, r: -1.2, hold: 'pin', pc: '#ff6b4a', lx: 5, lr: -2 },
+  { c: 'trust20', x: 2098, top: 476, w: 236, r:  2.8, hold: 'polaroid' },
+  { c: 'apple',   x: 2394, top: 494, w: 296, r: -1.6, hold: 'clip', lx: 9, lr: 1.5 },
 ];
 const CLIP = `<svg class="clipper" viewBox="0 0 84 80" aria-hidden="true">
   <path d="M24 52 L38 12 M60 52 L46 12" stroke="#b9b9b6" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -889,12 +900,13 @@ const CLIP = `<svg class="clipper" viewBox="0 0 84 80" aria-hidden="true">
   <path d="M10 50 L74 50 L70 74 L14 74 Z" fill="#141414"/><path d="M12 52 L72 52 L71 57 L13 57 Z" fill="#3a3a3a"/></svg>`;
 
 // the prints come in room sizes (scripts/print-sizes.py): Chrome softens a cover it must shrink 3x or more,
-// so the browser picks a 480 or 960px copy to fit the screen, and the full cover when a print is looked at closely
+// so the browser picks the copy closest to the size on screen, and the full cover when a print is looked at closely
 const SMALL = Math.min(window.screen.width, window.screen.height) < 600;   // a phone: Safari kills and reloads a page that draws too much, so the room holds back there
+const PRINT_STEPS = [140, 170, 200, 240, 280, 330, 400, 480, 600, 960];   // the copies scripts/print-sizes.py makes
 const PRINT_W = { 'airbnb-3': 1600, 'affirm-library': 1400, tmobile: 1400, gitlab: 1400, 'intuit-2': 953, trust20: 846, apple: 1400 };
 function printSet(img) { const n = img.split('/').pop().replace('.webp', ''), full = PRINT_W[n];
   if (!full) return { src: img, set: '' };
-  const copies = [480, 960].filter(w => w < full).map(w => [`assets/scenes/desk/prints/${n}-${w}.webp`, w]);
+  const copies = PRINT_STEPS.filter(w => w < full).map(w => [`assets/scenes/desk/prints/${n}-${w}.webp`, w]);
   const set = copies.map(([u, w]) => `${u} ${w}w`); if (!SMALL || full <= 1000) set.push(`${img} ${full}w`);   /* a phone stops at the 960 copy: the full covers cost more memory than Safari gives a phone tab */
   return { src: copies[copies.length - 1][0], set: set.join(', ') }; }
 /* a print swaps to a bigger or smaller copy only once that copy is loaded and decoded, so it never blinks;
@@ -1208,7 +1220,7 @@ addEventListener('wheel', e => { if (!document.body.classList.contains('phone-up
 addEventListener('keydown', e => { if (leaning) return; if (e.key === 'ArrowRight') panBy(-120); if (e.key === 'ArrowLeft') panBy(120); });
 // drag to pan. a drag that moves more than a few pixels doesn't count as a click on a print
 let drag = null, dragged = false;
-stage.addEventListener('pointerdown', e => { if (leaning) return; drag = { x: e.clientX, p: panX }; dragged = false; });
+stage.addEventListener('pointerdown', e => { if (leaning || fogHolds(e)) return; drag = { x: e.clientX, p: panX }; dragged = false; });
 addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) dragged = true; if (dragged) { panX = drag.p + dx; fit(); hint.classList.add('gone'); } });
 addEventListener('pointerup', () => { drag = null; });
 stage.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
@@ -1516,12 +1528,15 @@ async function mothVisit() {
 }
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   // the distant flock was cut: drawn birds read fake next to the photo sparrow
-  const day = [birdVisit, jetVisit, balloonVisit].map(once), dark = [planeVisit, mothVisit].map(once);
+  // only visitors that can come right now take a turn, so a turn is never spent on nobody (the sparrow and the balloon sit out the winter)
+  const fair = () => !wxKind && !isWinter && nightNow <= .2 && (!liveWx || liveWx === 'clear');
+  const day = [[birdVisit, () => !cardinalSeason], [jetVisit, () => !wxKind], [balloonVisit, fair]].map(([f, ok]) => [once(f), ok]), dark = [planeVisit, mothVisit].map(f => [once(f), () => true]);
   let last;
   (async function loop() {
     await wait(9000);
     for (;;) {
-      const all = nightNow > .6 ? dark : day, rest = all.filter(f => f !== last), pool = rest.length ? rest : all;
+      const all = (nightNow > .6 ? dark : day).filter(([, ok]) => ok()).map(([f]) => f), rest = all.filter(f => f !== last), pool = rest.length ? rest : all;
+      if (!pool.length) { await wait(8000); continue; }
       last = pool[Math.floor(Math.random() * pool.length)];
       if (!document.hidden) await last().catch(() => {});
       await wait(22000 + Math.random() * 26000);
@@ -1781,7 +1796,7 @@ let overcast = 0;
 // grey day: the desk lamp goes on early; by evening the real night lamp in the photo takes over
 function dayLamp() { const dl = document.getElementById('daylamp'); if (dl) dl.style.opacity = (Math.min(1, overcast * 1.4) * Math.max(0, 1 - roomOn * 1.6)).toFixed(2); }
 const overcastTo = v => {
-  overcast = v; document.getElementById('overcast').style.setProperty('--wxn', nightNow.toFixed(2)); document.getElementById('overcast').style.opacity = wxKind === 'snow' && !wxLight ? v * .5 * (1 - nightNow * .6) : v * (1 - nightNow * .2);
+  overcast = v; document.querySelector('.outside').style.setProperty('--wxn', nightNow.toFixed(2)); document.querySelector('.outside').classList.toggle('grey', v > 0 && wxKind !== 'snow'); document.getElementById('overcast').style.opacity = wxKind === 'snow' && !wxLight ? v * .5 * (1 - nightNow * .6) : v * (1 - nightNow * .2);
   document.querySelector('.outside').classList.toggle('snowing', wxKind === 'snow' && v > 0);
   const g = document.querySelector('.gloom'); if (g) g.style.opacity = (v * (1 - nightNow) * .85).toFixed(2);   // after dark the lamp rules, no daylight to lose
   const sf = document.getElementById('sunfall'); if (sf) sf.style.opacity = ((1 - nightNow) * (1 - v)).toFixed(2);   // clouds or snow roll in: the sun's patches on the desk fade with them
@@ -1877,6 +1892,95 @@ function applyLive(kind) {
     return;
   }
   if (!still) { await wait(12000 + Math.random() * 10000); for (;;) { if (!document.hidden) weather(); await wait(150000 + Math.random() * 150000); } }   // no live weather: the old random showers
+})();
+/* ---------- breath on the window ----------
+   a mouse resting on the glass mists it over, spreading from where it is, and moving it draws a clear line, like a fingertip.
+   on a phone a tap mists it, then a finger draws. leave it alone and it clears in a few seconds */
+function fogHolds() { return false; }   // is this press a drawing one? (then the room doesn't slide). filled in below
+(() => {
+  if (ONLY) return;
+  const W = 500, H = 1130, cv = document.getElementById('fog'), pad = document.getElementById('fogpad'), out = document.querySelector('.outside');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cx, mist, mx, marks, kx;                 // the canvas on show, the mist itself, and the lines drawn in it
+  let on = false, level = 0, spread = 0, from = [250, 560], touched = 0, holdFor = 4000, last = null, run = 0, drips = [], raf = 0, then = 0, heal = 0, dwell = 0;
+  pad.style.transform = getComputedStyle(out).transform;
+  const layer = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+  // where on the glass a point on the screen is: undo the room's scale, then the window's perspective
+  let glassInv = null;
+  function at(e) {
+    glassInv = glassInv || new DOMMatrix(getComputedStyle(out).transform).inverse();
+    const room = new DOMMatrix(getComputedStyle(stage).transform).inverse().transformPoint(new DOMPoint(e.clientX, e.clientY));
+    const q = glassInv.transformPoint(new DOMPoint(room.x, room.y)), x = q.x / q.w, y = q.y / q.w;
+    return inPane(x, y) ? [x, y] : null;
+  }
+  const free = e => !leaning && !document.body.classList.contains('phone-up') && !(e.target.closest && e.target.closest('a, button, .pola, .bar, .clock'));
+  function paintMist() {   // pale by day, a cool slate after dark; thicker low on the glass, a little uneven, like the real thing
+    mx.clearRect(0, 0, W, H);
+    const n = nightNow, c = [232 - 112 * n, 237 - 103 * n, 241 - 86 * n].map(Math.round).join(',');
+    const g = mx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgba(${c},${.74 - .2 * n})`); g.addColorStop(1, `rgba(${c},${.88 - .16 * n})`);
+    mx.fillStyle = g; mx.fillRect(0, 0, W, H);
+    mx.globalCompositeOperation = 'destination-out';
+    for (let i = 0; i < 46; i++) { const x = Math.random() * W, y = Math.random() * H, s = 50 + Math.random() * 120, b = mx.createRadialGradient(x, y, 0, x, y, s);
+      b.addColorStop(0, `rgba(0,0,0,${.05 + Math.random() * .08})`); b.addColorStop(1, 'rgba(0,0,0,0)'); mx.fillStyle = b; mx.fillRect(x - s, y - s, s * 2, s * 2); }
+    mx.globalCompositeOperation = 'source-over';
+  }
+  function breathe(p) {
+    if (!cx) { cx = cv.getContext('2d'); mist = layer(); mx = mist.getContext('2d'); marks = layer(); kx = marks.getContext('2d'); kx.lineCap = kx.lineJoin = 'round'; }
+    if (!on) { on = true; from = p; level = 1; spread = still ? 1 : 0; drips = []; kx.clearRect(0, 0, W, H); paintMist(); cv.classList.add('on'); then = 0; heal = 0; raf = requestAnimationFrame(frame); }
+    touched = performance.now();
+  }
+  function rub(a, b, w) { for (const [k, o] of [[1.55, .3], [1, 1]]) { kx.strokeStyle = `rgba(0,0,0,${o})`; kx.lineWidth = w * k; kx.beginPath(); kx.moveTo(a[0], a[1]); kx.lineTo(b[0], b[1]); kx.stroke(); } }
+  function draw(p) {
+    touched = performance.now();
+    if (last && (last[0] < 232) === (p[0] < 232)) {   // a line stops at the bar between the panes
+      rub(last, p, 17); run += Math.hypot(p[0] - last[0], p[1] - last[1]);
+      if (!still && run > 260 && drips.length < 4) { run = Math.random() * 120; drips.push({ x: p[0], y: p[1] + 6, end: p[1] + 70 + Math.random() * 150, v: 26 + Math.random() * 30, w: 0 }); }   // now and then a bead gathers and runs
+    }
+    last = p;
+  }
+  function frame(t) {
+    const dt = Math.min(.05, then ? (t - then) / 1000 : .016); then = t;
+    spread = Math.min(1, spread + dt / 1.5);
+    const idle = t - touched > holdFor;
+    level = Math.max(0, Math.min(1, level + (idle ? -dt / 5 : dt / .8)));
+    pad.classList.toggle('on', touchy && !idle);
+    if (level <= 0) { on = false; last = null; cv.classList.remove('on'); cx.clearRect(0, 0, W, H); return; }
+    for (const d of drips) { const y = Math.min(d.end, d.y + d.v * dt), x = d.x + Math.sin(y * .09) * .35; rub([d.x, d.y], [x, y], 4.2); d.x = x; d.y = y; }
+    drips = drips.filter(d => d.y < d.end && d.y < H);
+    if ((heal += dt) > .5) { heal = 0; kx.globalCompositeOperation = 'destination-out'; kx.fillStyle = 'rgba(0,0,0,.035)'; kx.fillRect(0, 0, W, H); kx.globalCompositeOperation = 'source-over'; }   // old lines slowly mist back over
+    cx.globalCompositeOperation = 'source-over'; cx.clearRect(0, 0, W, H);
+    cx.globalAlpha = level * level * (3 - 2 * level); cx.drawImage(mist, 0, 0); cx.globalAlpha = 1;
+    cx.globalCompositeOperation = 'destination-out'; cx.drawImage(marks, 0, 0);
+    if (spread < 1) { const R = 60 + 1300 * (1 - Math.pow(1 - spread, 2)), g = cx.createRadialGradient(from[0], from[1], R * .35, from[0], from[1], R);
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); cx.globalCompositeOperation = 'destination-in'; cx.fillStyle = g; cx.fillRect(0, 0, W, H); }
+    cx.globalCompositeOperation = 'source-over';
+    raf = requestAnimationFrame(frame);
+  }
+  let touchy = false, press = null;
+  // the mouse: a short rest on the glass first, so just crossing the window on the way to the menu doesn't fog it
+  stage.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') { if (on && press) { const p = at(e); if (p) draw(p); else last = null; } return; }
+    if (drag) return;
+    const p = free(e) ? at(e) : null;
+    if (!p) { last = null; dwell = 0; return; }
+    touchy = false; holdFor = 4000;
+    if (!on) { dwell = dwell || performance.now(); if (performance.now() - dwell > 220) { breathe(p); last = p; } return; }
+    draw(p);
+  });
+  stage.addEventListener('pointerleave', () => { last = null; dwell = 0; });
+  fogHolds = e => {
+    const p = free(e) ? at(e) : null; if (!p) return false;
+    if (e.pointerType === 'touch') { press = { x: e.clientX, y: e.clientY, t: performance.now(), p }; if (e.target !== pad) return false; pad.setPointerCapture(e.pointerId); }
+    if (!on) return false;
+    last = p; draw([p[0] + .1, p[1]]); return true;
+  };
+  addEventListener('pointerup', e => {
+    if (e.pointerType !== 'touch' || !press) return;
+    const tap = Math.hypot(e.clientX - press.x, e.clientY - press.y) < 9 && performance.now() - press.t < 600;
+    if (tap && (!on || !pad.classList.contains('on'))) { touchy = true; holdFor = 4500; breathe(press.p); }
+    press = null; last = null;
+  });
+  addEventListener('pointercancel', () => { press = null; last = null; });
 })();
 window.__visit = { balloonVisit: once(balloonVisit), jetVisit: once(jetVisit), birdVisit: once(birdVisit), flockVisit: once(flockVisit), planeVisit, mothVisit: once(mothVisit), weather, wxStop };   // handy for previewing each one
 
