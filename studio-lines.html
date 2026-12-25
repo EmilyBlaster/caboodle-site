@@ -643,6 +643,43 @@ html.look-c .sscard { display: block; }
   83% { opacity: 1; translate: calc(var(--dx) * 1.15) 10px; scale: .6; }
   92%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .pstars.pop .pstar { animation: none; visibility: hidden; } }
+
+/* ---------- the notebook lifts off the desk and opens to a hello ---------- */
+.nblift { position: fixed; inset: 0; z-index: 40; transform: translateZ(1000px); display: none; place-items: center; overflow: auto; padding: 20px; box-sizing: border-box;
+  background: rgba(10,12,14,.3); }   /* gone while closed: a hidden full-screen layer costs a phone memory */
+.nblift.open { display: grid; animation: nbin .35s; }
+@keyframes nbin { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .nblift.open { animation: none; } }
+.nbwrap { position: relative; outline: none; width: max(min(720px, calc(100vw - 40px)), min(1000px, calc(100vw - 40px), calc((100vh - 84px) * 1.5625))); }
+.nbbook { position: relative; container-type: inline-size; aspect-ratio: 1000 / 640; color: #282828; }
+.nbbook > picture img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+body.phone-up .hint { opacity: 0; }
+/* 1 unit = 1px on the 1000-wide print, so the words stay on the printed lines at any size */
+.nbphoto { position: absolute; left: calc(var(--u1) * 158); top: calc(var(--u1) * 118); width: calc(var(--u1) * 236); padding: calc(var(--u1) * 13) calc(var(--u1) * 13) calc(var(--u1) * 48); box-sizing: content-box; background: #f6f3ec; border: calc(var(--u1) * 4) solid #282828; transform: rotate(-4deg); }
+.nbphoto img { display: block; width: 100%; height: auto; }
+.nbphoto::before { content: ''; position: absolute; left: 50%; top: calc(var(--u1) * -20); width: calc(var(--u1) * 96); height: calc(var(--u1) * 28); margin-left: calc(var(--u1) * -48); background: rgba(236,224,196,.95); transform: rotate(2deg); }
+.nbphoto span { position: absolute; left: 0; right: 0; bottom: calc(var(--u1) * 11); text-align: center; font: 400 calc(var(--u1) * 24)/1 'Permanent Marker', 'Marker Felt', cursive; }
+.nbwords { position: absolute; left: calc(var(--u1) * 541); top: calc(var(--u1) * 89); width: calc(var(--u1) * 352); --row: calc(var(--u1) * 32); transform: skewY(2.29deg); transform-origin: 0 0; }
+.nbwords, .nbacts a { color: #26262a; }
+.nbwords { -webkit-mask: url(assets/scenes/desk/stickers/pencil-grain.webp) 0 0 / 128px; mask: url(assets/scenes/desk/stickers/pencil-grain.webp) 0 0 / 128px; }   /* graphite catches on the paper */
+.nbbr { display: none; }
+.nbwords h2 { font: 400 calc(var(--u1) * 52)/calc(var(--row) * 2) 'Nanum Pen Script', 'Bradley Hand', cursive; margin: 0; }
+.nbwords p { font: 400 calc(var(--u1) * 26)/var(--row) 'Nanum Pen Script', 'Bradley Hand', cursive; margin: 0 0 var(--row); }
+.nbacts { display: flex; gap: calc(var(--u1) * 26); }
+.nbacts a { font: 400 calc(var(--u1) * 26)/var(--row) 'Nanum Pen Script', 'Bradley Hand', cursive; text-decoration: none; background: linear-gradient(#96E650, #96E650) 0 78% / 100% 42% no-repeat; }
+.nbacts a:hover { background-size: 100% 88%; }
+.nbphoto, .nbwords { --u1: .1cqw; }
+.nbclose { display: block; position: relative; margin: 14px auto 0; font: 600 15px var(--body); color: #fff; background: none; border: 0; border-bottom: 2px solid var(--lime); padding: 4px 0; cursor: pointer; }
+.nblift a:focus-visible, .nblift button:focus-visible { outline: 3px solid var(--mag); outline-offset: 4px; }
+@media (max-width: 760px) {
+  .nblift { padding: 6px 10px 12px; } .nbwrap { width: max(310px, min(366px, 100%, calc((100vh - 54px) * .618))); } .nbbook { aspect-ratio: 366 / 592; }
+  .nbphoto, .nbwords { --u1: calc(100cqw / 366); }
+  .nbphoto { left: calc(var(--u1) * 176); top: calc(var(--u1) * 88); width: calc(var(--u1) * 118); padding: calc(var(--u1) * 7) calc(var(--u1) * 7) calc(var(--u1) * 25); border-width: 3px; transform: rotate(3deg); }
+  .nbphoto span { font-size: calc(var(--u1) * 18); bottom: calc(var(--u1) * 7); } .nbphoto::before { width: 66px; height: 20px; margin-left: -33px; top: -14px; }
+  .nbwords { left: calc(var(--u1) * 47); top: calc(var(--u1) * 134); width: calc(var(--u1) * 274); --row: calc(var(--u1) * 28); transform: skewY(-.6deg); }
+  .nbwords h2 { font-size: calc(var(--u1) * 46); } .nbbr { display: inline; } .nbwords p, .nbacts a { font-size: calc(var(--u1) * 20.2); } .nbwords p { text-wrap: pretty; }
+  .nbclose { margin-top: 6px; }
+}
 </style>
 </head>
 <body>
@@ -864,6 +901,18 @@ html.look-c .sscard { display: block; }
     <h2>a thesis about tiktok. so i built the proof.</h2>
     <a href="work/peoples-professors.html">read the case file</a><a href="https://emilyblaster.github.io/The-People-s-Professors/#/" target="_blank" rel="noopener">try the course</a>
     <button id="liftclose">put the phone down</button>
+  </div>
+</div>
+
+<div class="nblift" id="nblift" role="dialog" aria-modal="true" aria-labelledby="nb-h" aria-hidden="true">
+  <div class="nbwrap" id="nbwrap" tabindex="-1">
+    <div class="nbbook"><picture><source media="(max-width: 760px)" data-srcset="assets/scenes/desk/stickers/notebook-open-tall.webp"><img data-src="assets/scenes/desk/stickers/notebook-open.webp" alt=""></picture>
+      <div class="nbphoto" id="nbphoto"><img data-src="assets/emily-green-portrait-dec26.webp" width="428" height="428" alt="Emily Green, smiling at the camera"></div>
+      <div class="nbwords"><h2 id="nb-h">hi, I'm <br class="nbbr">Emily.</h2>
+        <p>I'm a senior instructional designer at Maestro. Before I design anything, I study how people actually behave at work. I&nbsp;watch. I&nbsp;listen.</p>
+        <p>Off the clock I'm reading and drawing, whenever the dogs&nbsp;allow&nbsp;it.</p>
+        <div class="nbacts"><a href="about.html">more about me</a><a href="contact.html">say hello</a></div></div></div>
+    <button class="nbclose" id="nbclose">close the notebook</button>
   </div>
 </div>
 <section class="casesheet" id="case" role="dialog" aria-labelledby="case-h" tabindex="-1" hidden>
@@ -1395,6 +1444,38 @@ hit.addEventListener('click', openPhone);
 document.getElementById('liftclose').addEventListener('click', closePhone);
 lift.addEventListener('click', e => { if (e.target === lift) closePhone(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && lift.classList.contains('open')) closePhone(); });
+
+
+/* ---------- the notebook ----------
+   a click on the desk notebook picks it up, like the phone, and opens it to a hello. the menu's "about" still goes straight to the page.
+   its pictures and handwriting wait until the room is up, so they never slow the first look */
+if (LOOKC) { const nb = document.getElementById('nblift'), wrap = document.getElementById('nbwrap'), art = document.getElementById('riso-nb'), rest = [stage, ...document.querySelectorAll('.bar')];
+  const door = [...document.querySelectorAll('a.door')].find(a => a.getAttribute('href') === 'about.html'), tag = document.querySelector('a.tag[href="about.html"]');
+  nb.inert = true;
+  let ready; const warm = () => ready ||= (() => {
+    const l = document.createElement('link'); l.rel = 'stylesheet';   /* only the letters a note needs: the whole font is a large Korean one */
+    l.href = "https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap&text=" + encodeURIComponent("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,'!?&:;-");
+    const font = new Promise(d => { l.onload = () => document.fonts.load("20px 'Nanum Pen Script'").then(d, d); l.onerror = d; }); document.head.appendChild(l);
+    nb.querySelectorAll('[data-srcset]').forEach(x => { x.srcset = x.dataset.srcset; });
+    return Promise.all([font, ...[...nb.querySelectorAll('img')].map(i => { i.src = i.dataset.src; return i.decode().catch(() => {}); })]); })();
+  addEventListener('load', () => setTimeout(warm, 3500)); [door, tag].forEach(d => d && ['pointerenter', 'touchstart', 'focus'].forEach(t => d.addEventListener(t, warm, { passive: true })));
+  let opening = false;
+  const open = async e => { if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || leaning) return; e.preventDefault(); if (opening) return;
+    opening = true; await Promise.race([warm(), new Promise(d => setTimeout(d, 1500))]); opening = false; if (leaning) return; show(null);
+    nb.classList.add('open'); nb.scrollTop = 0; document.body.classList.add('phone-up'); nb.setAttribute('aria-hidden', 'false'); nb.inert = false; rest.forEach(r => r.inert = true);
+    const a = art.getBoundingClientRect(), b = wrap.getBoundingClientRect();
+    if (!reduce) { wrap.animate([{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px, ${a.top + a.height / 2 - b.top - b.height / 2}px) rotate(5deg) scale(${a.width / b.width}, ${a.width / b.width * .55})`, opacity: .5 }, { transform: 'none', opacity: 1 }], { duration: 800, easing: 'cubic-bezier(.2,.9,.1,1)' });
+      document.getElementById('nbphoto').animate([{ transform: 'translateY(-46px) rotate(7deg)', opacity: 0 }, { transform: 'rotate(-4deg)', opacity: 1 }], { duration: 380, delay: 480, fill: 'backwards', easing: 'cubic-bezier(.2,.9,.1,1)' }); }
+    wrap.focus({ preventScroll: true }); };
+  const close = () => { nb.classList.remove('open'); document.body.classList.remove('phone-up'); nb.setAttribute('aria-hidden', 'true'); nb.inert = true; rest.forEach(r => r.inert = false); door.focus({ preventScroll: true }); show(null); };
+  door.addEventListener('click', open); if (tag) tag.addEventListener('click', open);
+  document.getElementById('nbclose').addEventListener('click', close);
+  nb.addEventListener('click', e => { if (e.target === nb) close(); });
+  addEventListener('keydown', e => { if (!nb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') { e.preventDefault(); const f = [...nb.querySelectorAll('a, button')], i = f.indexOf(document.activeElement);   /* tab goes round inside the notebook until it's closed */
+      f[e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i + 1) % f.length].focus(); } });
+}
 
 /* ---------- visitors at the window ----------
    every half minute or so something small happens outside: a bird lands on the ledge and pecks around,
