@@ -409,7 +409,7 @@ html.look-c .lines .corkdusk { display: inline; fill: #1d2230; opacity: calc(var
 .screen { mix-blend-mode: normal; opacity: 1; border-radius: 14px; }
 .screen > img { filter: none; }
 @media (min-width: 641px) { .bar { justify-content: flex-end; gap: 12px; } }
-@media (min-width: 641px) { .clock { width: 200px; padding: 5px 10px; bottom: 14px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 14px; box-shadow: 0 4px 14px rgba(0,0,0,.16); }
+@media (min-width: 641px) { .clock { width: 200px; padding: 5px 10px; top: auto; bottom: 14px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 14px; box-shadow: 0 4px 14px rgba(0,0,0,.16); }
   .clock .t { font-size: 14px; } .clock .t small, .clock .s, .clock .row span { display: none; } .clock input { margin: 0; } .clock .row { grid-column: 1 / -1; justify-content: flex-end; } .clock .row:has(button[hidden]) { display: none; } }
 
 /* line-art props: paper fill, then colour, then the line; colours dim at night, the line turns to chalk */
@@ -683,6 +683,31 @@ body.phone-up .hint { opacity: 0; }
   .nbwords h2 { font-size: calc(var(--u1) * 46); } .nbbr { display: inline; } .nbwords p, .nbacts a { font-size: calc(var(--u1) * 20.2); } .nbwords p { text-wrap: pretty; }
   .nbclose { margin-top: 6px; }
 }
+/* a phone: name, job and menu in one short stack, so the corkboard starts right under them; the hint and the clock sit along the desk's front edge */
+@media (max-width: 640px) {
+  .bar { padding-top: 12px; }
+  .mark { max-width: none; white-space: nowrap; font-size: 20px; }
+  .clock { top: auto; bottom: 8px; right: 14px; width: 172px; padding: 3px 10px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 10px; box-shadow: 0 3px 10px rgba(0,0,0,.16); }
+  .clock .t { font-size: 13px; } .clock input { margin: 0; height: 28px; } .clock .row { grid-column: 1 / -1; justify-content: flex-end; } .clock .row:has(button[hidden]) { display: none; }
+  .cap { bottom: 50px; }
+  .hint { left: 14px; bottom: 8px; transform: none; width: auto; max-width: none; white-space: nowrap; font-size: 13px; padding: 8px 11px; box-shadow: 0 3px 10px rgba(0,0,0,.16); }
+}
+#prop-monstera::before { content: ''; position: absolute; left: 137px; top: -200px; width: 4px; height: 208px; background: var(--link); }   /* the string runs on up, for screens that show more wall */
+/* a phone, calmer: one torn sheet holds the name, the job and the menu, and nothing else sits on the drawing. the room keeps the visitor's real hour without a clock */
+@media (max-width: 640px) {
+  .clock { display: none; }
+  .bar { display: block; inset: 10px 14px auto; padding: 13px 20px 7px; transform: rotate(-.7deg); isolation: isolate; }
+  .bar::before { content: ''; position: absolute; inset: -4px -6px; z-index: -1; background: url(assets/scenes/desk/stickers/paper-phone.webp) center / 100% 100% no-repeat; filter: drop-shadow(0 3px 4px rgba(0,0,0,.24)); transition: opacity .4s; }
+  body.leaning .bar::before { opacity: 0; }
+  html.look-c .mark::before, html.look-c .menu::before, .mark .role::before { display: none; }
+  .mark { display: block; padding: 0; font-size: 22px; line-height: 1.1; transform: none; }
+  .mark .role { position: static; display: block; padding: 0; margin-top: 4px; transform: none; font-size: 13px; line-height: 1.25; }
+  .menu { position: static; padding: 0; margin: 7px -6px 0; transform: none; justify-content: space-between; }
+  .menu a { font-size: 14px; padding: 8px 6px; }
+  .hint { left: 50%; transform: translateX(-50%); }
+  .cap { bottom: 14px; }
+}
+@media (max-width: 350px) { .menu a { font-size: 13px; padding: 8px 4px; } }
 </style>
 </head>
 <body>
@@ -1187,23 +1212,24 @@ let panX = null, scale = 1;
 const hint = document.getElementById('hint');
 const ONLY_BOX = new URLSearchParams(location.search).get('box') === 'tall' ? [0, 40, 500, 1000]   // the whole view: bird, sky, skyline, treetops
   : { window: [0, 70, 500, 900], laptop: [690, 820, 720, 470] }[ONLY];   // stage px: x, y, w, h
-const HEAD = 190;   // stage px of wall shown above the top of the photo's frame
+let HEAD = 190;   // stage px of wall shown above the top of the photo's frame
 function fit() {
   if (ONLY_BOX) { const [bx, by, bw, bh] = ONLY_BOX; scale = Math.max(innerWidth / bw, innerHeight / bh);
     stage.style.transform = `translate(${innerWidth / 2 - (bx + bw / 2) * scale}px, ${Math.min(0, Math.max(innerHeight - (by + bh) * scale, -by * scale + (innerHeight - bh * scale) * .25))}px) scale(${scale})`; return; }
+  HEAD = innerWidth <= 640 ? Math.max(190, Math.min(330, (128 * 1530 - 60 * innerHeight) / (innerHeight - 128))) : 190;   // a phone gets enough bare wall that the name and menu clear the corkboard
   scale = innerHeight / (1530 + HEAD);                         // the whole room, top of the window to the front of the desk, always shows
   stage.style.setProperty('--u', (1 / scale).toFixed(4));   // undoes the room's shrink, for text that must stay readable at any screen size
   const room = 2720 * scale, min = Math.min(0, innerWidth - room);   // how far left the room can slide on a narrow screen
   if (room <= innerWidth) panX = (innerWidth - room) / 2;      // a wide screen: the room sits centered, a little more side wall and back wall either side
   else {
-    if (panX === null) panX = room > innerWidth * 1.35 ? 0 : min / 2;   // a phone starts at the window; a laptop sees the middle
+    if (panX === null) panX = room > innerWidth * 1.35 ? -865 * scale : min / 2;   // a phone starts at the work: the corkboard and the laptop, with the window a drag to the left; a laptop sees the middle
     panX = Math.min(0, Math.max(min, panX));
   }
   stage.style.transform = leaning ? leanTransform(leaning) : `translate(${panX}px, ${-Math.max(-HEAD, 1530 - innerHeight / scale) * scale}px) scale(${scale})`;
   sizePrints(leaning ? +(leanTransform(leaning).match(/scale\(([\d.]+)\)/) || [, scale])[1] : scale);   /* in a close-up the prints beside it are blown up too, so they load bigger copies */
   hint.hidden = false;
   const act = matchMedia('(hover: hover) and (pointer: fine)').matches ? 'click' : 'tap';   // a mouse clicks, a finger taps
-  hint.textContent = min > -40 || room <= innerWidth ? `${act} a print to look closer` : `drag to look around · ${act} a print to look closer`;
+  hint.textContent = min > -40 || room <= innerWidth ? `${act} a print to look closer` : innerWidth <= 640 ? 'drag to look around' : `drag to look around · ${act} a print to look closer`;
 }
 /* ---------- the lean-in ----------
    tap a print: the whole room moves in until that print fills the top of the screen, then its case file
@@ -1250,7 +1276,7 @@ function leanBack() {
   const el = leaning; sheet.classList.remove('open'); document.querySelectorAll('.polabub.on').forEach(b => b.classList.remove('on'));
   leanTimer = setTimeout(() => {
     leaning = null; el.classList.remove('focus'); document.body.classList.remove('leaning'); glide(); fit();
-    el.focus({ preventScroll: true });
+    el.focus({ preventScroll: true }); if (document.documentElement.classList.contains('bymouse')) show(null);   // put back by hand: its caption would sit over the clock
     leanTimer = setTimeout(() => { stage.classList.remove('moving'); sheet.hidden = true; if (!leaning) sizePrints(scale); }, reduce ? 0 : 1950);
   }, reduce ? 0 : 350);
 }

@@ -2,7 +2,7 @@
 # usage: python3 -I scripts/torn-paper.py
 import math, random
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
-def scrap(W, H, seed, colour, ruled=False, out=''):
+def scrap(W, H, seed, colour, ruled=(), out=''):
     random.seed(seed); m = 16
     def edge(p0, p1, amp):
         (xa, ya), (xb, yb) = p0, p1; n = max(2, int(math.hypot(xb - xa, yb - ya) / 5)); nx, ny = -(yb - ya), xb - xa; L = math.hypot(nx, ny); nx, ny = nx / L, ny / L
@@ -22,13 +22,13 @@ def scrap(W, H, seed, colour, ruled=False, out=''):
             hd.line([(x, y), (x + math.cos(ang) * r, y + math.sin(ang) * r)], fill=170, width=1)
     mask = ImageChops.lighter(mask, hair).filter(ImageFilter.GaussianBlur(.6))
     page = Image.new('RGB', (W, H), colour); d = ImageDraw.Draw(page)
-    if ruled:
-        for f in (.2, .8): d.line([(0, int(H * f)), (W, int(H * f))], fill=(170, 196, 222), width=2)   # words sit on the lower rule
+    for f in ruled: d.line([(0, int(H * f)), (W, int(H * f))], fill=(170, 196, 222), width=2)   # words sit on the lower rule
     g = Image.effect_noise((W, H), 18).filter(ImageFilter.GaussianBlur(.7)).point(lambda v: 232 + v // 11)
     page = ImageChops.multiply(page, Image.merge('RGB', [g] * 3))
     # the white core that shows along a tear
     rim = ImageChops.subtract(mask, mask.filter(ImageFilter.MinFilter(7))).filter(ImageFilter.GaussianBlur(.8))
     page = Image.composite(Image.new('RGB', (W, H), (253, 251, 245)), page, rim)
     page.putalpha(mask); page.save(out); print(out, page.size)
-scrap(540, 156, 3, (246, 244, 236), ruled=True, out='assets/scenes/desk/stickers/paper-name.png')
-scrap(1060, 136, 11, (246, 244, 236), ruled=True, out='assets/scenes/desk/stickers/paper-menu.png')
+scrap(540, 156, 3, (246, 244, 236), ruled=(.2, .8), out='assets/scenes/desk/stickers/paper-name.png')
+scrap(1060, 136, 11, (246, 244, 236), ruled=(.2, .8), out='assets/scenes/desk/stickers/paper-menu.png')
+scrap(1080, 330, 21, (246, 244, 236), ruled=(.6,), out='assets/scenes/desk/stickers/paper-phone.png')   # a phone's one sheet: name and job above the rule, menu below
