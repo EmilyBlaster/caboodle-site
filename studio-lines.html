@@ -670,6 +670,9 @@ body.phone-up .hint { opacity: 0; }
 .nbacts a:hover { background-size: 100% 88%; }
 .nbphoto, .nbwords { --u1: .1cqw; }
 .nbclose { display: block; position: relative; margin: 14px auto 0; font: 600 15px var(--body); color: #fff; background: none; border: 0; border-bottom: 2px solid var(--lime); padding: 4px 0; cursor: pointer; }
+/* the outline is for people using the keyboard. Safari also drew it around things put back down with a mouse or a finger */
+.bymouse :is(.door, .phonehit, .laptop, .pola):focus-visible { outline-style: none; }
+.bymouse .work:not(.laptop):focus-visible .ph { outline: 4px solid var(--link); outline-offset: 0; }
 .nblift a:focus-visible, .nblift button:focus-visible { outline: 3px solid var(--mag); outline-offset: 4px; }
 @media (max-width: 760px) {
   .nblift { padding: 6px 10px 12px; } .nbwrap { width: max(310px, min(366px, 100%, calc((100vh - 54px) * .618))); } .nbbook { aspect-ratio: 366 / 592; }
@@ -1445,6 +1448,10 @@ document.getElementById('liftclose').addEventListener('click', closePhone);
 lift.addEventListener('click', e => { if (e.target === lift) closePhone(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && lift.classList.contains('open')) closePhone(); });
 
+
+/* which hand is the visitor using: a mouse or finger until they press tab (keyup too, for a tab that arrives from the page around the room) */
+addEventListener('pointerdown', () => document.documentElement.classList.add('bymouse'), true);
+['keydown', 'keyup'].forEach(t => addEventListener(t, e => { if (e.key === 'Tab') document.documentElement.classList.remove('bymouse'); }, true));
 
 /* ---------- the notebook ----------
    a click on the desk notebook picks it up, like the phone, and opens it to a hello. the menu's "about" still goes straight to the page.
